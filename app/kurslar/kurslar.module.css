@@ -380,3 +380,45 @@
   background: #34d399;
   border-color: var(--tm-34d399-059669);
 }
+.girisUyarisi {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1000;
+  transform: translateX(-50%);
+  width: min(640px, calc(100% - 32px));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--tm-f59e0b-b45309);
+  border-radius: 10px;
+  background: var(--tm-0f172a-ffffff);
+  color: var(--tm-e2e8f0-0f172a);
+  font-size: 0.95rem;
+}
+
+.girisUyarisiLinkler {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.girisUyarisiLinkler a {
+  color: var(--vurgu);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.girisUyarisiLinkler button {
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--soluk);
+  font-size: 1.2rem;
+  cursor: pointer;
+}

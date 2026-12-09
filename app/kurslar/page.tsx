@@ -142,7 +142,13 @@ export default function KurslarSayfasi() {
     setFavoriler(sonraki);
   }
 
+  const [girisUyarisi, setGirisUyarisi] = useState(false);
+
   function sepeteEkleCikar(kurs: Kurs) {
+    if (!aktifKullanici()) {
+      setGirisUyarisi(true);
+      return;
+    }
     const sepetteVar = sepet.some((s) => s.slug === kurs.slug);
     const sonraki = sepetteVar
       ? sepet.filter((s) => s.slug !== kurs.slug)
@@ -188,6 +194,19 @@ export default function KurslarSayfasi() {
             {t("Kısa bilgileri oku, görevleri çöz; yaparak öğren.")}
           </p>
         </section>
+
+        {girisUyarisi && (
+          <div className={styles.girisUyarisi} role="alert">
+            <span>{t("Kursu sepete eklemek için önce giriş yapmalısın.")}</span>
+            <span className={styles.girisUyarisiLinkler}>
+              <Link href="/giris">{t("Giriş Yap")}</Link>
+              <Link href="/kayit">{t("Kayıt Ol")}</Link>
+              <button type="button" onClick={() => setGirisUyarisi(false)} aria-label={t("Kapat")}>
+                ×
+              </button>
+            </span>
+          </div>
+        )}
 
         <div className={styles.filtreler} role="tablist" aria-label={t("Kurs kategorileri")}>
           {kategoriler.map((kat) => {

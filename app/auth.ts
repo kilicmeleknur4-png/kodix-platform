@@ -15,6 +15,7 @@ const PROFIL_ON_EK = "profil:v2:";
 if (typeof window !== "undefined") {
   try {
     localStorage.removeItem("kayitliKullanicilar");
+    localStorage.removeItem("kurslar:sepet:misafir");
   } catch {
   }
 }
