@@ -1,4 +1,3 @@
-// app/kurslar/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -20,7 +19,6 @@ const FAV_KEY = "kurslar:favoriler:";
 const SEPET_KEY = "kurslar:sepet:";
 const FAV_FILTRE = "Favorilerim";
 
-// Her kurs 4 bölüm x 3 adımdan oluşuyor; her adımda bir pratik görevi var.
 const ADIM_SAYISI = 12;
 const GOREV_SAYISI = 12;
 
@@ -88,7 +86,6 @@ export default function KurslarSayfasi() {
   const [favoriler, setFavoriler] = useState<string[]>([]);
   const [sepet, setSepet] = useState<SepetKurs[]>([]);
 
-  // Kursları MongoDB'den çek; veritabanı boşsa veya hata olursa yedek listeyi göster.
   useEffect(() => {
     let iptal = false;
 

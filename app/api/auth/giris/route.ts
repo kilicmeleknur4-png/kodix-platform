@@ -1,5 +1,3 @@
-// app/api/auth/giris/route.ts
-// E-posta + şifre ile giriş. Başarılıysa HttpOnly oturum çerezi verilir.
 import { NextRequest, NextResponse } from "next/server";
 import {
   cokFazlaIstek,
@@ -15,7 +13,6 @@ import { olayKaydet } from "@/app/lib/kullaniciDepo";
 
 export const dynamic = "force-dynamic";
 
-// Kaba kuvvet koruması (Hafta 4): aynı IP + e-posta için 15 dakikada 5 hatalı deneme → 15 dakika kilit.
 const MAKS_DENEME = 5;
 const PENCERE_MS = 15 * 60 * 1000;
 
@@ -46,7 +43,6 @@ export async function POST(req: NextRequest) {
     denemeKaydet(anahtar, MAKS_DENEME, PENCERE_MS);
     const kilit = kilitKalanSn(anahtar);
     if (kilit) return cokFazlaIstek(kilit);
-    // Kayıtlı olmayan e-posta ve yanlış şifre için AYNI ileti (kullanıcı adı tespitini önler)
     return NextResponse.json({ success: false, error: "E-posta veya şifre hatalı." }, { status: 401 });
   }
 
@@ -54,6 +50,5 @@ export async function POST(req: NextRequest) {
   await oturumAc(hesap);
   await olayKaydet("giris", hesap.email, hesap.ad, hesap.rol).catch(() => undefined);
 
-  // Rol bilgisi istemciye SUNUCUDAN gider; istemci kendi rolünü belirleyemez.
   return NextResponse.json({ success: true, data: ozet(hesap) });
 }

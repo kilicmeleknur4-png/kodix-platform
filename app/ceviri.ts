@@ -1,9 +1,3 @@
-// DOSYA YOLU: app/ceviri.ts
-// app/ceviri.ts
-// Sayfalardaki metinleri seçili dile çevirir.
-// Kullanım (bileşen içinde):  const t = useCeviri();  ...  {t("Kurslar")}
-// Türkçe metin sözlükte (app/ceviriSozluk.ts) varsa seçili dildeki karşılığı gösterilir,
-// yoksa Türkçe hali aynen kalır. Metin olmayan değerler (sayı, JSX) olduğu gibi döner.
 "use client";
 
 import { useTercihler } from "./tercihler";

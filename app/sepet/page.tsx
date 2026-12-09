@@ -1,4 +1,3 @@
-// app/sepet/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -52,7 +51,6 @@ type KayitliKart = {
 
 const KART_KEY = "kurslar:odemeyontemleri";
 
-/* ----- Yardımcılar ----- */
 function sepetAnahtari() {
   const email = aktifKullanici()?.email?.trim().toLowerCase();
   return `kurslar:sepet:${email || "misafir"}`;
@@ -94,7 +92,6 @@ export default function SepetPage() {
   const [hata, setHata] = useState("");
   const [islemYapiliyor, setIslemYapiliyor] = useState(false);
 
-  /* ----- Sepeti yükle ve değişiklikleri dinle ----- */
   useEffect(() => {
     function sepetiYukle() {
       const kayitli = jsonOku<unknown>(sepetAnahtari(), []);
@@ -113,7 +110,6 @@ export default function SepetPage() {
     };
   }, []);
 
-  /* ----- Tutarlar ----- */
   const toplam = kurslar.reduce((oge, k) => oge + fiyatSayiyaCevir(k.price || k.fiyat), 0);
   const araToplam = kurslar.reduce((oge, k) => {
     const fiyat = fiyatSayiyaCevir(k.price || k.fiyat);
@@ -121,7 +117,6 @@ export default function SepetPage() {
   }, 0);
   const indirim = Math.max(araToplam - toplam, 0);
 
-  /* ----- Sepetten çıkar ----- */
   function kursSil(hedef: string | number | undefined) {
     if (hedef === undefined) return;
     const yeniSepet = kurslar.filter((k) => k.slug !== hedef && k.id !== hedef);
@@ -134,7 +129,6 @@ export default function SepetPage() {
     }
   }
 
-  /* ----- Ödeme formunu aç ----- */
   function odemeyeGec() {
     setHata("");
 
@@ -156,7 +150,6 @@ export default function SepetPage() {
     }, 100);
   }
 
-  /* ----- Form alanları ----- */
   function kartNumarasiDegistir(deger: string) {
     const temiz = deger.replace(/\D/g, "").slice(0, 16);
     setKartNumarasi(temiz.replace(/(.{4})/g, "$1 ").trim());
@@ -167,7 +160,6 @@ export default function SepetPage() {
     setSonKullanma(temiz.length >= 3 ? `${temiz.slice(0, 2)}/${temiz.slice(2)}` : temiz);
   }
 
-  /* ----- Ödemeyi tamamla ----- */
   function odemeyiTamamla() {
     setHata("");
 
@@ -189,7 +181,6 @@ export default function SepetPage() {
       try {
         const simdi = new Date().toISOString();
 
-        // Kartı kaydet (sadece son 4 hane saklanır)
         if (kartKaydet) {
           const eskiKartlar = jsonOku<KayitliKart[]>(KART_KEY, []);
           const maskeli = `•••• •••• •••• ${temizKart.slice(-4)}`;
@@ -205,7 +196,6 @@ export default function SepetPage() {
           }
         }
 
-        // Satın alınan kurslar
         const eskiSatinAlinanlar = jsonOku<SatinAlinanKurs[]>("satinAlinanKurslar", []);
         const yeniSatinAlinanlar: SatinAlinanKurs[] = kurslar.map((k, i) => ({
           id: k.slug || k.id || i,
@@ -224,7 +214,6 @@ export default function SepetPage() {
         ];
         localStorage.setItem("satinAlinanKurslar", JSON.stringify(birlesmis));
 
-        // Ödeme geçmişi
         const eskiOdemeler = jsonOku<Odeme[]>("odemeGecmisi", []);
         const yeniOdemeler: Odeme[] = kurslar.map((k, i) => ({
           id: `${Date.now()}-${k.slug || k.id || i}`,
@@ -236,7 +225,6 @@ export default function SepetPage() {
         }));
         localStorage.setItem("odemeGecmisi", JSON.stringify([...eskiOdemeler, ...yeniOdemeler]));
 
-        // Sepeti temizle
         localStorage.removeItem(sepetAnahtari());
         window.dispatchEvent(new Event("sepet-degisti"));
         window.dispatchEvent(new Event("odeme-guncellendi"));
@@ -246,7 +234,6 @@ export default function SepetPage() {
         setIslemYapiliyor(false);
         setOdemeBasarili(true);
 
-        // Başarı mesajının görünmesi için sayfanın başına dön
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {
         setHata("Ödeme işlemi sırasında bir hata oluştu.");
@@ -261,7 +248,6 @@ export default function SepetPage() {
       <div className={styles.isik1} aria-hidden="true" />
       <div className={styles.isik2} aria-hidden="true" />
 
-      {/* ===== Giriş gerekli penceresi ===== */}
       {girisUyari && (
         <div className={styles.perde} onClick={() => setGirisUyari(false)}>
           <div
@@ -287,7 +273,6 @@ export default function SepetPage() {
       )}
 
       <div className={styles.container}>
-        {/* ===== Başlık ===== */}
         <header className={styles.header}>
           <div>
             <h1>
@@ -301,7 +286,6 @@ export default function SepetPage() {
         </header>
 
         {odemeBasarili ? (
-          /* ===== Ödeme başarılı ===== */
           <section className={styles.bilgiKutu}>
             <div className={styles.bilgiIkon} aria-hidden="true">🎉</div>
             <h2>{t("Ödemen başarıyla tamamlandı!")}</h2>
@@ -311,7 +295,6 @@ export default function SepetPage() {
             </Link>
           </section>
         ) : kurslar.length === 0 ? (
-          /* ===== Sepet boş ===== */
           <section className={styles.bilgiKutu}>
             <div className={styles.bilgiIkon} aria-hidden="true">🛒</div>
             <h2>{t("Sepetin boş")}</h2>
@@ -323,7 +306,6 @@ export default function SepetPage() {
         ) : (
           <>
             <div className={styles.sayfaGrid}>
-              {/* ===== Sepetteki kurslar ===== */}
               <section className={styles.sepetAlani}>
                 <div className={styles.sepetBaslik}>
                   <h2>{t("Sepetindeki kurslar")}</h2>
@@ -383,7 +365,6 @@ export default function SepetPage() {
                 </Link>
               </section>
 
-              {/* ===== Sipariş özeti ===== */}
               <aside className={styles.ozet}>
                 <h2>{t("Sipariş özeti")}</h2>
 
@@ -417,7 +398,6 @@ export default function SepetPage() {
               </aside>
             </div>
 
-            {/* ===== Ödeme formu ===== */}
             {odemeAcik && (
               <section id="odeme-formu" className={styles.odemeFormu}>
                 <div className={styles.odemeBaslik}>

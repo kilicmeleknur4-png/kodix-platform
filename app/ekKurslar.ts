@@ -44,7 +44,6 @@ const a = (
 ): DersAdimi => ({ id, baslik, tur, okuma, teori, talimat, baslangic, ipucu, anahtar });
 
 export const ekKurslar: KursDetay[] = [
-  // ───────────────────────── TypeScript ─────────────────────────
   {
     slug: "typescript-temelleri",
     baslik: "TypeScript Temelleri",
@@ -129,7 +128,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Flutter ─────────────────────────
   {
     slug: "flutter-mobil-uygulama",
     baslik: "Flutter ile Mobil Uygulama Geliştirme",
@@ -214,7 +212,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── UI/UX ─────────────────────────
   {
     slug: "ui-ux-web-tasarim",
     baslik: "UI/UX Web ve Arayüz Tasarımı",
@@ -299,7 +296,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Node.js ─────────────────────────
   {
     slug: "nodejs-api-gelistirme",
     baslik: "Node.js ile Backend API Geliştirme",
@@ -384,7 +380,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── İleri JavaScript ─────────────────────────
   {
     slug: "ileri-javascript",
     baslik: "Modern ve İleri Seviye JavaScript",
@@ -469,7 +464,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Docker & Kubernetes ─────────────────────────
   {
     slug: "docker-kubernetes",
     baslik: "Docker ve Kubernetes ile DevOps",
@@ -554,7 +548,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── SQL ─────────────────────────
   {
     slug: "sql-veritabanlari",
     baslik: "SQL ve İlişkisel Veritabanı Yönetimi",
@@ -639,7 +632,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Machine Learning ─────────────────────────
   {
     slug: "machine-learning",
     baslik: "Yapay Zeka ve Makine Öğrenmesi",
@@ -724,7 +716,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Vue.js ─────────────────────────
   {
     slug: "vuejs-giris",
     baslik: "Vue.js 3 ile Komponent Tabanlı Geliştirme",
@@ -809,7 +800,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── C# ─────────────────────────
   {
     slug: "c-sharp-programlama",
     baslik: "C# ile Nesne Yönelimli Programlama",
@@ -894,7 +884,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Figma ─────────────────────────
   {
     slug: "figma-masterclass",
     baslik: "Figma ile Profesyonel Arayüz Tasarımı",
@@ -979,7 +968,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Go ─────────────────────────
   {
     slug: "go-dilinde-backend",
     baslik: "Go (Golang) ile Yüksek Performanslı Servisler",
@@ -1064,7 +1052,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── Swift ─────────────────────────
   {
     slug: "swift-ios-gelistirme",
     baslik: "Swift ile iOS Mobil Uygulama",
@@ -1149,7 +1136,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── AWS ─────────────────────────
   {
     slug: "aws-bulut-bilisim",
     baslik: "AWS Bulut Bilişim Uzmanlık Eğitimi",
@@ -1234,7 +1220,6 @@ export const ekKurslar: KursDetay[] = [
     ],
   },
 
-  // ───────────────────────── WordPress ─────────────────────────
   {
     slug: "wordpress-web-sitesi",
     baslik: "Sıfırdan WordPress ve E-Ticaret",

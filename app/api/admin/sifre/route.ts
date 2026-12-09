@@ -1,6 +1,3 @@
-// DOSYA YOLU: app/api/admin/sifre/route.ts
-// app/api/admin/sifre/route.ts
-// Admin panelindeki "Şifre Değiştir" formu buraya gönderir.
 import { NextRequest, NextResponse } from "next/server";
 import {
   adminSifresiDogruMu,
@@ -31,7 +28,6 @@ export async function PUT(req: NextRequest) {
   const red = await yetkiKontrol();
   if (red) return red;
 
-  // Mevcut şifre alanı da kaba kuvvete karşı sınırlandırılır.
   const anahtar = `admin-sifre:${istemciIp(req)}`;
   const kalanSn = kilitKalanSn(anahtar);
   if (kalanSn) return cokFazlaIstek(kalanSn);
@@ -70,6 +66,6 @@ export async function PUT(req: NextRequest) {
     );
   }
 
-  await oturumAc(); // oturum süresini tazele
+  await oturumAc();
   return NextResponse.json({ success: true });
 }

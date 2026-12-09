@@ -1,4 +1,3 @@
-/* ===== Sayfa ===== */
 .sayfa {
   --mavi: #38bdf8;
   --mor: #a78bfa;
@@ -26,8 +25,6 @@
 .sayfa * {
   box-sizing: border-box;
 }
-
-/* ===== Arka plan ===== */
 .izgara {
   position: absolute;
   inset: 0;
@@ -52,8 +49,6 @@
 .isik1 { top: -100px; right: 5%; width: 380px; height: 380px; background: var(--mavi); }
 .isik2 { bottom: 5%; left: -80px; width: 320px; height: 320px; background: var(--mor); animation-delay: -5s; }
 
-
-
 .icerik {
   position: relative;
   z-index: 2;
@@ -61,16 +56,7 @@
   max-width: 1150px;
   margin: 0 auto;
 }
-
-/* ===== Üst kısım ===== */
 .hero { margin-bottom: 42px; }
-
-.ustYazi {
-  margin: 0 0 10px;
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  color: var(--sonuk);
-}
 
 .baslik {
   margin: 0;
@@ -104,8 +90,6 @@
   line-height: 1.8;
   color: var(--soluk);
 }
-
-/* ===== Yerleşim ===== */
 .hesapAlani {
   display: grid;
   grid-template-columns: 290px minmax(0, 1fr);
@@ -117,8 +101,6 @@
   min-width: 0;
   width: 100%;
 }
-
-/* ===== Terminal penceresi (sol menü ve kartlar) ===== */
 .solMenu,
 .kart {
   overflow: hidden;
@@ -141,39 +123,12 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
-.noktalar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.noktalar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ef4444;
-}
-.noktalar i:nth-child(2) { background: #f59e0b; }
-.noktalar i:nth-child(3) { background: #22c55e; }
-
 .dosyaAdi {
   margin-left: 7px;
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--sonuk);
 }
-
-.kodYol {
-  margin-left: auto;
-  padding: 3px 9px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--sonuk);
-  background: rgba(11, 16, 32, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  border-radius: 5px;
-}
-
-/* ===== Kullanıcı özeti ===== */
 .kullaniciOzet {
   display: flex;
   align-items: center;
@@ -182,8 +137,7 @@
   border-bottom: 1px solid var(--cizgi);
 }
 
-.avatar,
-.profilAvatar {
+.avatar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,7 +149,6 @@
   box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
 }
 .avatar { width: 45px; height: 45px; border-radius: 50%; font-size: 1rem; }
-.profilAvatar { width: 62px; height: 62px; border-radius: 16px; font-size: 1.4rem; }
 
 .kullaniciBilgi { min-width: 0; }
 .kullaniciBilgi h3 {
@@ -218,8 +171,6 @@
   border: 1px solid rgba(52, 211, 153, 0.25);
   border-radius: 999px;
 }
-
-/* ===== Menü butonları ===== */
 .navListe {
   display: flex;
   flex-direction: column;
@@ -275,8 +226,6 @@
   font-size: 1.2rem;
   color: var(--yesil);
 }
-
-/* ===== Kart içeriği ===== */
 .kartIc { padding: 30px; }
 
 .kartUst {
@@ -310,8 +259,6 @@
   line-height: 1.7;
   color: var(--soluk);
 }
-
-/* ===== Form ===== */
 .formGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -340,8 +287,6 @@
   border-radius: 9px;
   outline: none;
 }
-
-/* ===== Buton (tüm bağlantı ve işlem butonları) ===== */
 .buton {
   display: inline-flex;
   align-items: center;
@@ -374,8 +319,6 @@
 }
 
 .ustBosluk { margin-top: 22px; }
-
-/* ===== Boş durum ===== */
 .bosDurum {
   display: flex;
   flex-direction: column;
@@ -411,8 +354,6 @@
   border: 1px solid rgba(52, 211, 153, 0.2);
   border-radius: 14px;
 }
-
-/* ===== Liste öğeleri (kurs, sepet, istek listesi, ödeme) ===== */
 .liste {
   display: flex;
   flex-direction: column;
@@ -442,8 +383,6 @@
   border-color: rgba(56, 189, 248, 0.3);
   transform: translateY(-2px);
 }
-
-/* Öğrenim içeriği */
 .kursOgrenim {
   display: flex;
   gap: 16px;
@@ -493,8 +432,6 @@
   border-radius: inherit;
   transition: width 0.4s ease;
 }
-
-/* Sepet ve istek listesi satırı */
 .satir {
   display: flex;
   align-items: center;
@@ -551,8 +488,6 @@
 .sepetToplam > div { display: flex; flex-direction: column; gap: 4px; }
 .sepetToplam span { font-family: var(--mono); font-size: 0.65rem; color: var(--sonuk); }
 .sepetToplam strong { font-family: var(--mono); font-size: 1.4rem; color: var(--yesil); }
-
-/* Satın alma geçmişi */
 .istatistikler {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -605,10 +540,7 @@
 .basarili { color: var(--yesil); background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.2); }
 .bekliyor { color: #f59e0b; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2); }
 .iptal { color: #f87171; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.2); }
-
-/* ===== Profil fotoğrafı ===== */
-img.avatar,
-img.profilAvatar {
+img.avatar {
   object-fit: cover;
 }
 
@@ -699,90 +631,10 @@ img.profilAvatar {
 }
 .fotoMesajOk { color: var(--yesil); }
 .fotoMesajHata { color: var(--hata); }
-
-/* ===== Görünüm ve Dil tercihleri ===== */
-.tercihler {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--cizgi);
-}
-.tercihler h3 { margin: 0; font-size: 1rem; color: var(--baslik); }
-.tercihler p { margin: 4px 0 0; font-size: 0.82rem; color: var(--soluk); }
-
-.tercihSatir {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-}
-.tercihEtiket {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--soluk);
-}
-
-.segment {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--ic);
-  border: 1px solid var(--cizgi);
-  border-radius: 10px;
-}
-.segmentBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 14px;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--soluk);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.segmentBtn svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.segmentBtn:hover { color: var(--baslik); }
-.segmentAktif {
-  color: var(--baslik);
-  background: var(--cizgi);
-  border-color: rgba(255, 255, 255, 0.06);
-}
-.segmentAktif svg,
-.segmentAktif .dilKod { color: var(--mavi); }
-.dilKod {
-  padding: 1px 5px;
-  font-size: 0.66rem;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-}
-.segmentBtn:focus-visible {
-  outline: 2px solid var(--mavi);
-  outline-offset: 2px;
-}
-
-/* ===== Açık tema =====
-   <html data-tema="acik"> olduğunda (app/tercihler.ts ayarlar) */
 :global(html[data-tema="acik"]) .sayfa {
   --mavi: #0284c7;
   --mor: #7c3aed;
-  --yesil: #047857; /* beyaz yazıyla 5.5:1 (AA) */
+  --yesil: #047857;
   --yazi: #1e293b;
   --baslik: #0f172a;
   --soluk: #475569;
@@ -816,13 +668,6 @@ img.profilAvatar {
 :global(html[data-tema="acik"]) .bekliyor { color: #b45309; }
 :global(html[data-tema="acik"]) .iptal { color: #b91c1c; }
 :global(html[data-tema="acik"]) .cikarBtn { color: #db2777; }
-:global(html[data-tema="acik"]) .segmentAktif {
-  background: #ffffff;
-  border-color: #e2e8f0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
-}
-
-/* ===== Animasyonlar ===== */
 @keyframes izgaraKay { to { background-position: 44px 44px; } }
 @keyframes suzul {
   0%, 100% { transform: translate(0, 0); }
@@ -835,16 +680,12 @@ img.profilAvatar {
 @keyframes renkAkis { to { background-position: 300% center; } }
 @keyframes yaz { from { width: 0; } }
 @keyframes imlec { 50% { border-color: transparent; } }
-
-/* ===== Tablet ===== */
 @media (max-width: 900px) {
   .sayfa { padding: 70px 20px 80px; }
   .hesapAlani { grid-template-columns: 1fr; }
   .navListe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .navBtn { min-height: 48px; }
 }
-
-/* ===== Mobil ===== */
 @media (max-width: 600px) {
   .sayfa { padding: 60px 15px 70px; }
   .hero { margin-bottom: 30px; }
@@ -855,10 +696,8 @@ img.profilAvatar {
   .navListe { grid-template-columns: 1fr; }
   .kartIc { padding: 22px 18px; }
   .pencereBas { padding: 0 12px; }
-  .kodYol { display: none; }
 
   .kartUst { flex-direction: column; }
-  .profilAvatar { width: 55px; height: 55px; }
   .fotoBolum { flex-direction: row; max-width: none; }
   .fotoAvatar { width: 55px; height: 55px; }
 

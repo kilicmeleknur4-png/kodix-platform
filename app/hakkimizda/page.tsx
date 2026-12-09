@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/hakkimizda/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -25,7 +24,7 @@ export default function HakkimizdaSayfasi() {
         <section className={styles.hero}>
           <div>
             <h1 className={styles.baslik}>{t("Hakkımızda")}</h1>
-           
+
             <p className={styles.kisa}>
               {t("Kod yazmayı, tasarlamayı ve üretmeyi herkes için erişilebilir kılıyoruz.")}
             </p>
@@ -33,7 +32,7 @@ export default function HakkimizdaSayfasi() {
 
           <div className={styles.laptop} aria-hidden="true">
             <div className={styles.ekran}>
-             
+
               <div className={styles.kodlar}>
                 {kodSatirlari.map((n) => (
                   <div key={n}></div>
@@ -58,7 +57,6 @@ export default function HakkimizdaSayfasi() {
           </div>
         </section>
 
-        {/* Misyon ve Vizyon */}
         <section className={styles.mvAlani}>
           <div className={styles.mvKart}>
             <div className={styles.mvEtiket}>{t("Misyonumuz")}</div>

@@ -1,4 +1,3 @@
-/* ===== Sayfa Yapısı ===== */
 .sayfa {
   position: relative;
   display: flex;
@@ -10,16 +9,12 @@
   color: var(--tm-e2e8f0-0f172a);
   background: var(--tm-0f172a-ffffff);
 }
-
-/* Süs efektleri kaldırıldı (sınıflar TSX'te kullanıldığı için tanım duruyor) */
 .izgara,
 .isik,
 .isik1,
 .isik2 {
   display: none;
 }
-
-/* ===== İçerik ve Hero Alanı ===== */
 .icerik {
   position: relative;
   z-index: 1;
@@ -41,20 +36,11 @@
   color: var(--tm-f1f5f9-0f172a);
 }
 
-.yazan {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 0.95rem;
-  color: var(--tm-94a3b8-475569);
-}
-
 .kisa {
   margin-top: 8px;
   font-size: 0.92rem;
   color: var(--tm-94a3b8-475569);
 }
-
-/* ===== Kart ===== */
 .kartContainer {
   width: 100%;
 }
@@ -66,27 +52,6 @@
   box-shadow: 0 8px 24px var(--tm-rgba000025-rgba1523420087);
   overflow: hidden;
 }
-
-.terminalBaslik {
-  display: flex;
-  align-items: center;
-  padding: 14px 28px;
-  background: transparent;
-  border-bottom: 1px solid var(--tm-1f2937-e2e8f0);
-}
-
-.terminalBaslik i {
-  display: none;
-}
-
-.terminalBaslik span {
-  margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: #64748b;
-}
-
-/* ===== Form ===== */
 .form {
   padding: 28px;
   display: flex;
@@ -105,10 +70,6 @@
   font-weight: 500;
   color: var(--tm-cbd5e1-1e293b);
 }
-
-/* Etiket metni GÖRÜNÜR olmalı (WCAG 3.3.2 Etiket ve yönerge).
-   Eskiden "display: none" ile gizlenmişti; ekranda yalnızca placeholder kalıyordu.
-   Placeholder yazmaya başlayınca kaybolur ve ekran okuyucular display:none metni okumaz. */
 .kodIsaret {
   display: inline;
 }
@@ -141,8 +102,6 @@
 .select {
   cursor: pointer;
 }
-
-/* ===== Buton ve Linkler ===== */
 .buton {
   margin-top: 6px;
   padding: 12px;
@@ -197,11 +156,7 @@
   .form {
     padding: 20px;
   }
-  .terminalBaslik {
-    padding: 12px 20px;
-  }
 }
-/* Şifre kuralı ipucu (form alanının altında, ekran okuyucu aria-describedby ile okur) */
 .kural {
   display: block;
   margin-top: 6px;

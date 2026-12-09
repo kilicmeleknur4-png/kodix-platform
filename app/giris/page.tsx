@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/giris/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";

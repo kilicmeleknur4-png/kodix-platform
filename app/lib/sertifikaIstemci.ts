@@ -1,7 +1,3 @@
-// app/lib/sertifikaIstemci.ts
-// TARAYICI TARAFI: kurs ilerlemesini ve sertifikaları sunucudan okur / sunucuya gönderir.
-// Doğruluk ve sertifika kararını SUNUCU verir (app/api/ilerleme, app/api/sertifika).
-
 export type SunucuSertifikasi = {
   no: string;
   ad: string;
@@ -15,7 +11,6 @@ export type SunucuSertifikasi = {
 
 const JSON_BASLIK = { "Content-Type": "application/json" };
 
-/** Oturumdaki kullanıcının bu kursta tamamladığı adımlar (giriş yoksa boş liste). */
 export async function ilerlemeGetir(slug: string): Promise<number[]> {
   try {
     const r = await fetch(`/api/ilerleme?slug=${encodeURIComponent(slug)}`, { cache: "no-store" });
@@ -31,7 +26,6 @@ type AdimSonucu =
   | { ok: true; dogru: boolean; tamamlanan: number[]; kursTamam: boolean }
   | { ok: false; hata: string };
 
-/** Görev cevabını sunucuya gönderir; doğru olup olmadığına sunucu karar verir. */
 export async function adimGonder(slug: string, adimId: number, cevap: string): Promise<AdimSonucu> {
   try {
     const r = await fetch("/api/ilerleme", {
@@ -53,7 +47,6 @@ export async function adimGonder(slug: string, adimId: number, cevap: string): P
   }
 }
 
-/** Kurs bitmişse sunucudan sertifikayı ister (zaten verildiyse aynısı döner). */
 export async function sertifikaAl(slug: string): Promise<SunucuSertifikasi | null> {
   try {
     const r = await fetch("/api/sertifika", {
@@ -68,7 +61,6 @@ export async function sertifikaAl(slug: string): Promise<SunucuSertifikasi | nul
   }
 }
 
-/** Oturumdaki kullanıcının bütün sertifikaları. */
 export async function sertifikalariGetir(): Promise<SunucuSertifikasi[]> {
   try {
     const r = await fetch("/api/sertifika", { cache: "no-store" });

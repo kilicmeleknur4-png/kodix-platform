@@ -1,9 +1,3 @@
-// DOSYA YOLU: app/tercihler.ts
-// app/tercihler.ts
-// Tema (koyu/açık) ve dil (tr/en/fr) tercihleri.
-// Tercihler localStorage'da tutulur ve <html> etiketine yazılır:
-//   <html data-tema="koyu|acik" lang="tr|en">
-// Böylece her sayfanın CSS'i [data-tema="acik"] ile açık temayı yakalayabilir.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -32,7 +26,6 @@ export function dilOku(): Dil {
   }
 }
 
-/** Kayıtlı tercihleri <html> etiketine uygular. */
 export function tercihleriUygula() {
   if (typeof document === "undefined") return;
   document.documentElement.dataset.tema = temaOku();
@@ -43,7 +36,6 @@ export function temaAyarla(tema: Tema) {
   try {
     localStorage.setItem(TEMA_KEY, tema);
   } catch {
-    /* yoksay */
   }
   tercihleriUygula();
   window.dispatchEvent(new Event(TERCIH_OLAYI));
@@ -53,13 +45,11 @@ export function dilAyarla(dil: Dil) {
   try {
     localStorage.setItem(DIL_KEY, dil);
   } catch {
-    /* yoksay */
   }
   tercihleriUygula();
   window.dispatchEvent(new Event(TERCIH_OLAYI));
 }
 
-/** Bileşenlerde: const { tema, dil } = useTercihler(); */
 export function useTercihler() {
   const [tema, setTema] = useState<Tema>("koyu");
   const [dil, setDil] = useState<Dil>("tr");
@@ -74,7 +64,7 @@ export function useTercihler() {
     yenile();
 
     window.addEventListener(TERCIH_OLAYI, yenile);
-    window.addEventListener("storage", yenile); // başka sekmede değişirse
+    window.addEventListener("storage", yenile);
     return () => {
       window.removeEventListener(TERCIH_OLAYI, yenile);
       window.removeEventListener("storage", yenile);

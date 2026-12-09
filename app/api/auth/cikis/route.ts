@@ -1,6 +1,3 @@
-// app/api/auth/cikis/route.ts
-// Çıkış: çerez silinir VE hesabın oturum sürümü artırılır.
-// Böylece çalınmış/kopyalanmış eski bir çerez de sunucuda geçersiz olur (Hafta 4, Hafta 10).
 import { NextRequest, NextResponse } from "next/server";
 import { csrfKontrol } from "@/app/lib/guvenlik";
 import { cerezSil, hesapGuncelle, oturumdakiHesap } from "@/app/lib/kullaniciHesap";

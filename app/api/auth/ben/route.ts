@@ -1,7 +1,3 @@
-// app/api/auth/ben/route.ts
-// "Ben kimim?" — Arayüz, kullanıcının adını ve ROLÜNÜ buradan öğrenir.
-// localStorage'daki bilgi sadece görüntüleme önbelleğidir; elle değiştirilse bile
-// sayfa yüklenince bu uç noktanın cevabıyla düzeltilir (Hafta 12).
 import { NextResponse } from "next/server";
 import { oturumdakiHesap, ozet } from "@/app/lib/kullaniciHesap";
 

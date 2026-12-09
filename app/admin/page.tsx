@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/admin/page.tsx
 "use client";
 import { useCeviri } from "@/app/ceviri";
 import { useEffect, useState, type FormEvent } from "react";
@@ -29,7 +28,6 @@ const BOS = {
   fiyat: "₺499", seviye: 1, ogrenci: "0", notlar: "", gorsel: "",
 };
 
-// Koyu tema ile uyumlu giriş alanı (önceden açık renkliydi, koyu panelde bembeyaz duruyordu)
 const input =
   "w-full rounded-xl border border-slate-700 bg-slate-900/60 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-all focus:border-indigo-500 focus:bg-slate-900 focus:ring-4 focus:ring-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60";
 
@@ -40,7 +38,6 @@ function slugYap(s: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// Geçersiz/boş tarihte "Invalid Date" yazmasın
 function tarih(s?: string) {
   if (!s) return "—";
   const d = new Date(s);
@@ -53,7 +50,6 @@ function zamanDamgasi(s?: string) {
   return Number.isNaN(oge) ? 0 : oge;
 }
 
-// Sunucu JSON dönmezse (ör. 500 HTML sayfası) çökmesin
 async function hataMesajiAl(r: Response, varsayilan: string) {
   try {
     const j = await r.json();
@@ -65,7 +61,6 @@ async function hataMesajiAl(r: Response, varsayilan: string) {
 
 type ListeSonucu<T> = { veri: T[]; hata: string | null };
 
-// Hata olursa sessizce boş liste dönmesin; sebebini de bildirsin
 async function listeGetir<T>(url: string, ad: string): Promise<ListeSonucu<T>> {
   try {
     const r = await fetch(url, { cache: "no-store" });
@@ -80,7 +75,6 @@ async function listeGetir<T>(url: string, ad: string): Promise<ListeSonucu<T>> {
   }
 }
 
-// Şifre gücü: 0-4 puan
 function sifreGucu(s: string) {
   const kurallar = [
     { ad: "En az 8 karakter", tamam: s.length >= 8 },
@@ -94,21 +88,19 @@ function sifreGucu(s: string) {
   return { kurallar, puan, etiket, renk };
 }
 
-// Kullanıcı listesini giriş/çıkış kayıtlarından çıkarır.
-// Böylece kullanıcılar API'si yoksa (404) veya boşsa da tablo dolar.
 function kullanicilariTuret(kayitlar: OturumKaydi[]): Kullanici[] {
   const harita = new Map<string, Kullanici>();
   const sirali = [...kayitlar].sort((a, b) => zamanDamgasi(a.zaman) - zamanDamgasi(b.zaman));
 
   for (const o of sirali) {
     const email = (o.email || "").trim().toLowerCase();
-    if (!email || o.rol === "admin") continue; // yönetici, kullanıcı listesinde sayılmaz
+    if (!email || o.rol === "admin") continue;
 
     const k = harita.get(email) ?? {
       email, ad: o.ad || "", rol: o.rol,
       ilkGiris: o.zaman, sonGiris: "", sonCikis: undefined, girisSayisi: 0,
     };
-    if (o.ad) k.ad = o.ad; // en güncel ad
+    if (o.ad) k.ad = o.ad;
     if (o.olay === "giris") { k.sonGiris = o.zaman; k.girisSayisi += 1; }
     if (o.olay === "cikis") k.sonCikis = o.zaman;
     harita.set(email, k);
@@ -122,7 +114,6 @@ const ADMIN_GECMIS_KEY = "admin:oturumGecmisi";
 const OTURUM_SURESI_MS = 24 * 60 * 60 * 1000;
 const OTOMATIK_YENILEME_MS = 30 * 1000;
 
-// Yöneticinin kendi panel oturumları (giriş, çıkış, nasıl kapandığı)
 type AdminOturum = { giris: string; cikis?: string; kapanis?: "cikis" | "suresi-doldu" | "kapatilmadi" };
 
 function adminGecmisOku(): AdminOturum[] {
@@ -135,10 +126,9 @@ function adminGecmisOku(): AdminOturum[] {
 }
 
 function adminGecmisYaz(liste: AdminOturum[]) {
-  try { localStorage.setItem(ADMIN_GECMIS_KEY, JSON.stringify(liste.slice(-20))); } catch { /* yoksay */ }
+  try { localStorage.setItem(ADMIN_GECMIS_KEY, JSON.stringify(liste.slice(-20))); } catch {}
 }
 
-// Açık kalmış son oturumu kapatır (çıkış, süre dolması veya yeni giriş nedeniyle)
 function sonOturumuKapat(liste: AdminOturum[], zaman: string, kapanis: AdminOturum["kapanis"]) {
   const son = liste[liste.length - 1];
   if (son && !son.cikis && !son.kapanis) {
@@ -147,7 +137,6 @@ function sonOturumuKapat(liste: AdminOturum[], zaman: string, kapanis: AdminOtur
   return liste;
 }
 
-// 3 sa 25 dk · 12 dk 40 sn · 45 sn
 function sureYaz(ms: number) {
   if (!Number.isFinite(ms) || ms < 0) return "—";
   const sn = Math.floor(ms / 1000);
@@ -161,7 +150,6 @@ function sureYaz(ms: number) {
   return `${s} sn`;
 }
 
-// Gerçek CSV kaçışı: tırnak "" olur; virgül, tırnak veya satır sonu varsa alan tırnağa alınır
 function csvHucre(deger: unknown) {
   if (deger == null) return "";
   const metin = typeof deger === "object" ? JSON.stringify(deger) : String(deger);
@@ -173,7 +161,6 @@ function csvIndir(veri: Record<string, unknown>[], dosyaAdi: string) {
     alert("İndirilecek veri yok!");
     return;
   }
-  // Tüm kayıtlardaki alanları topla (sadece ilk kayda bakınca eksik sütun oluyordu)
   const basliklar = Array.from(new Set(veri.flatMap((v) => Object.keys(v))));
   const satirlar = [
     basliklar.map(csvHucre).join(","),
@@ -187,7 +174,7 @@ function csvIndir(veri: Record<string, unknown>[], dosyaAdi: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url); // bellek sızıntısını önle
+  URL.revokeObjectURL(url);
 }
 
 export default function AdminSayfasi() {
@@ -224,7 +211,6 @@ export default function AdminSayfasi() {
   const [teshis, setTeshis] = useState<Record<string, unknown> | null>(null);
   const [baglantiTest, setBaglantiTest] = useState<{ durum: "test" | "basarili" | "hata"; mesaj: string } | null>(null);
 
-  // Verileri paralel yükle; biri başarısız olsa bile diğerleri gelir
   async function verileriYukle(): Promise<string[]> {
     const [k, u, o] = await Promise.all([
       listeGetir<Kurs>("/api/admin/kurslar", "Kurslar"),
@@ -238,7 +224,6 @@ export default function AdminSayfasi() {
     const kullaniciListesi = u.veri.length > 0 ? u.veri : turetilen;
     setKullanicilar(kullaniciListesi);
 
-    // Kullanıcılar API'si hata verdi ama liste kayıtlardan çıkarılabildiyse uyarı gösterme
     const kullaniciHatasi = u.hata && turetilen.length === 0 ? u.hata : null;
     const hatalar = [k.hata, kullaniciHatasi, o.hata].filter((h): h is string => !!h);
     setYuklemeHatalari(hatalar);
@@ -246,7 +231,6 @@ export default function AdminSayfasi() {
     return hatalar;
   }
 
-  // Yöneticinin panel giriş/çıkışını da sunucudaki "Giriş / Çıkış Kayıtları"na yaz
   async function adminOlayiBildir(olay: "giris" | "cikis") {
     try {
       const r = await fetch("/api/admin/olay", {
@@ -268,7 +252,6 @@ export default function AdminSayfasi() {
     }
   }
 
-  // "Bağlantıyı test et": oturumu ve tüm admin uç noktalarını dener, sonucu gösterir
   async function baglantiyiTestEt() {
     if (baglantiTest?.durum === "test") return;
     setBaglantiTest({ durum: "test", mesaj: "Test ediliyor..." });
@@ -292,7 +275,7 @@ export default function AdminSayfasi() {
           if (d.okuma !== "tamam") hatalar.push(`Kayıt dosyası okunamıyor: ${String(d.okuma)}`);
           if (d.yazma !== "tamam") hatalar.push(`data/ klasörüne yazılamıyor: ${String(d.yazma)}`);
         }
-      } catch { /* teşhis isteğe bağlı */ }
+      } catch {}
       const ms = Math.round(performance.now() - baslangic);
       const saat = new Date().toLocaleTimeString("tr-TR");
       setBaglantiTest(
@@ -313,7 +296,6 @@ export default function AdminSayfasi() {
         await verileriYukle();
       } else {
         setGirdi(false);
-        // Sunucu oturumu bitmiş ama tarayıcıda giriş zamanı kalmışsa: oturum süresi dolmuş demektir
         try {
           const eski = localStorage.getItem(GIRIS_ZAMANI_KEY);
           if (eski) {
@@ -324,7 +306,7 @@ export default function AdminSayfasi() {
             localStorage.removeItem(GIRIS_ZAMANI_KEY);
             setGirisZamani(null);
           }
-        } catch { /* yoksay */ }
+        } catch {}
       }
     } catch {
       setGirdi(false);
@@ -334,13 +316,12 @@ export default function AdminSayfasi() {
   }
 
   useEffect(() => {
-    try { setGirisZamani(localStorage.getItem(GIRIS_ZAMANI_KEY)); } catch { /* yoksay */ }
+    try { setGirisZamani(localStorage.getItem(GIRIS_ZAMANI_KEY)); } catch {}
     setAdminGecmis(adminGecmisOku());
     oturumKontrolEt();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Oturum süresi sayacı: Güvenlik sekmesi açıkken her saniye güncellenir
   useEffect(() => {
     if (!girdi || sekme !== "ayarlar") return;
     setSimdi(Date.now());
@@ -348,8 +329,6 @@ export default function AdminSayfasi() {
     return () => clearInterval(id);
   }, [girdi, sekme]);
 
-  // Giriş/çıkış kayıtları kendiliğinden güncellensin:
-  // 30 saniyede bir ve panele geri dönüldüğünde (sekme/pencere odağı) yeniden yükle
   useEffect(() => {
     if (!girdi) return;
     const yenile = () => {
@@ -383,12 +362,11 @@ export default function AdminSayfasi() {
           const simdi = new Date().toISOString();
           localStorage.setItem(GIRIS_ZAMANI_KEY, simdi);
           setGirisZamani(simdi);
-          // Önceki oturum çıkış yapılmadan bırakıldıysa onu "kapatılmadı" olarak işaretle
           const liste = sonOturumuKapat(adminGecmisOku(), simdi, "kapatilmadi");
           liste.push({ giris: simdi });
           adminGecmisYaz(liste);
           setAdminGecmis(adminGecmisOku());
-        } catch { /* yoksay */ }
+        } catch {}
         await adminOlayiBildir("giris");
         setGirdi(true);
         await verileriYukle();
@@ -404,7 +382,7 @@ export default function AdminSayfasi() {
 
   function sekmeyeGec(id: Sekme) {
     setSekme(id);
-    setAra(""); // masaüstünde sıfırlanıyordu, mobilde sıfırlanmıyordu
+    setAra("");
   }
 
   function duzenle(k: Kurs) {
@@ -524,13 +502,11 @@ export default function AdminSayfasi() {
   }
 
   async function cikis() {
-    await adminOlayiBildir("cikis"); // oturum silinmeden ÖNCE yazılmalı
+    await adminOlayiBildir("cikis");
     try {
       await fetch("/api/admin/giris", { method: "DELETE" });
     } catch {
-      // yine de arayüzden çık
     }
-    // Çıkışta veriler hafızada kalmasın
     setKurslar([]); setKullanicilar([]); setOturumlar([]);
     setForm(BOS); setDuzenlenen(null);
     setHata(""); setMesaj(""); setAra("");
@@ -542,7 +518,7 @@ export default function AdminSayfasi() {
       adminGecmisYaz(liste);
       setAdminGecmis(liste);
       localStorage.removeItem(GIRIS_ZAMANI_KEY);
-    } catch { /* yoksay */ }
+    } catch {}
     setGirisZamani(null);
     setGirdi(false);
   }
@@ -622,7 +598,6 @@ export default function AdminSayfasi() {
 
   return (
     <div className="flex min-h-screen bg-slate-900 text-slate-100">
-      {/* Sol Sidebar */}
       <aside className="hidden w-72 shrink-0 flex-col justify-between border-r border-slate-800 bg-slate-950/60 p-6 md:flex">
         <div className="space-y-8">
           <div className="flex items-center gap-3 px-2">
@@ -660,7 +635,6 @@ export default function AdminSayfasi() {
         </div>
       </aside>
 
-      {/* Ana İçerik Alanı */}
       <main className="min-w-0 flex-1 overflow-y-auto px-4 py-8 md:px-10">
         <div className="mx-auto max-w-5xl space-y-8">
 
@@ -887,7 +861,6 @@ export default function AdminSayfasi() {
                 </div>
               </div>
 
-              {/* ===== Giriş / çıkış kayıtları ===== */}
               <div className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950/40 p-6 shadow-2xl backdrop-blur-xl md:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -993,7 +966,6 @@ export default function AdminSayfasi() {
                   <p className="mt-1 text-sm text-slate-400">{t("Oturumunu, yönetici şifreni ve panelin güvenlik durumunu buradan yönet.")}</p>
                 </div>
 
-                {/* Durum kartları */}
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{t("Oturum")}</p>
@@ -1031,7 +1003,6 @@ export default function AdminSayfasi() {
                 </div>
 
                 <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-                  {/* Şifre değiştir */}
                   <form onSubmit={sifreGuncelle} className={`${kart} space-y-5`}>
                     <div className="border-b border-slate-800 pb-4">
                       <h2 className="text-base font-semibold text-white">{t("Şifre Değiştir")}</h2>
@@ -1102,7 +1073,6 @@ export default function AdminSayfasi() {
                   </form>
 
                   <div className="space-y-6">
-                    {/* Oturum yönetimi */}
                     <div className={`${kart} space-y-4`}>
                       <div>
                         <h2 className="text-base font-semibold text-white">{t("Oturum Yönetimi")}</h2>
@@ -1152,7 +1122,6 @@ export default function AdminSayfasi() {
                       )}
                     </div>
 
-                    {/* Yöneticinin kendi oturum geçmişi */}
                     <div className={`${kart} space-y-4`}>
                       <div>
                         <h2 className="text-base font-semibold text-white">{t("Panel Giriş / Çıkışlarım")}</h2>
@@ -1194,7 +1163,6 @@ export default function AdminSayfasi() {
                       )}
                     </div>
 
-                    {/* Öneriler */}
                     <div className={`${kart} space-y-3`}>
                       <h2 className="text-base font-semibold text-white">{t("Güvenlik Önerileri")}</h2>
                       <ul className="space-y-2.5 text-xs leading-relaxed text-slate-400">

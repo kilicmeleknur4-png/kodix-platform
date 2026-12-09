@@ -1,17 +1,3 @@
-// DOSYA YOLU: app/auth.ts
-// app/auth.ts
-// TARAYICI TARAFI kimlik doğrulama yardımcıları.
-//
-// GÜVENLİK NOTU (Hafta 4, 11, 12):
-//   Eskiden bütün hesaplar ve şifreler (açık metin) localStorage'da tutuluyordu
-//   ve giriş kontrolü tarayıcıda yapılıyordu. Artık:
-//     - Kayıt, giriş ve çıkış SUNUCUDAKİ /api/auth/* uç noktalarında yapılır.
-//     - Şifre tarayıcıda hiçbir yere kaydedilmez.
-//     - Oturum, JavaScript'in okuyamadığı HttpOnly bir çerezdedir.
-//   localStorage'da yalnızca ad / e-posta / rol gibi GÖRÜNTÜLEME bilgisi kalır.
-//   Bu bilgi elle değiştirilse bile bir işe yaramaz: sunucu yetkiyi kendi
-//   kaydına göre verir ve oturumuDogrula() sayfa açılınca önbelleği düzeltir.
-
 export type Rol = "egitmen" | "ogrenci";
 
 export type Kullanici = {
@@ -26,16 +12,12 @@ const AKTIF = "aktifKullanici";
 const GIRIS = "girisYapti";
 const PROFIL_ON_EK = "profil:v2:";
 
-// Eski sürümden kalan, şifreleri açık metin içeren listeyi tarayıcıdan temizle.
 if (typeof window !== "undefined") {
   try {
     localStorage.removeItem("kayitliKullanicilar");
   } catch {
-    /* localStorage kapalı olabilir */
   }
 }
-
-/* ------------------------- Yardımcılar ------------------------- */
 
 async function istek(url: string, secenek: RequestInit = {}) {
   const r = await fetch(url, {
@@ -51,7 +33,6 @@ function rolDuzelt(r: unknown): Rol {
   return r === "egitmen" ? "egitmen" : "ogrenci";
 }
 
-/** Profil fotoğrafının adresini, sayfaların okuduğu profil kaydına yazar. */
 export function avatarOnbellegeYaz(email: string, url: string | null) {
   try {
     const anahtar = `${PROFIL_ON_EK}${email.trim().toLowerCase()}`;
@@ -61,11 +42,9 @@ export function avatarOnbellegeYaz(email: string, url: string | null) {
     localStorage.setItem(anahtar, JSON.stringify({ ...veri, email, avatarUrl: url ?? "" }));
     window.dispatchEvent(new Event("profil-guncellendi"));
   } catch {
-    /* yoksay */
   }
 }
 
-/** Sunucudan gelen hesabı görüntüleme önbelleğine yazar. */
 function onbellegeYaz(h: SunucuHesabi) {
   const kullanici: Kullanici = {
     ad: h.ad?.trim() || "Kullanıcı",
@@ -84,14 +63,11 @@ function onbellegiTemizle() {
   window.dispatchEvent(new Event("auth-degisti"));
 }
 
-/* ------------------------- Dışa açık fonksiyonlar ------------------------- */
-
-/** Kayıt sayfası çağırır. Hata varsa metin, başarılıysa "" döner. */
 export async function kayitOl(ad: string, email: string, sifre: string): Promise<string> {
   try {
     const { ok, govde } = await istek("/api/auth/kayit", {
       method: "POST",
-      body: JSON.stringify({ ad, email, sifre }), // rol GÖNDERİLMEZ; sunucu belirler
+      body: JSON.stringify({ ad, email, sifre }),
     });
     return ok ? "" : govde?.error || "Kayıt yapılamadı.";
   } catch {
@@ -99,7 +75,6 @@ export async function kayitOl(ad: string, email: string, sifre: string): Promise
   }
 }
 
-/** Giriş sayfası çağırır. Hata varsa metin, başarılıysa "" döner. */
 export async function girisYap(email: string, sifre: string): Promise<string> {
   if (!email.trim() || !sifre) return "E-posta ve şifre gerekli.";
   try {
@@ -119,18 +94,11 @@ export async function cikisYap(): Promise<void> {
   try {
     await istek("/api/auth/cikis", { method: "POST" });
   } catch {
-    /* sunucuya ulaşılamasa da yerel önbellek temizlenir */
   }
   onbellegiTemizle();
 }
 
-/**
- * Oturumu sunucuya sorar ve yerel önbelleği sunucunun cevabına göre düzeltir.
- * Navbar her sayfa açılışında çağırır. localStorage'da rol elle "admin" ya da
- * "egitmen" yapılmışsa burada sunucudaki gerçek değerle değiştirilir.
- */
 export async function oturumuDogrula(): Promise<Kullanici | null> {
-  // Hiç giriş yapılmamışsa sunucuya sormaya gerek yok (oturum çerezi zaten girişte verilir).
   if (!girisVarMi()) return null;
   try {
     const { ok, durum, govde } = await istek("/api/auth/ben", { cache: "no-store" });
@@ -140,12 +108,10 @@ export async function oturumuDogrula(): Promise<Kullanici | null> {
     }
     if (durum === 401 && girisVarMi()) onbellegiTemizle();
   } catch {
-    /* ağ hatasında önbelleğe dokunma */
   }
   return null;
 }
 
-/** Görüntüleme amaçlıdır. Yetki kararı için KULLANILMAZ; yetkiyi sunucu verir. */
 export function girisVarMi(): boolean {
   try {
     return localStorage.getItem(GIRIS) === "1";
@@ -154,7 +120,6 @@ export function girisVarMi(): boolean {
   }
 }
 
-/** Görüntüleme amaçlı önbellek (ad, e-posta, rol). Yetki kararı için KULLANILMAZ. */
 export function aktifKullanici(): Kullanici | null {
   try {
     const veri = JSON.parse(localStorage.getItem(AKTIF) || "null");
@@ -169,7 +134,6 @@ export function aktifKullanici(): Kullanici | null {
   }
 }
 
-/** Kullanıcının kendi adını sunucuda günceller. Hata varsa metin, başarılıysa "" döner. */
 export async function adSoyadGuncelle(yeniAd: string): Promise<string> {
   const ad = yeniAd.trim().replace(/\s+/g, " ");
   if (ad.length < 2) return "Ad ve soyad en az 2 karakter olmalıdır.";

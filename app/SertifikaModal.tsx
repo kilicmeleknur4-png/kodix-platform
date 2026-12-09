@@ -1,7 +1,6 @@
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
-import React from "react";
 
 type Props = {
   acik: boolean;
@@ -13,18 +12,6 @@ type Props = {
   egitmen: string;
   unvan: string;
 };
-
-export function sertifikaAdiBul(kullanici: any): string {
-  if (!kullanici) return "Öğrenci";
-  return (
-    kullanici.adSoyad ||
-    kullanici.fullName ||
-    kullanici.isim ||
-    kullanici.name ||
-    kullanici.ad ||
-    (kullanici.email ? String(kullanici.email).split("@")[0] : "Öğrenci")
-  );
-}
 
 export default function SertifikaModal(p: Props) {
   const t = useCeviri();

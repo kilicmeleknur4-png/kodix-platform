@@ -1,8 +1,3 @@
-// app/kurslar/kursIcerik.ts
-// Kursların içeriği (bölümler, adımlar, görev anahtar kelimeleri).
-// Eskiden yalnızca tarayıcıdaki kurs sayfasının içindeydi. Sertifikanın SUNUCUDA
-// doğrulanabilmesi için (hangi adımlar var, görev cevabı doğru mu?) ayrı bir
-// modüle taşındı; hem sayfa hem de /api/ilerleme ve /api/sertifika buradan okur.
 import { ekKurslar, type AdimTuru, type DersAdimi, type KursDetay } from "../ekKurslar";
 
 export type { AdimTuru, DersAdimi, KursBolumu, KursDetay } from "../ekKurslar";
@@ -447,7 +442,6 @@ export function kursAdimlari(kurs: KursDetay): DersAdimi[] {
   return kurs.mufredat.flatMap((b) => b.adimlar);
 }
 
-/** Görev cevabı, adımın bütün anahtar kelimelerini içeriyor mu? (Sayfa ve sunucu aynı kuralı kullanır.) */
 export function cevapDogruMu(adim: DersAdimi, cevap: string): boolean {
   const kucuk = cevap.toLowerCase();
   return adim.anahtar.every((k) => kucuk.includes(k.toLowerCase()));

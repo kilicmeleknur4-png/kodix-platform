@@ -1,10 +1,3 @@
-// DOSYA YOLU: app/api/admin/kurslar/route.ts
-// app/api/admin/kurslar/route.ts
-// Admin paneli kurs listesini buradan okur ve yeni kursu buraya gönderir.
-// GÜVENLİK:
-//  - Her iki işlem de admin oturumu ister (yetki sunucuda kontrol edilir).
-//  - POST'ta CSRF/köken denetimi yapılır.
-//  - Gelen veri sunucuda doğrulanır (izin listesi, tip ve uzunluk kontrolü).
 import { NextRequest, NextResponse } from "next/server";
 import { adminMi } from "@/app/lib/adminOturum";
 import { kurslariOku, kurslariYaz } from "@/app/lib/Kursdepo";

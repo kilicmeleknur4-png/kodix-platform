@@ -1,23 +1,8 @@
-// app/lib/ilerlemeDepo.ts
-// SUNUCU TARAFI kurs ilerlemesi ve sertifika kayıtları.
-//
-// Eskiden hangi adımların tamamlandığı ve sertifika numarası tarayıcının
-// localStorage alanında tutuluyordu. F12 → Application → Local Storage'dan
-// bir satır eklemek, kursu hiç bitirmeden sertifika "kazanmaya" yetiyordu
-// (Bozuk Erişim Denetimi — OWASP A01, Hafta 11).
-//
-// Artık:
-//   - Tamamlanan adımlar sunucuda, hesabın kimliğine bağlı olarak tutulur.
-//   - Bir adım ancak sunucu görev cevabını doğrularsa tamamlanmış sayılır.
-//   - Sertifika ancak sunucudaki kayıtta kursun BÜTÜN adımları tamamsa verilir.
-//   - Sertifika numarası tahmin edilemez (kriptografik rastgele) ve
-//     /api/sertifika/dogrula ile herkes tarafından doğrulanabilir.
-
 import { randomBytes } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 
-type IlerlemeVerisi = Record<string, Record<string, number[]>>; // hesapId → slug → adım id'leri
+type IlerlemeVerisi = Record<string, Record<string, number[]>>;
 
 export type SertifikaKaydi = {
   no: string;
@@ -31,7 +16,6 @@ export type SertifikaKaydi = {
   tarih: string;
 };
 
-/** İstemciye dönen sertifika: hesap kimliği (iç bilgi) DÖNMEZ. */
 export type SertifikaOzeti = Omit<SertifikaKaydi, "hesapId">;
 
 export function sertifikaOzeti(s: SertifikaKaydi): SertifikaOzeti {
@@ -53,7 +37,6 @@ const SERTIFIKA_DOSYA = path.join(KLASOR, "sertifikalar.json");
 
 const g = globalThis as unknown as { __ilerlemeKuyruk?: Promise<unknown> };
 
-/** Aynı anda gelen iki yazma birbirinin üzerine yazmasın diye işler sıraya alınır. */
 function sirayla<T>(is: () => Promise<T>): Promise<T> {
   const onceki = g.__ilerlemeKuyruk ?? Promise.resolve();
   const sonuc = onceki.then(is, is);
@@ -66,7 +49,7 @@ async function jsonOku<T>(dosya: string, varsayilan: T): Promise<T> {
     return JSON.parse((await fs.readFile(dosya, "utf-8")).replace(/^﻿/, "")) as T;
   } catch (e) {
     if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return varsayilan;
-    throw e; // bozuk dosyanın üzerine boş veri yazılmasın
+    throw e;
   }
 }
 
@@ -83,15 +66,12 @@ async function jsonYaz(dosya: string, veri: unknown) {
   }
 }
 
-/* ------------------------- İlerleme ------------------------- */
-
 export async function ilerlemeOku(hesapId: string, slug: string): Promise<number[]> {
   const veri = await jsonOku<IlerlemeVerisi>(ILERLEME_DOSYA, {});
   const liste = veri[hesapId]?.[slug];
   return Array.isArray(liste) ? liste : [];
 }
 
-/** Adımı tamamlandı olarak kaydeder ve güncel listeyi döner. */
 export function adimTamamla(hesapId: string, slug: string, adimId: number): Promise<number[]> {
   return sirayla(async () => {
     const veri = await jsonOku<IlerlemeVerisi>(ILERLEME_DOSYA, {});
@@ -103,12 +83,8 @@ export function adimTamamla(hesapId: string, slug: string, adimId: number): Prom
   });
 }
 
-/* ------------------------- Sertifika ------------------------- */
-
-// Karışmaya açık harfler (0/O, 1/I) çıkarıldı.
 const ALFABE = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-/** Tahmin edilemez sertifika numarası: KDX-2026-7QH4M2XK */
 function sertifikaNoUret(): string {
   const baytlar = randomBytes(8);
   let kod = "";
@@ -128,7 +104,6 @@ export async function sertifikaBul(no: string): Promise<SertifikaKaydi | null> {
   return liste.find((s) => s.no === no) ?? null;
 }
 
-/** Sertifikayı verir. Aynı kurs için ikinci kez çağrılırsa mevcut sertifikayı döner. */
 export function sertifikaVer(
   bilgi: Omit<SertifikaKaydi, "no" | "tarih">
 ): Promise<SertifikaKaydi> {

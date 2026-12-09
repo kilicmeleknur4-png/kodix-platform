@@ -1,9 +1,3 @@
-// app/api/sertifika/route.ts
-// Sertifikalar SUNUCUDA verilir (Hafta 11 — Bozuk Erişim Denetimi).
-//   GET               → oturumdaki kullanıcının sertifikaları
-//   POST { slug }     → sunucudaki ilerleme kaydında kursun BÜTÜN adımları tamamsa
-//                       sertifika verilir (aynı kurs için tekrar çağrılırsa aynı sertifika döner)
-// Tarayıcının "kursu bitirdim" demesi yetmez; karar sunucudaki kayda göre verilir.
 import { NextRequest, NextResponse } from "next/server";
 import { csrfKontrol, hizSiniri } from "@/app/lib/guvenlik";
 import { girisGerekli } from "@/app/lib/kullaniciHesap";
@@ -44,7 +38,6 @@ export async function POST(req: NextRequest) {
   const adimlar = kursAdimlari(kurs);
   const eksik = adimlar.filter((a) => !tamamlanan.includes(a.id)).length;
   if (adimlar.length === 0 || eksik > 0) {
-    // Kimlik var ama bu işlem için yetki (kursu bitirmiş olmak) yok → 403
     return NextResponse.json(
       { success: false, error: `Sertifika için ${eksik} adım daha tamamlanmalı.` },
       { status: 403 }

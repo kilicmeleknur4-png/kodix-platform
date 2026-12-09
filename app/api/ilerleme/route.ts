@@ -1,9 +1,3 @@
-// app/api/ilerleme/route.ts
-// Kurs ilerlemesi SUNUCUDA tutulur ve doğrulanır (Hafta 10, 11).
-//   GET  ?slug=...                      → oturumdaki kullanıcının o kurstaki tamamlanan adımları
-//   POST { slug, adimId, cevap }        → cevap sunucuda kontrol edilir; doğruysa adım kaydedilir
-// Hangi kullanıcının ilerlemesinin okunacağı/yazılacağı istekten DEĞİL, oturumdan
-// belirlenir; başkasının ilerlemesi okunamaz veya değiştirilemez (IDOR/BOLA).
 import { NextRequest, NextResponse } from "next/server";
 import { csrfKontrol, hizSiniri } from "@/app/lib/guvenlik";
 import { girisGerekli } from "@/app/lib/kullaniciHesap";
@@ -58,7 +52,6 @@ export async function POST(req: NextRequest) {
 
   if (typeof cevap !== "string" || cevap.length > 20000) return hata("Geçersiz cevap.", 400);
 
-  // Doğruluk kararını SUNUCU verir; tarayıcının "doğru" demesine güvenilmez.
   if (!cevapDogruMu(adim, cevap)) {
     return NextResponse.json({
       success: true,

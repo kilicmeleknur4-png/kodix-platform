@@ -1,4 +1,3 @@
-// app/profil/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -210,10 +209,6 @@ function cleanUrl(value: string): string | null {
   }
 }
 
-// Kullanıcının yazdığı adresi bağlantıya (href) koymadan önce denetler (Hafta 12).
-// React, JSX içindeki METNİ kendiliğinden kodlar ama href'e konan değeri denetlemez:
-// <a href="javascript:alert(1)"> tıklanınca kod çalıştırır. Kara liste aşılabildiği için
-// BEYAZ LİSTE kullanılır ve adres URL nesnesiyle ayrıştırılır.
 const IZINLI_SEMALAR = ["http:", "https:"];
 
 function guvenliAdres(adres: unknown): string | null {
@@ -222,7 +217,7 @@ function guvenliAdres(adres: unknown): string | null {
     const u = new URL(adres.trim());
     return IZINLI_SEMALAR.includes(u.protocol) ? u.href : null;
   } catch {
-    return null; // ayrıştırılamayan adres
+    return null;
   }
 }
 
@@ -236,9 +231,6 @@ function getBadges(courses: Kurs[]): Badge[] {
     { name: "5 kurs bitir", earned: completed >= 5 },
   ];
 }
-// İlerleme iki yerde tutulabiliyor (satinAlinanKurslar ve profil:kurslar).
-// Aynı kurs için ikisinden yüksek olanı alınır; hiç kayıt yoksa 0 kabul edilir.
-
 
 function tarihFormatla(tarih: string) {
   if (!tarih) return "-";
@@ -548,7 +540,6 @@ export default function ProfilPage() {
   const [photoMessage, setPhotoMessage] = useState<Message>(null);
   const [interestText, setInterestText] = useState("");
   const [secilenSertifika, setSecilenSertifika] = useState<Sertifika | null>(null);
-  // Sertifikalar yalnızca SUNUCUDAN okunur (localStorage'daki ilerlemeden üretilmez).
   const [sertifikalar, setSertifikalar] = useState<Sertifika[]>([]);
 
   useEffect(() => {
@@ -711,8 +702,6 @@ export default function ProfilPage() {
     window.location.href = "/";
   }
 
-  // Fotoğraf artık SUNUCUYA yüklenir (app/api/profil/foto). Burada yalnızca
-  // sunucunun döndürdüğü adres sayfa durumuna yazılır.
   function applyPhoto(url: string, text: string) {
     setProfile((current) => ({ ...current, avatarUrl: url }));
     setDraft((current) => ({ ...current, avatarUrl: url }));
@@ -738,7 +727,6 @@ export default function ProfilPage() {
 
     if (!file) return;
 
-    // Tarayıcıdaki ön kontrol yalnızca kolaylık içindir; asıl denetim sunucuda (Hafta 9).
     const onHata = fotoOnKontrol(file);
     if (onHata) {
       setPhotoMessage({ ok: false, text: onHata });
@@ -1151,7 +1139,7 @@ export default function ProfilPage() {
                       }}>
                         <p style={{ fontSize: "0.85rem", color: "var(--tm-9a9aae-475569)", marginBottom: "4px" }}>{t("Sertifika Sahibi")}</p>
                         <h3 style={{ fontSize: "1.4rem", color: "var(--tm-f8fafc-0f172a)", marginBottom: "16px" }}>{t(displayName)}</h3>
-                        
+
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", textAlign: "left", fontSize: "0.85rem", borderTop: "1px solid var(--tm-rgba255255255008-rgba1523420128)", paddingTop: "16px" }}>
                           <div>
                             <span style={{ color: "var(--tm-9a9aae-475569)", display: "block" }}>{t("Sertifika Numarası")}</span>

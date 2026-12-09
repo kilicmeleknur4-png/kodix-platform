@@ -1,7 +1,3 @@
-// DOSYA YOLU: app/TercihButonlari.tsx
-// app/TercihButonlari.tsx
-// Navbar için tema (koyu/açık) butonu ve dil (TR/EN/FR) menüsü.
-// Kullanım: import TercihButonlari from "@/app/TercihButonlari";  →  <TercihButonlari />
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -26,7 +22,6 @@ export default function TercihButonlari() {
   const acik = tema === "acik";
   const y = YAZI[dil];
 
-  // Menü dışına tıklanınca veya Esc'e basılınca kapat
   useEffect(() => {
     function disTik(e: MouseEvent) {
       if (kapRef.current && !kapRef.current.contains(e.target as Node)) setMenuAcik(false);

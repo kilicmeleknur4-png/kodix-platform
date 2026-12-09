@@ -1,9 +1,3 @@
-// app/api/sertifika/dogrula/route.ts
-// Bir sertifika numarasının gerçek olup olmadığını herkes doğrulayabilir
-// (ör. bir işveren CV'deki sertifikayı kontrol eder).
-//   GET ?no=KDX-2026-XXXXXXXX → { gecerli, ad, kurs, tarih }
-// GÜVENLİK: Yalnızca doğrulama için gereken en az veri döner (e-posta, hesap kimliği DÖNMEZ).
-// Numara taramasını zorlaştırmak için hız sınırı uygulanır ve numaralar tahmin edilemez.
 import { NextRequest, NextResponse } from "next/server";
 import { hizSiniri } from "@/app/lib/guvenlik";
 import { SERTIFIKA_NO_KALIBI, sertifikaBul } from "@/app/lib/ilerlemeDepo";

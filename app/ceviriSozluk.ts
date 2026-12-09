@@ -1,10 +1,3 @@
-// DOSYA YOLU: app/ceviriSozluk.ts
-// app/ceviriSozluk.ts
-// Türkçe → İngilizce (EN) ve Türkçe → Fransızca (FR) sözlükler.
-// Yeni bir metin çevirmek için iki sözlüğe de bir satır ekle:
-//   "Türkçe metin": "Çeviri",
-// Sözlükte olmayan metinler Türkçe görünür.
-
 export const EN: Record<string, string> = {
   "$ derleme başarılı ✓": "$ build successful ✓",
   "$ hedef:": "$ goal:",

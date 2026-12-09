@@ -1,8 +1,3 @@
-// DOSYA YOLU: app/lib/Kursdepo.ts
-// app/lib/Kursdepo.ts
-// Admin panelinden eklenen/düzenlenen kurslar data/kurslar.json dosyasında tutulur.
-// Not: Bu dosya başka bir dosyaya bağlı değildir (eski sürüm app/kurslar/veri.ts
-// dosyasını içe aktarıyordu; o dosya projede olmadığında hata veriyordu).
 import { promises as fs } from "fs";
 import path from "path";
 
@@ -15,7 +10,7 @@ export async function kurslariOku(): Promise<KursKaydi[]> {
     const veri = JSON.parse(await fs.readFile(DOSYA, "utf-8"));
     return Array.isArray(veri) ? veri : [];
   } catch {
-    return []; // dosya henüz yoksa boş liste
+    return [];
   }
 }
 

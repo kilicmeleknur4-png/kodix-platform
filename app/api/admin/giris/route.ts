@@ -1,5 +1,3 @@
-// DOSYA YOLU: app/api/admin/giris/route.ts
-// app/api/admin/giris/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import {
   adminSifresiAyarliMi,
@@ -19,11 +17,9 @@ import {
 
 export const dynamic = "force-dynamic";
 
-// Kaba kuvvet koruması: 15 dakika içinde 5 hatalı denemeden sonra 15 dakika kilit.
 const MAKS_DENEME = 5;
 const PENCERE_MS = 15 * 60 * 1000;
 
-// Oturum açık mı kontrol et (GET)
 export async function GET() {
   if (await oturumGecerliMi()) {
     return NextResponse.json({ success: true });
@@ -31,7 +27,6 @@ export async function GET() {
   return NextResponse.json({ success: false }, { status: 401 });
 }
 
-// Giriş Yap (POST)
 export async function POST(req: NextRequest) {
   const red = csrfKontrol(req);
   if (red) return red;
@@ -69,7 +64,6 @@ export async function POST(req: NextRequest) {
   );
 }
 
-// Çıkış Yap (DELETE)
 export async function DELETE(req: NextRequest) {
   const red = csrfKontrol(req);
   if (red) return red;

@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/blog/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -37,7 +36,6 @@ const yazilar = [
 
 export default function BlogPage() {
   const t = useCeviri();
-  // Hangi yazının açık olduğunu tutan state (ID bazlı)
   const [acikYazilar, setAcikYazilar] = useState<{ [key: string]: boolean }>({});
 
   const toggleYazi = (id: string) => {
@@ -55,7 +53,7 @@ export default function BlogPage() {
           <h1 className="text-4xl font-extrabold tracking-tight">{t("Yazılım ve Teknoloji Dünyası")}</h1>
           <p className="text-slate-400 text-lg">{t("En güncel makaleler, rehberler ve ipuçlarıyla bilgini taze tut.")}</p>
         </div>
-        
+
         <div className="grid gap-6">
           {yazilar.map((y) => {
             const isAcik = acikYazilar[y.id];
@@ -65,25 +63,24 @@ export default function BlogPage() {
                   <span className="px-3 py-1 bg-indigo-500/10 text-indigo-400 rounded-full font-medium">{t(y.kategori)}</span>
                   <span>{t(y.tarih)} • {t(y.sure)}</span>
                 </div>
-                
+
                 <h2 className="text-2xl font-bold tracking-tight text-white">
                   {t(y.baslik)}
                 </h2>
-                
+
                 <p className="text-slate-300 leading-relaxed">
                   {t(y.ozet)}
                 </p>
 
-                {/* Butona basıldığında açılan uzun detay kısmı */}
                 {isAcik && (
                   <div className="pt-2 text-slate-300 leading-relaxed border-t border-white/10 mt-4 animate-fadeIn">
                     <p>{t(y.detay)}</p>
                   </div>
                 )}
-                
+
                 <div className="pt-2">
-                  <button 
-                    onClick={() => toggleYazi(y.id)} 
+                  <button
+                    onClick={() => toggleYazi(y.id)}
                     className="text-indigo-400 font-semibold text-sm hover:underline inline-flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
                   >
                     {t(isAcik ? "← Daha Az Göster" : "Devamını Oku →")}
@@ -94,10 +91,9 @@ export default function BlogPage() {
           })}
         </div>
 
-        {/* Ana Sayfa Butonu */}
         <div className="pt-8 pb-12 flex justify-center">
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-md"
           >
             {t("← Ana Sayfaya Dön")}

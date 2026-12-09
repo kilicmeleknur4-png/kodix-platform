@@ -1,6 +1,3 @@
-// app/api/admin/olay/route.ts
-// POST: Yöneticinin panel giriş/çıkışını "Giriş / Çıkış Kayıtları"na yazar.
-// GET : Teşhis. Kayıt dosyası nerede, okunuyor mu, yazılabiliyor mu?
 import { NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
@@ -12,8 +9,6 @@ export const dynamic = "force-dynamic";
 
 const YONETICI_EMAIL = "yonetici@kodix.local";
 
-// GÜVENLİK (Hafta 10): Hata yanıtında iç ayrıntı (tam dosya yolu, hata metni) sızdırılmaz.
-// Yalnızca kısa hata kodu (ör. EACCES) döner; ayrıntı sunucu günlüğüne yazılır.
 function hataMetni(e: unknown) {
   console.error("[admin/olay]", e);
   return (e as NodeJS.ErrnoException)?.code || "BILINMEYEN_HATA";
@@ -30,7 +25,6 @@ export async function POST(req: Request) {
   try {
     ({ olay } = await req.json());
   } catch {
-    /* gövde yoksa aşağıda reddedilir */
   }
 
   if (olay !== "giris" && olay !== "cikis") {
@@ -52,10 +46,8 @@ export async function GET(req: Request) {
 
   const klasor = path.join(process.cwd(), "data");
   const dosya = path.join(klasor, "oturum-kayitlari.json");
-  // Tam sunucu yolu yerine proje içi göreli yol gösterilir.
   const sonuc: Record<string, unknown> = { klasor: "data/", dosya: "data/oturum-kayitlari.json" };
 
-  // 1) Dosya okunuyor mu, kaç kayıt var, sonuncusu ne zaman?
   try {
     const metin = await fs.readFile(dosya, "utf-8");
     const liste = JSON.parse(metin.replace(/^﻿/, ""));
@@ -69,7 +61,6 @@ export async function GET(req: Request) {
     sonuc.okuma = `HATA: ${hataMetni(e)}`;
   }
 
-  // 2) Klasöre yazılabiliyor mu?
   const deneme = path.join(klasor, `.yazma-testi-${Date.now()}.tmp`);
   try {
     await fs.mkdir(klasor, { recursive: true });

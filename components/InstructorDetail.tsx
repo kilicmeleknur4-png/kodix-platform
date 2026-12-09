@@ -1,4 +1,3 @@
-// components/InstructorDetail.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -6,8 +5,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { aktifKullanici } from "@/app/auth";
 import styles from "./instructor-detail.module.css";
-
-/* ===================== Tipler ===================== */
 
 export type Instructor = {
   isim: string;
@@ -35,8 +32,6 @@ type Yorum = {
 };
 
 type Siralama = "yeni" | "puan";
-
-/* ===================== Yardımcılar ===================== */
 
 function bas(ad: string) {
   return ad
@@ -68,10 +63,6 @@ function yorumAnahtari(slug: string) {
   return `egitmen:yorumlar:${slug}`;
 }
 
-/* ----- Örnek yorumlar -----
-   Sayfa boş görünmesin diye her eğitmene 3 örnek yorum üretilir.
-   Gerçek kullanıcı yorumları geldiğinde bu bölümü kaldırabilirsin
-   (ORNEK_YORUM_GOSTER = false). */
 const ORNEK_YORUM_GOSTER = true;
 
 const ornekIsimler = ["Elif T.", "Burak S.", "Ayşe K.", "Mehmet D.", "Selin Y.", "Oğuz A.", "Derya M.", "Kaan B."];
@@ -88,7 +79,7 @@ const ornekMetinler: ((kurs: string) => string)[] = [
 function ornekYorumlarUret(e: Instructor): Yorum[] {
   if (!ORNEK_YORUM_GOSTER) return [];
   const h = hash(e.slug);
-  const taban = Date.UTC(2026, 9, 28); // sabit tarih: sunucu ve tarayıcıda aynı sonuç
+  const taban = Date.UTC(2026, 9, 28);
   return [0, 1, 2].map((i) => ({
     id: `ornek-${e.slug}-${i}`,
     ad: ornekIsimler[(h + i * 3) % ornekIsimler.length],
@@ -98,8 +89,6 @@ function ornekYorumlarUret(e: Instructor): Yorum[] {
     ornek: true,
   }));
 }
-
-/* ===================== Küçük bileşenler ===================== */
 
 function Yildizlar({ puan, boyut = 16 }: { puan: number; boyut?: number }) {
   const t = useCeviri();
@@ -139,8 +128,6 @@ const IKON = {
   kod: "M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14",
 };
 
-/* ===================== Ana bileşen ===================== */
-
 export default function InstructorDetail({ instructor: e }: { instructor: Instructor }) {
   const t = useCeviri();
   const [kullanici, setKullanici] = useState<ReturnType<typeof aktifKullanici> | null>(null);
@@ -148,7 +135,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
   const [siralama, setSiralama] = useState<Siralama>("yeni");
   const [gosterilen, setGosterilen] = useState(4);
 
-  // Form
   const [puan, setPuan] = useState(0);
   const [uzerinde, setUzerinde] = useState(0);
   const [metin, setMetin] = useState("");
@@ -157,7 +143,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
 
   const ornekler = useMemo(() => ornekYorumlarUret(e), [e]);
 
-  // Kullanıcı ve kayıtlı yorumları yükle
   useEffect(() => {
     function yukle() {
       setKullanici(aktifKullanici() ?? null);
@@ -201,7 +186,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
     try {
       localStorage.setItem(yorumAnahtari(e.slug), JSON.stringify(liste));
     } catch {
-      /* depolama hatası yoksayılır */
     }
   }
 
@@ -255,7 +239,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
           {t("Tüm eğitmenler")}
         </Link>
 
-        {/* ===== Hero ===== */}
         <section className={styles.hero}>
           <div className={styles.heroSol}>
             <div className={styles.avatarKap}>
@@ -293,7 +276,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
           </div>
         </section>
 
-        {/* ===== İstatistikler ===== */}
         <section className={styles.istatistikler}>
           {[
             { ikon: IKON.yildiz, deger: e.puan.toFixed(1), etiket: "Eğitmen puanı" },
@@ -313,7 +295,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
           ))}
         </section>
 
-        {/* ===== İçerik ===== */}
         <section className={styles.grid}>
           <div className={styles.solKolon}>
             <article className={styles.kart}>
@@ -386,7 +367,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
           </aside>
         </section>
 
-        {/* ===== Yorumlar ===== */}
         <section id="yorumlar" className={styles.yorumlar}>
           <div className={styles.yorumBas}>
             <div>
@@ -403,7 +383,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
           </div>
 
           <div className={styles.yorumGrid}>
-            {/* Özet + form */}
             <div className={styles.yorumSol}>
               <div className={styles.kart}>
                 <div className={styles.ozet}>
@@ -483,7 +462,6 @@ export default function InstructorDetail({ instructor: e }: { instructor: Instru
               </form>
             </div>
 
-            {/* Liste */}
             <div className={styles.yorumListe}>
               {tumYorumlar.length === 0 ? (
                 <div className={styles.bosYorum}>

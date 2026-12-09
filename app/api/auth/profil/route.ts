@@ -1,9 +1,3 @@
-// app/api/auth/profil/route.ts
-// Kullanıcının KENDİ adını günceller.
-//  - Hangi hesabın güncelleneceği istemciden gelen bir id/e-postayla DEĞİL,
-//    oturum çerezinden belirlenir → başkasının kaydı değiştirilemez (IDOR/BOLA, Hafta 11).
-//  - Yalnızca "ad" alanı okunur; gövdeye "rol" veya "email" eklense de yazılmaz
-//    (mass assignment, Hafta 10).
 import { NextRequest, NextResponse } from "next/server";
 import { csrfKontrol, hizSiniri } from "@/app/lib/guvenlik";
 import { adDogrula, girisGerekli, hesapGuncelle, ozet } from "@/app/lib/kullaniciHesap";

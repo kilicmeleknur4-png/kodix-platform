@@ -1,7 +1,3 @@
-// DOSYA YOLU: app/api/admin/kurslar/[slug]/route.ts
-// app/api/admin/kurslar/[slug]/route.ts
-// Admin panelinde kurs düzenleme (PUT) ve silme (DELETE).
-// GÜVENLİK: CSRF/köken denetimi + sunucuda yetki kontrolü + veri doğrulama.
 import { NextRequest, NextResponse } from "next/server";
 import { adminMi } from "@/app/lib/adminOturum";
 import { kurslariOku, kurslariYaz } from "@/app/lib/Kursdepo";
@@ -37,7 +33,6 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   const i = liste.findIndex((k) => k.slug === slug);
   if (i === -1) return bulunamadi();
 
-  // Yalnızca doğrulanmış alanlar yazılır; slug değiştirilemez.
   liste[i] = { ...liste[i], ...sonuc.veri, slug };
   await kurslariYaz(liste);
   return NextResponse.json({ success: true, data: liste[i] });

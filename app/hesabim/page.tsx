@@ -1,5 +1,3 @@
-// DOSYA YOLU: app/hesabim/page.tsx
-// app/hesabim/page.tsx
 "use client";
 
 import Link from "next/link";
@@ -13,7 +11,7 @@ import {
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./hesabim.module.css";
-import SertifikaModal, { sertifikaAdiBul } from "@/app/SertifikaModal";
+import SertifikaModal from "@/app/SertifikaModal";
 import { sertifikalariGetir, type SunucuSertifikasi } from "@/app/lib/sertifikaIstemci";
 import {
   aktifKullanici,
@@ -28,8 +26,6 @@ import {
   FAVORI_OLAYI,
   type Favori,
 } from "../favoriler";
-
-/* ===================== Tipler ve sabitler ===================== */
 
 type SatinAlinanKurs = {
   id: number | string;
@@ -81,8 +77,6 @@ type SepetKurs = {
   price?: number;
 };
 
-/* ===================== Metinler (TR / EN) ===================== */
-
 const METIN = {
   tr: {
     sekme: {
@@ -104,7 +98,6 @@ const METIN = {
     kursiyer: "Kursiyer",
     epostaYok: "E-posta bilgisi bulunamadı",
     egitmen: "Eğitmen",
-    // Profil
     profilBaslik: "Profil Bilgileri",
     profilAciklama: "Hesap bilgilerini ve kişisel tercihlerini buradan görüntüleyebilirsin.",
     adSoyad: "Ad Soyad",
@@ -116,7 +109,6 @@ const METIN = {
     iptal: "İptal",
     adDuzenle: "Ad Soyad Düzenle",
     adGuncellendi: "Ad ve soyadınız başarıyla güncellendi.",
-    // Fotoğraf
     fotoDegistir: "Profil fotoğrafını değiştir",
     degistir: "Değiştir",
     fotoEkle: "Fotoğraf ekle",
@@ -129,20 +121,17 @@ const METIN = {
     fotoYuklenemedi: "Fotoğraf yüklenemedi.",
     fotoKaldirildi: "Fotoğraf kaldırıldı.",
     fotoKaldirilamadi: "Fotoğraf kaldırılamadı.",
-    // Tercihler
     tercihBaslik: "Görünüm ve Dil",
     tercihAciklama: "Seçimin bu cihazda kaydedilir ve tüm sayfalarda geçerli olur.",
     tema: "Tema",
     koyu: "Koyu",
     acik: "Açık",
     dil: "Dil",
-    // Öğrenim
     ogrenimAciklama: "Satın aldığın kursları ve öğrenim ilerlemelerini buradan takip edebilirsin.",
     kursYok: "Henüz bir kurs satın almadın.",
     kursYokAciklama: "Kendini geliştirmek için bir kurs seç ve öğrenmeye başla.",
     kurslariKesfet: "Kursları Keşfet",
     ilerleme: "İlerleme",
-    // Sertifika
     sertifikaAciklama: "Tamamladığın kurslar için kazandığın sertifikalar burada listelenir. Görüntülemek için herhangi birine tıklayabilirsin.",
     sertifikaYok: "Henüz bir sertifikan yok.",
     sertifikaYokAciklama: "Bir kursu %100 tamamladığında sertifikan burada görünecek.",
@@ -151,14 +140,12 @@ const METIN = {
     tamamlamaSertifikasi: "TAMAMLAMA SERTİFİKASI",
     sertifikaNo: "Sertifika No",
     goruntule: "Görüntüle →",
-    // Sepet
     sepetAciklama: "Sepetindeki kursları ve ödeme özetini görüntüle.",
     sepetBos: "Sepetin boş.",
     sepetBosAciklama: "Sepetine henüz herhangi bir kurs eklemedin.",
     kurs: "Kurs",
     toplamTutar: "TOPLAM TUTAR",
     odemeyeGec: "Güvenli Ödemeye Geç →",
-    // İstek listesi
     favorilerim: "Favorilerim",
     istekAciklama: "Kurslar sayfasında kalp simgesiyle favorilediğin kurslar burada listelenir.",
     istekBos: "İstek listen boş.",
@@ -166,7 +153,6 @@ const METIN = {
     kursaGit: "Kursa Git",
     favoridenCikar: "Favorilerden çıkar",
     favoridenCikarEtiket: (ad: string) => `${ad} kursunu favorilerden çıkar`,
-    // Ödeme yöntemleri
     odemeAciklama: "Kayıtlı ödeme yöntemlerini yönetebilir ve yeni kart ekleyebilirsin.",
     yeniKartEkle: "+ Yeni Kart Ekle",
     yeniKartBilgileri: "Yeni Kart Bilgileri",
@@ -184,7 +170,6 @@ const METIN = {
     kayitliKart: "KAYITLI KART",
     skt: "SKT",
     sil: "Sil",
-    // Geçmiş
     gecmisAciklama: "Geçmiş siparişlerini, satın aldığın kursları ve ödeme kayıtlarını buradan görüntüleyebilirsin.",
     gecmisYok: "Henüz satın alma işlemi bulunmuyor.",
     gecmisYokAciklama: "Bir kurs satın aldığında siparişlerin burada görüntülenecek.",
@@ -404,7 +389,6 @@ const METIN = {
   },
 } as const;
 
-/** Bileşenlerde: const { m, dil } = useMetin(); */
 function useMetin() {
   const { dil } = useTercihler();
   return { m: METIN[dil], dil };
@@ -418,9 +402,6 @@ const SATIN_ALINAN_KEY = "satinAlinanKurslar";
 const PROFIL_KURS_KEY = "profil:kurslar";
 const ODEME_KEY = "odemeGecmisi";
 
-/* ===================== Profil fotoğrafı ===================== */
-
-// /profil sayfasıyla aynı anahtar: fotoğraf iki sayfada da ortak görünür
 const PROFIL_ON_EK = "profil:v2:";
 const ESKI_PROFIL_KEY = "profil:v2";
 
@@ -450,7 +431,6 @@ function profilVerisiOku(): Record<string, unknown> {
       }
     }
   } catch {
-    // yoksay
   }
   return {};
 }
@@ -460,7 +440,6 @@ function avatarOku(): string {
   return typeof url === "string" ? url : "";
 }
 
-// Resmi ortadan kare kırpar, 256x256 JPEG'e küçültür (localStorage'a sığsın diye)
 async function resmiKucult(dosya: File): Promise<string> {
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const okuyucu = new FileReader();
@@ -521,8 +500,6 @@ function AvatarGorsel({
   }
   return <div className={className}>{harf}</div>;
 }
-
-/* ===================== Menü ===================== */
 
 function Ikon({ children }: { children: ReactNode }) {
   return (
@@ -621,8 +598,6 @@ const SEKMELER = [
 
 type SekmeId = (typeof SEKMELER)[number]["id"];
 
-/* ===================== Yardımcı fonksiyonlar ===================== */
-
 function listeOku<T>(anahtar: string): T[] {
   try {
     const data = JSON.parse(localStorage.getItem(anahtar) || "[]");
@@ -660,7 +635,6 @@ function tarihFormatla(tarih: string, dil: Dil = "tr") {
   });
 }
 
-// Görünecek adı belirler: kayıtlı ad varsa o, yoksa e-postanın @ öncesi, yoksa boş.
 function gorunenAdiBul(kullanici: Kullanici | null): string {
   if (!kullanici) return "";
   const ad = kullanici.ad?.trim();
@@ -669,8 +643,6 @@ function gorunenAdiBul(kullanici: Kullanici | null): string {
   return "";
 }
 
-// İlerleme iki yerde tutulabiliyor (satinAlinanKurslar ve profil:kurslar).
-// Aynı kurs için ikisinden yüksek olanı alınır; hiç kayıt yoksa 0 kabul edilir.
 function ilerlemeBul(
   kurs: { id: number | string; title: string; progress?: number },
   profilKurslari: { id?: number | string; title?: string; progress?: number }[]
@@ -690,9 +662,6 @@ function ilerlemeBul(
   return Math.min(100, Math.max(0, enYuksek));
 }
 
-// GÜVENLİK (Hafta 11): Sertifikalar eskiden localStorage'daki kayıtlardan ve
-// ilerleme yüzdesinden üretiliyordu; tarayıcıda elle eklenen bir kayıt sertifika
-// gibi görünüyordu. Artık yalnızca SUNUCUNUN verdiği sertifikalar listelenir.
 function sertifikaDonustur(s: SunucuSertifikasi): Sertifika {
   return {
     id: s.slug,
@@ -704,8 +673,6 @@ function sertifikaDonustur(s: SunucuSertifikasi): Sertifika {
     no: s.no,
   };
 }
-
-/* ===================== Ortak bileşenler ===================== */
 
 function PencereBasi({ dosya }: { dosya: string }) {
   return (
@@ -775,8 +742,6 @@ function BosDurum({
   );
 }
 
-/* ===================== Profil fotoğrafı bölümü ===================== */
-
 function KameraIkon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -841,8 +806,6 @@ function FotoBolumu({
   );
 }
 
-/* ===================== Sekmeler ===================== */
-
 function ProfilSekmesi({
   ad,
   email,
@@ -864,11 +827,10 @@ function ProfilSekmesi({
 
   async function fotoSecildi(e: ChangeEvent<HTMLInputElement>) {
     const dosya = e.target.files?.[0];
-    e.target.value = ""; // aynı dosya tekrar seçilebilsin
+    e.target.value = "";
 
     if (!dosya) return;
 
-    // Tarayıcıdaki ön kontrol yalnızca kolaylık içindir; asıl denetim sunucuda (Hafta 9).
     const onHata = fotoOnKontrol(dosya);
     if (onHata) {
       setFotoMesaj({ ok: false, text: dosya.size > 10 * 1024 * 1024 ? m.fotoBoyut : m.fotoResimSec });
@@ -1312,8 +1274,6 @@ function IstekSekmesi() {
   );
 }
 
-/* ===================== Ödeme Yöntemleri Sekmesi ===================== */
-
 type KayitliKart = {
   id: string;
   kartSahibi: string;
@@ -1661,16 +1621,12 @@ function GecmisSekmesi({
   );
 }
 
-/* ===================== Sayfa ===================== */
-
-// Dekoratif katmanlar tıklamaları asla engellemesin
 const dekorStili: React.CSSProperties = { pointerEvents: "none" };
 
 function HesabimIcerik() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Tek kaynak: adres çubuğundaki ?sekme= değeri
   const sekmeParam = searchParams.get("sekme");
   const aktifSekme: SekmeId =
     SEKMELER.find((s) => s.id === sekmeParam)?.id ?? "profil";
@@ -1705,7 +1661,6 @@ function HesabimIcerik() {
       const alinan = listeOku<SatinAlinanKurs>(SATIN_ALINAN_KEY);
       const profilKurslari = listeOku<ProfilKurs>(PROFIL_KURS_KEY);
 
-      // Her satın alınan kursun ilerlemesini iki kaynaktan birleştir
       const birlesik = alinan.map((kurs) => ({
         ...kurs,
         progress: ilerlemeBul(kurs, profilKurslari),

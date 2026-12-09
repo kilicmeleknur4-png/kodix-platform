@@ -1,19 +1,3 @@
-// app/lib/kullaniciHesap.ts
-// SUNUCU TARAFI kullanıcı hesapları ve oturum yönetimi.
-//
-// Eskiden kullanıcılar tarayıcının localStorage alanında, şifreleri AÇIK METİN
-// olarak tutuluyordu. Rol bilgisi de oradan okunuyordu. Bu üç ayrı sorundu:
-//   - localStorage'ı herkes Geliştirici Araçları'ndan okuyup değiştirebilir (Hafta 12).
-//   - Şifre açık metin saklanmamalı; tuzlanıp yavaş bir algoritmayla özetlenmeli (Hafta 4).
-//   - Rol/yetki istemciden okunmaz, sunucu verir (Hafta 11 - "arayüz yansıtır, sunucu verir").
-//
-// Artık:
-//   - Hesaplar sunucuda data/hesaplar.json dosyasında tutulur (.gitignore'da).
-//   - Şifreler scrypt + rastgele tuz ile özetlenir.
-//   - Oturum, JavaScript'in okuyamadığı HttpOnly + SameSite=Lax bir çerezdedir.
-//   - Çerez HMAC ile imzalıdır; elle yazılan veya değiştirilen çerez reddedilir.
-//   - Çıkışta hesabın "oturum sürümü" artırılır; eski çerezler sunucuda geçersiz olur.
-
 import { createHmac, randomBytes, scrypt as scryptCb, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
@@ -31,11 +15,10 @@ export type Hesap = {
   salt: string;
   hash: string;
   oturumSurumu: number;
-  foto: string | null; // data/avatarlar/ içindeki, sunucunun ürettiği dosya adı
+  foto: string | null;
   olusturma: string;
 };
 
-/** İstemciye dönen tek şey budur: şifre özeti, tuz, iç kimlik ASLA dönmez (Hafta 10 - aşırı veri). */
 export type HesapOzeti = { ad: string; email: string; rol: Rol; foto: string | null };
 
 export function ozet(h: Hesap): HesapOzeti {
@@ -47,14 +30,11 @@ export function ozet(h: Hesap): HesapOzeti {
   };
 }
 
-/* ========================= Dosya deposu ========================= */
-
 const KLASOR = path.join(process.cwd(), "data");
 const DOSYA = path.join(KLASOR, "hesaplar.json");
 
 const g = globalThis as unknown as { __hesapKuyruk?: Promise<unknown> };
 
-/** Aynı anda gelen iki yazma birbirinin üzerine yazmasın diye işler sıraya alınır. */
 function sirayla<T>(is: () => Promise<T>): Promise<T> {
   const onceki = g.__hesapKuyruk ?? Promise.resolve();
   const sonuc = onceki.then(is, is);
@@ -68,7 +48,7 @@ async function hesaplariOku(): Promise<Hesap[]> {
     return Array.isArray(veri) ? veri : [];
   } catch (e) {
     if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return [];
-    throw e; // bozuk dosyanın üzerine boş liste yazılmasın
+    throw e;
   }
 }
 
@@ -92,7 +72,6 @@ async function idIleBul(id: string) {
   return (await hesaplariOku()).find((h) => h.id === id) ?? null;
 }
 
-/** Yalnızca izin verilen alanları günceller (mass assignment yok). */
 export function hesapGuncelle(id: string, degisiklik: Partial<Pick<Hesap, "ad" | "foto" | "oturumSurumu">>) {
   return sirayla(async () => {
     const liste = await hesaplariOku();
@@ -106,8 +85,6 @@ export function hesapGuncelle(id: string, degisiklik: Partial<Pick<Hesap, "ad" |
   });
 }
 
-/* ========================= Şifre özetleme ========================= */
-
 const scrypt = promisify(scryptCb) as (s: string, salt: Buffer, len: number) => Promise<Buffer>;
 
 async function sifreOzetle(sifre: string, salt: Buffer) {
@@ -120,11 +97,7 @@ function esitMi(a: string, b: string) {
   return ba.length === bb.length && timingSafeEqual(ba, bb);
 }
 
-// Kayıtlı olmayan e-postada da aynı süre harcansın diye kullanılan sahte tuz/özet.
-// Böylece yanıt süresine bakarak hangi e-postanın kayıtlı olduğu anlaşılamaz.
 const SAHTE_SALT = randomBytes(16);
-
-/* ========================= Doğrulama kuralları ========================= */
 
 export const EMAIL_KALIBI = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -144,8 +117,6 @@ export function sifreSorunu(s: string): string | null {
   return null;
 }
 
-/* ========================= Kayıt ve giriş ========================= */
-
 export function hesapOlustur(ad: string, email: string, sifre: string) {
   return sirayla(async () => {
     const liste = await hesaplariOku();
@@ -156,8 +127,6 @@ export function hesapOlustur(ad: string, email: string, sifre: string) {
       id: randomBytes(12).toString("hex"),
       ad,
       email,
-      // GÜVENLİK: Rol istemciden ALINMAZ. Kendi kendine kayıt olan herkes öğrencidir.
-      // (İstemci "rol": "admin" gönderse bile dikkate alınmaz.)
       rol: "ogrenci",
       salt: salt.toString("hex"),
       hash: await sifreOzetle(sifre, salt),
@@ -171,21 +140,18 @@ export function hesapOlustur(ad: string, email: string, sifre: string) {
   });
 }
 
-/** E-posta ve şifre doğruysa hesabı, değilse null döner. */
 export async function kimlikDogrula(email: string, sifre: string): Promise<Hesap | null> {
   const hesap = await emailIleBul(email);
   if (!hesap) {
-    await sifreOzetle(sifre, SAHTE_SALT); // zamanlama farkını gizle
+    await sifreOzetle(sifre, SAHTE_SALT);
     return null;
   }
   const hesaplanan = await sifreOzetle(sifre, Buffer.from(hesap.salt, "hex"));
   return esitMi(hesaplanan, hesap.hash) ? hesap : null;
 }
 
-/* ========================= Oturum çerezi ========================= */
-
 export const OTURUM_CEREZI = "kodix_oturum";
-const SURE_SN = 60 * 60 * 24 * 7; // 7 gün
+const SURE_SN = 60 * 60 * 24 * 7;
 
 const ANAHTAR =
   process.env.KULLANICI_SECRET ?? process.env.ADMIN_SECRET ?? randomBytes(32).toString("hex");
@@ -194,7 +160,6 @@ function imzala(metin: string) {
   return createHmac("sha256", ANAHTAR).update(`kullanici:${metin}`).digest("hex");
 }
 
-/** Çerez değeri: "id.sürüm.bitiş.imza" — imza olmadan değiştirilemez. */
 function tokenUret(h: Hesap) {
   const govde = `${h.id}.${h.oturumSurumu}.${Date.now() + SURE_SN * 1000}`;
   return `${govde}.${imzala(govde)}`;
@@ -205,9 +170,9 @@ export async function oturumAc(h: Hesap) {
   c.set({
     name: OTURUM_CEREZI,
     value: tokenUret(h),
-    httpOnly: true, // JavaScript (document.cookie) okuyamaz
-    sameSite: "lax", // başka siteden gelen POST'larda gönderilmez (CSRF)
-    secure: process.env.NODE_ENV === "production", // yayında yalnızca HTTPS
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: SURE_SN,
   });
@@ -218,7 +183,6 @@ export async function cerezSil() {
   c.set({ name: OTURUM_CEREZI, value: "", path: "/", maxAge: 0 });
 }
 
-/** Geçerli oturumun hesabını döner; oturum yoksa veya geçersizse null. */
 export async function oturumdakiHesap(): Promise<Hesap | null> {
   const deger = (await cookies()).get(OTURUM_CEREZI)?.value;
   if (!deger) return null;
@@ -226,19 +190,14 @@ export async function oturumdakiHesap(): Promise<Hesap | null> {
   const parca = deger.split(".");
   if (parca.length !== 4) return null;
   const [id, surum, bitis, imza] = parca;
-  if (!esitMi(imza, imzala(`${id}.${surum}.${bitis}`))) return null; // elle yazılmış çerez
-  if (Number(bitis) < Date.now()) return null; // süresi dolmuş
+  if (!esitMi(imza, imzala(`${id}.${surum}.${bitis}`))) return null;
+  if (Number(bitis) < Date.now()) return null;
 
   const hesap = await idIleBul(id);
-  if (!hesap || String(hesap.oturumSurumu) !== surum) return null; // hesap silinmiş / çıkış yapılmış
+  if (!hesap || String(hesap.oturumSurumu) !== surum) return null;
   return hesap;
 }
 
-/**
- * Korumalı uç noktaların başında kullanılır:
- *   const sonuc = await girisGerekli(); if (sonuc instanceof NextResponse) return sonuc;
- * Oturum yoksa 401 döner (Hafta 11 - yanıt kodu seçimi).
- */
 export async function girisGerekli(): Promise<Hesap | NextResponse> {
   const hesap = await oturumdakiHesap();
   if (hesap) return hesap;

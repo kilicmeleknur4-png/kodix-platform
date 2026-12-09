@@ -6,7 +6,6 @@ import ChatWidget from "@/components/ChatWidget";
 import "./globals.css";
 import { TERCIH_BETIGI } from "./tercihBetigi";
 
-// Her sayfanın tarayıcı sekmesinde bir başlığı olmalı (WCAG 2.4.2 Sayfa başlığı).
 export const metadata: Metadata = {
   title: "KODİX — Online Yazılım Eğitim Platformu",
   description:
@@ -21,11 +20,9 @@ export default function RootLayout({
   return (
     <html lang="tr" data-tema="koyu" suppressHydrationWarning>
       <head>
-        {/* Kayıtlı tema ve dili sayfa çizilmeden önce uygular (yanıp sönme olmasın) */}
         <script dangerouslySetInnerHTML={{ __html: TERCIH_BETIGI }} />
       </head>
       <body>
-        {/* Erişilebilirlik: klavye kullanıcıları menüyü atlayıp doğrudan içeriğe geçebilir */}
         <a href="#icerik" className="icerige-atla">
           İçeriğe atla
         </a>
@@ -34,7 +31,7 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
-        <ChatWidget /> {/* Sağ köşede görünecek yapay zeka asistanı */}
+        <ChatWidget />
       </body>
     </html>
   );

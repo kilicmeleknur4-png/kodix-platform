@@ -1,4 +1,3 @@
-// app/kayit/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -26,31 +25,25 @@ export default function KayitOlSayfasi() {
     setHata("");
     setBasarili(false);
 
-    // Temel kontroller
     if (!ad.trim() || !eposta.trim() || !sifre.trim()) {
       setHata("Lütfen tüm alanları doldurun.");
       return;
     }
 
-    // Tarayıcıdaki kontrol yalnızca kolaylık içindir; asıl kontrol sunucuda yapılır.
     if (sifre.length < 8 || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(sifre) || !/\d/.test(sifre)) {
       setHata("Şifre en az 8 karakter olmalı, en az bir harf ve bir rakam içermelidir.");
       return;
     }
 
-    // Rol gönderilmez: yeni hesapların rolünü sunucu belirler (öğrenci).
     const sonuc = await kayitOl(ad, eposta, sifre);
 
-    // Kayıt başarısızsa auth.ts'den gelen hata gösterilir
     if (sonuc) {
       setHata(sonuc);
       return;
     }
 
-    // Kayıt başarılı
     setBasarili(true);
 
-    // Giriş sayfasına gönder
     setTimeout(() => {
       router.push("/giris");
     }, 800);
@@ -58,7 +51,6 @@ export default function KayitOlSayfasi() {
 
   return (
     <main className={styles.sayfa}>
-      {/* Arka plan */}
       <div className={styles.izgara}></div>
 
       <span
@@ -69,10 +61,7 @@ export default function KayitOlSayfasi() {
         className={`${styles.isik} ${styles.isik2}`}
       ></span>
 
-     
-
       <div className={styles.icerik}>
-        {/* Başlık */}
         <section className={styles.hero}>
           <h1 className={styles.baslik}>
             {t("Kayıt Ol")}
@@ -83,16 +72,13 @@ export default function KayitOlSayfasi() {
           </p>
         </section>
 
-        {/* Form */}
         <section className={styles.kartContainer}>
           <div className={styles.terminalKutu}>
-           
 
             <form
               onSubmit={handleSubmit}
               className={styles.form}
             >
-              {/* Ad Soyad */}
               <div className={styles.inputGrup}>
                 <label className={styles.label} htmlFor="kayit-ad">
                   <span className={styles.kodIsaret}>
@@ -114,7 +100,6 @@ export default function KayitOlSayfasi() {
                 />
               </div>
 
-              {/* E-posta */}
               <div className={styles.inputGrup}>
                 <label className={styles.label} htmlFor="kayit-eposta">
                   <span className={styles.kodIsaret}>
@@ -136,7 +121,6 @@ export default function KayitOlSayfasi() {
                 />
               </div>
 
-              {/* Şifre */}
               <div className={styles.inputGrup}>
                 <label className={styles.label} htmlFor="kayit-sifre">
                   <span className={styles.kodIsaret}>
@@ -163,7 +147,6 @@ export default function KayitOlSayfasi() {
                 </small>
               </div>
 
-              {/* Hesap türü */}
               <div className={styles.inputGrup}>
                 <label className={styles.label} htmlFor="kayit-tur">
                   <span className={styles.kodIsaret}>
@@ -186,21 +169,18 @@ export default function KayitOlSayfasi() {
                 </select>
               </div>
 
-              {/* Hata */}
               {hata && (
                 <div className={styles.formMesaj} role="alert">
                   {t(hata)}
                 </div>
               )}
 
-              {/* Başarılı */}
               {basarili && (
                 <div className={styles.formMesaj} role="status">
                   {t("Hesabınız oluşturuldu. Giriş sayfasına yönlendiriliyorsunuz...")}
                 </div>
               )}
 
-              {/* Buton */}
               <button
                 type="submit"
                 className={styles.buton}
@@ -208,7 +188,6 @@ export default function KayitOlSayfasi() {
                 <span>{t("Hesabı Oluştur")}</span>
               </button>
 
-              {/* Giriş */}
               <div className={styles.altLink}>
                 <span>
                   {t("Zaten hesabın var mı?")}

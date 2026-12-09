@@ -1,4 +1,3 @@
-// app/kurslar/veri.ts
 export type Kurs = {
   slug: string;
   baslik: string;
@@ -12,8 +11,6 @@ export type Kurs = {
   fiyat: string;
 };
 
-// Veritabanı boşsa veya ulaşılamazsa sayfada gösterilen yedek liste.
-// Aynı liste /api/kurslar/seed ile MongoDB'ye de aktarılır.
 export const yedekKurslar: Kurs[] = [
   { slug: "sifirdan-react", baslik: "Sıfırdan React", kategori: "Web Geliştirme", seviye: 1, seviyeAd: "Başlangıç", egitmen: "Ahmet Yılmaz", unvan: "Frontend Geliştirici", ogrenci: "1.240", puan: 5, fiyat: "₺499" },
   { slug: "nextjs-full-stack", baslik: "Next.js ile Full-Stack Geliştirme", kategori: "Web Geliştirme", seviye: 3, seviyeAd: "İleri", egitmen: "Zeynep Kaya", unvan: "Yazılım Mimarı", ogrenci: "860", puan: 5, fiyat: "₺699" },
@@ -61,8 +58,6 @@ function seviyeNo(deger: unknown): 1 | 2 | 3 {
   return 1;
 }
 
-// MongoDB'den gelen ham belgeyi sayfanın beklediği biçime çevirir.
-// Eksik alanlar için makul varsayılanlar kullanır.
 export function kursNormalle(d: DbKurs): Kurs {
   const baslik = typeof d.baslik === "string" && d.baslik ? d.baslik : "Adsız Kurs";
   const no = seviyeNo(d.seviye);

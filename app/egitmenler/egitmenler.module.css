@@ -1,7 +1,3 @@
-/* =========================================================
-   Kodix eğitmenler sayfası (ana sayfa ile aynı tema)
-   ========================================================= */
-
 .sayfa {
   --zemin: var(--tm-0b1020-f5f7fb);
   --yuzey: var(--tm-0f172a-ffffff);
@@ -21,8 +17,6 @@
   color: var(--metin);
   background: var(--zemin);
 }
-
-/* ===== Arka plan (sabit) ===== */
 .izgara {
   position: absolute;
   inset: 0;
@@ -60,10 +54,7 @@
   outline: 2px solid var(--vurguAcik);
   outline-offset: 3px;
 }
-
-/* ===== Üst kısım ===== */
 .hero { margin-bottom: 40px; }
-/* Diğer sayfalarla aynı başlık stili */
 .baslik {
   font-size: clamp(2.6rem, 7vw, 4.4rem);
   font-weight: 800;
@@ -83,8 +74,6 @@
   line-height: 1.65;
   color: var(--soluk);
 }
-
-/* ===== Özet sayılar ===== */
 .ozet {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -108,8 +97,6 @@
   color: var(--beyaz);
 }
 .ozetEtiket { font-size: 0.88rem; color: var(--soluk); }
-
-/* ===== Filtre + sıralama ===== */
 .kontrol {
   display: flex;
   align-items: flex-start;
@@ -169,8 +156,6 @@
   font-size: 0.85rem;
   color: var(--soluk);
 }
-
-/* ===== Eğitmen kartları ===== */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -302,8 +287,6 @@
   transition: background 0.2s ease;
 }
 .buton:hover { background: var(--vurguAcik); }
-
-/* ===== Mobil ===== */
 @media (max-width: 860px) {
   .kontrol { flex-direction: column; }
   .ozet { grid-template-columns: repeat(2, 1fr); }
@@ -323,8 +306,6 @@
     transition: none !important;
   }
 }
-/* Açık temada pastel zemin üzerindeki renkli baş harfler AA kontrastını (4.5:1) karşılamıyordu.
-   Aynı rengin koyulaştırılmış tonu kullanılır. */
 :global(html[data-tema="koyu"]) .avatar {
   color: color-mix(in srgb, var(--renk) 85%, #fff);
 }

@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/kurslar/[slug]/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -7,11 +6,9 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { aktifKullanici } from "../../auth";
 import { kursDetaylari, cevapDogruMu, type AdimTuru, type DersAdimi } from "../kursIcerik";
-import React from 'react';
 import SertifikaModal from "../../SertifikaModal";
 import { adimGonder, ilerlemeGetir, sertifikaAl, type SunucuSertifikasi } from "@/app/lib/sertifikaIstemci";
 
-// PDF'lerin public klasöründeki gerçek yeri: public/notlar/20_kurs_pdf_notlari
 const PDF_KLASOR = "/notlar/20_kurs_pdf_notlari";
 
 const kursPdfMap: Record<string, string> = {
@@ -37,8 +34,6 @@ const kursPdfMap: Record<string, string> = {
   "wordpress-web-sitesi": `${PDF_KLASOR}/wordpress-web-sitesi.pdf`,
 };
 
-
-
 const turEtiket: Record<AdimTuru, string> = {
   teori: "Teori",
   kod: "Kodlama",
@@ -53,21 +48,12 @@ const turIkon: Record<AdimTuru, string> = {
 
 type Kontrol = "dogru" | "eksik" | null;
 
-/* ================================================================== */
-/*  GÖREV ÖN KOŞULLARI: PDF okuma onayı + seviye testi                  */
-/* ================================================================== */
-
-/* ------------------------------------------------------------------ */
-/*  AYARLAR                                                            */
-/* ------------------------------------------------------------------ */
-
 type SeviyeAyar = {
-  soruSayisi: number; // testte sorulacak soru sayısı
-  gecmeYuzdesi: number; // geçmek için gereken en düşük puan (%)
-  minOkumaSn: number; // PDF açıldıktan sonra onay kutusunun açılması için beklenecek süre
+  soruSayisi: number;
+  gecmeYuzdesi: number;
+  minOkumaSn: number;
 };
 
-// Kursun seviyesine göre test zorluğu
 const SEVIYE_AYARLARI: Record<string, SeviyeAyar> = {
   Başlangıç: { soruSayisi: 5, gecmeYuzdesi: 60, minOkumaSn: 60 },
   Orta: { soruSayisi: 8, gecmeYuzdesi: 70, minOkumaSn: 90 },
@@ -82,28 +68,10 @@ const seviyeAyariBul = (seviye: string) =>
 type SeviyeSorusu = {
   soru: string;
   secenekler: string[];
-  dogru: number; // doğru seçeneğin indeksi (0'dan başlar)
+  dogru: number;
 };
 
-/*
- * PDF'lerden elle yazılmış sorular.
- * Bir kurs için buraya soru eklenirse test bu sorulardan çekilir;
- * eklenmezse sorular kursun müfredatındaki "teori" metinlerinden otomatik üretilir.
- *
- * Örnek:
- * "sifirdan-react": [
- *   {
- *     soru: "React'te bir bileşene hafıza kazandıran hook hangisidir?",
- *     secenekler: ["useEffect", "useState", "useRef", "useMemo"],
- *     dogru: 1,
- *   },
- * ],
- */
 const OZEL_SEVIYE_SORULARI: Record<string, SeviyeSorusu[]> = {};
-
-/* ------------------------------------------------------------------ */
-/*  SORU ÜRETİMİ                                                       */
-/* ------------------------------------------------------------------ */
 
 type KaynakAdim = { id: number; baslik: string; teori: string };
 
@@ -149,9 +117,6 @@ function seviyeSorulariUret(
       ]);
       const dogru = secenekler.findIndex((x) => x.id === adim.id);
 
-      // Sorular iki tipte, sırayla:
-      // 1) Açıklama verilir, hangi konuya ait olduğu sorulur.
-      // 2) Konu verilir, onu doğru anlatan açıklama sorulur.
       return sira % 2 === 0
         ? {
             soru: `Aşağıdaki açıklama hangi konuya aittir?\n“${ozet(adim.teori)}”`,
@@ -165,10 +130,6 @@ function seviyeSorulariUret(
           };
     });
 }
-
-/* ------------------------------------------------------------------ */
-/*  DURUM (localStorage)                                               */
-/* ------------------------------------------------------------------ */
 
 type PdfOnayKaydi = { tarih: string };
 type TestKaydi = {
@@ -190,14 +151,9 @@ function yaz(anahtar: string, deger: unknown) {
   try {
     localStorage.setItem(anahtar, JSON.stringify(deger));
   } catch {
-    /* localStorage hatası yoksayılır */
   }
 }
 
-/**
- * Görevlere erişim için ön koşulların (PDF onayı + seviye testi) durumunu tutar.
- * eskiIlerlemeVar: bu özellik eklenmeden önce görev tamamlamış öğrenciler kilitlenmesin diye.
- */
 function useKursOnKosul(
   slug: string,
   email: string,
@@ -220,7 +176,7 @@ function useKursOnKosul(
   }, [anahtar]);
 
   const pdfAcildi = () => {
-    if (pdfAcilis) return; // süre ilk açılıştan itibaren sayılır
+    if (pdfAcilis) return;
     const simdi = Date.now();
     setPdfAcilis(simdi);
     yaz(anahtar("pdfAcilis"), simdi);
@@ -261,10 +217,6 @@ function useKursOnKosul(
 
 type KursOnKosulDurumu = ReturnType<typeof useKursOnKosul>;
 
-/* ------------------------------------------------------------------ */
-/*  BİLEŞEN                                                            */
-/* ------------------------------------------------------------------ */
-
 type Props = {
   slug: string;
   seviye: string;
@@ -292,7 +244,6 @@ function KursOnKosul({
   const t = useCeviri();
   const ayar = seviyeAyariBul(seviye);
 
-  /* --- 1. adım: PDF okuma süresi --- */
   const [simdi, setSimdi] = useState(() => Date.now());
   const [kabul, setKabul] = useState(false);
 
@@ -309,7 +260,6 @@ function KursOnKosul({
   const sureDoldu = !!durum.pdfAcilis && kalanSn === 0;
   const dakikaSaniye = `${Math.floor(kalanSn / 60)}:${String(kalanSn % 60).padStart(2, "0")}`;
 
-  /* --- 2. adım: seviye testi --- */
   const [sorular, setSorular] = useState<SeviyeSorusu[] | null>(null);
   const [secimler, setSecimler] = useState<Record<number, number>>({});
   const [sonuc, setSonuc] = useState<{ dogru: number; puan: number; gecti: boolean } | null>(null);
@@ -354,7 +304,6 @@ function KursOnKosul({
       </div>
 
       <div className="adimlar">
-        {/* ============ 1. ADIM: PDF ============ */}
         <div className={`adim ${pdfAdimDurumu}`}>
           <div className="adimBas">
             <span className="no">{durum.pdfTamam ? "✓" : "1"}</span>
@@ -424,7 +373,6 @@ function KursOnKosul({
           )}
         </div>
 
-        {/* ============ 2. ADIM: SEVİYE TESTİ ============ */}
         <div className={`adim ${testAdimDurumu}`}>
           <div className="adimBas">
             <span className="no">{testAdimDurumu === "tamam" ? "✓" : testAdimDurumu === "kilitli" ? "🔒" : "2"}</span>
@@ -675,8 +623,6 @@ function KursOnKosul({
   );
 }
 
-/* ================================================================== */
-
 export default function KursDetaySayfasi() {
   const t = useCeviri();
   const params = useParams();
@@ -706,7 +652,6 @@ export default function KursDetaySayfasi() {
   const calismaRef = useRef<HTMLElement | null>(null);
   const onKosulRef = useRef<HTMLDivElement | null>(null);
 
-
   useEffect(() => {
     const satinAlmaKontrol = () => {
       try {
@@ -735,8 +680,6 @@ export default function KursDetaySayfasi() {
     };
   }, [slug]);
 
-  // GÜVENLİK (Hafta 11): Tamamlanan adımlar localStorage'dan değil SUNUCUDAN okunur.
-  // localStorage'a elle adım eklemek artık ilerleme veya sertifika sağlamaz.
   useEffect(() => {
     let iptal = false;
     const yukle = () => {
@@ -761,7 +704,6 @@ export default function KursDetaySayfasi() {
     [kurs]
   );
 
-  // Görevlere erişim ön koşulları: PDF okuma onayı + seviye testi
   const kullaniciEmail = useMemo(
     () => aktifKullanici()?.email?.trim().toLowerCase() || "misafir",
     [slug]
@@ -793,8 +735,6 @@ export default function KursDetaySayfasi() {
   const kursTamam =
     toplamAdim > 0 && tumAdimlar.every((x) => tamamlanan.includes(x.id));
 
-  // Sertifikayı SUNUCU verir: sunucudaki kayıtta bütün adımlar tamam değilse 403 döner.
-  // Numara tahmin edilemez ve /api/sertifika/dogrula ile doğrulanabilir.
   useEffect(() => {
     if (!kursTamam || !kurs) {
       setSertifika(null);
@@ -865,13 +805,11 @@ export default function KursDetaySayfasi() {
 
   const [kontrolEdiliyor, setKontrolEdiliyor] = useState(false);
 
-  // Görev cevabı SUNUCUYA gönderilir; doğru olup olmadığına sunucu karar verir.
   const gorevKontrolEt = async () => {
     if (!aktifAdim || !kurs || !erisimAcik || kontrolEdiliyor) return;
 
     const cevap = cevaplar[aktifAdim.id] ?? "";
 
-    // Hızlı ön kontrol (yalnızca kullanıcıya anında geri bildirim için)
     if (!cevapDogruMu(aktifAdim, cevap)) {
       setKontrol("eksik");
       return;
@@ -904,8 +842,6 @@ export default function KursDetaySayfasi() {
       });
     }
 
-    // Profil sayfasındaki ilerleme çubuğu için görüntüleme önbelleği
-    // (sertifika kararında KULLANILMAZ).
     const yeniYuzde = Math.round((guncel.length / toplamAdim) * 100);
     try {
       const kKursKey = "profil:kurslar";
@@ -929,7 +865,6 @@ export default function KursDetaySayfasi() {
       localStorage.setItem(kKursKey, JSON.stringify(yeniKurslar));
       window.dispatchEvent(new Event("kurslar-guncellendi"));
     } catch {
-      /* localStorage hatası yoksayılır */
     }
   };
 
@@ -1123,7 +1058,6 @@ export default function KursDetaySayfasi() {
           </div>
         </section>
 
-        {/* --- ÖN KOŞULLAR: PDF onayı + seviye testi --- */}
         {satinAlindi && !onKosul.erisimAcik && (
           <div ref={onKosulRef}>
             <KursOnKosul
@@ -1144,7 +1078,6 @@ export default function KursDetaySayfasi() {
           </div>
         )}
 
-        {/* --- KURS NOTLARI --- */}
         {(!satinAlindi || onKosul.erisimAcik) && (
         <section className="notlar">
           <div className="notlarIkon" aria-hidden="true">
@@ -1611,7 +1544,6 @@ export default function KursDetaySayfasi() {
       <style jsx>{`
         * { box-sizing: border-box; }
 
-        /* ===== Renk paleti ===== */
         .sayfa {
           --mavi: var(--tm-3b82f6-1d4ed8);
           --mavi-koyu: #2563eb;
@@ -1665,7 +1597,6 @@ export default function KursDetaySayfasi() {
           margin: 0 auto;
         }
 
-        /* ===== Geri bağlantısı ===== */
         .container :global(.geri) {
           display: inline-flex;
           align-items: center;
@@ -1690,7 +1621,6 @@ export default function KursDetaySayfasi() {
           transform: translateX(-3px);
         }
 
-        /* ===== Hero ===== */
         .hero {
           display: grid;
           grid-template-columns: minmax(0, 1fr) 320px;
@@ -1750,7 +1680,6 @@ export default function KursDetaySayfasi() {
         .egitmenSatiri strong { font-size: 14px; font-weight: 600; }
         .egitmenSatiri small { color: var(--soluk); font-size: 12px; }
 
-        /* Fiyat kartı */
         .heroSag {
           display: flex;
           flex-direction: column;
@@ -1763,7 +1692,6 @@ export default function KursDetaySayfasi() {
         .fiyat { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
         .fiyatAlt { margin: 6px 0 20px; color: var(--cok-soluk); font-size: 12px; }
 
-        /* Ana buton */
         .anaButon {
           position: relative;
           display: flex;
@@ -1817,7 +1745,6 @@ export default function KursDetaySayfasi() {
         }
         .garanti span { color: var(--yesil); font-weight: 700; }
 
-        /* ===== Kurs notları ===== */
         .notlar {
           display: flex;
           align-items: center;
@@ -1874,7 +1801,6 @@ export default function KursDetaySayfasi() {
           border-radius: 999px;
         }
 
-        /* ===== İstatistikler ===== */
         .istatistikler {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
@@ -1908,7 +1834,6 @@ export default function KursDetaySayfasi() {
         .istatistik strong { font-size: 15px; font-weight: 600; }
         .istatistik span:last-child { color: var(--cok-soluk); font-size: 12px; }
 
-        /* ===== Müfredat ===== */
         .icerikGrid {
           display: grid;
           grid-template-columns: minmax(0, 1fr) 310px;
@@ -2054,7 +1979,6 @@ export default function KursDetaySayfasi() {
         .tur-kod { color: var(--mavi-acik); background: var(--mavi-soft); }
         .tur-proje { color: var(--tm-7dd3fc-0369a1); background: rgba(14, 165, 233, 0.12); }
 
-        /* ===== Yan panel ===== */
         .yanPanel { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 12px; }
         .panel {
           padding: 22px;
@@ -2090,7 +2014,6 @@ export default function KursDetaySayfasi() {
         .bilgiPanel span { color: var(--cok-soluk); font-size: 11px; }
         .bilgiPanel strong { color: var(--metin); font-size: 13px; font-weight: 600; }
 
-        /* ===== Çalışma alanı ===== */
         .calisma {
           margin-top: 32px;
           padding: 26px;
@@ -2164,13 +2087,11 @@ export default function KursDetaySayfasi() {
         .ikinciButon:hover, .modalIkinci:hover { border-color: var(--mavi-cizgi); background: var(--mavi-soft); }
         .ikinciButon.sonraki { color: var(--mavi-acik); border-color: var(--mavi-cizgi); }
 
-        /* Klavye odağı */
         button:focus-visible, a:focus-visible {
           outline: 2px solid var(--mavi);
           outline-offset: 2px;
         }
 
-        /* ===== Modal ===== */
         .modalArka {
           position: fixed;
           inset: 0;
@@ -2227,7 +2148,6 @@ export default function KursDetaySayfasi() {
         }
         .sertifikaLink:hover { color: #bfdbfe; text-decoration: underline; }
 
-        /* ===== Mobil ===== */
         @media (max-width: 960px) {
           .hero { grid-template-columns: 1fr; padding: 28px; }
           .icerikGrid { grid-template-columns: 1fr; }

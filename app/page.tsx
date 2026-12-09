@@ -1,4 +1,3 @@
-// app/page.tsx
 "use client";
 import { useCeviri } from "@/app/ceviri";
 import Link from "next/link";
@@ -6,14 +5,12 @@ import { useState, type CSSProperties } from "react";
 import styles from "./page.module.css";
 import RoketSahnesi from "./RoketSahnesi";
 
-/* ----- Teknoloji şeridi ----- */
 const teknolojiler = [
   "HTML", "CSS", "JavaScript", "React", "Next.js", "TypeScript",
   "Python", "Flutter", "Docker", "SQL", "Node.js", "Unity",
 ];
 const serit = [...teknolojiler, ...teknolojiler];
 
-/* ----- Popüler kurslar ----- */
 const populer = [
   { slug: "wordpress-web-sitesi", baslik: "Sıfırdan WordPress ve E-Ticaret", kategori: "Web Geliştirme", egitmen: "Melis Erdem", saat: 15, ogrenci: "4.500", fiyat: "₺250" },
   { slug: "unity-oyun-gelistirme", baslik: "Unity ile 3D Oyun Geliştirme", kategori: "Oyun", egitmen: "Deniz Aksoy", saat: 45, ogrenci: "4.120", fiyat: "₺650" },
@@ -21,7 +18,6 @@ const populer = [
   { slug: "sql-veritabanlari", baslik: "SQL ve İlişkisel Veritabanı Yönetimi", kategori: "Veritabanı", egitmen: "Büşra Şahin", saat: 18, ogrenci: "3.100", fiyat: "₺299" },
 ];
 
-/* ----- Alanlar ----- */
 const alanlar = [
   { ad: "Web Geliştirme", sayi: 7, renk: "#38bdf8" },
   { ad: "Programlama", sayi: 2, renk: "#a78bfa" },
@@ -35,7 +31,6 @@ const alanlar = [
   { ad: "Veritabanı", sayi: 1, renk: "#818cf8" },
 ];
 
-/* ----- Öne çıkan eğitmenler ----- */
 const egitmenler = [
   { isim: "Tarık Korkmaz", slug: "machine-learning", unvan: "AI Researcher", renk: "#c084fc", puan: "5.0", deneyim: 14, ogrenci: "1.850", bio: "Karmaşık modelleri sezgisel örneklerle açıklar." },
   { isim: "Zeynep Kaya", slug: "nextjs-full-stack", unvan: "Yazılım Mimarı", renk: "#38bdf8", puan: "4.9", deneyim: 12, ogrenci: "860", bio: "Büyük ürünlerin mimarisini adım adım, sade anlatır." },
@@ -46,7 +41,6 @@ function bas(ad: string) {
   return ad.split(" ").map((k) => k[0]).join("").slice(0, 2);
 }
 
-/* ----- Sıkça sorulan sorular ----- */
 const sss = [
   {
     soru: "Kodix'e başlamak için deneyim gerekiyor mu?",
@@ -66,7 +60,6 @@ const sss = [
   },
 ];
 
-/* ----- Özellik şeridi ----- */
 const ozellikler = [
   { ad: "Proje odaklı eğitimler", yol: "M8 5v14l11-7z" },
   { ad: "Alanında uzman eğitmenler", yol: "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21a8 8 0 0 1 16 0" },
@@ -84,7 +77,6 @@ export default function AnaSayfa() {
       <span className={styles.isik} aria-hidden="true" />
 
       <div className={styles.icerik}>
-        {/* ===== Hero ===== */}
         <section className={styles.hero}>
           <div>
             <h1 className={styles.baslik}>
@@ -120,7 +112,6 @@ export default function AnaSayfa() {
           </div>
         </section>
 
-        {/* ===== Özellik şeridi ===== */}
         <section className={styles.ozellikler}>
           {ozellikler.map((o) => (
             <div key={o.ad} className={styles.ozellik}>
@@ -132,7 +123,6 @@ export default function AnaSayfa() {
           ))}
         </section>
 
-        {/* ===== Teknoloji şeridi ===== */}
         <div className={styles.serit} aria-hidden="true">
           <div className={styles.seritIc}>
             {serit.map((oge, i) => (
@@ -143,7 +133,6 @@ export default function AnaSayfa() {
           </div>
         </div>
 
-        {/* ===== Alanlar ===== */}
         <section className={styles.bolum}>
           <h2 className={styles.bolumBaslik}>{t("Alanını keşfet")}</h2>
           <div className={styles.alanGrid}>
@@ -162,7 +151,6 @@ export default function AnaSayfa() {
           </div>
         </section>
 
-        {/* ===== Popüler kurslar ===== */}
         <section className={styles.bolum}>
           <h2 className={styles.bolumBaslik}>{t("Popüler kurslar")}</h2>
           <div className={styles.kursGrid}>
@@ -182,7 +170,6 @@ export default function AnaSayfa() {
           </div>
         </section>
 
-        {/* ===== Eğitmenler ===== */}
         <section className={styles.bolum}>
           <div className={styles.bolumBas}>
             <h2 className={styles.bolumBaslik}>{t("Öne çıkan eğitmenler")}</h2>
@@ -225,7 +212,6 @@ export default function AnaSayfa() {
           </div>
         </section>
 
-        {/* ===== SSS ===== */}
         <section id="sss" className={styles.sss}>
           <div>
             <h2 className={styles.bolumBaslik}>{t("Başlamadan önce")}</h2>
@@ -252,7 +238,6 @@ export default function AnaSayfa() {
           </div>
         </section>
 
-        {/* ===== Son çağrı ===== */}
         <section className={styles.cta}>
           <div className={styles.ctaMetin}>
             <h2>{t("Fikrin hazır. Şimdi onu kodla.")}</h2>

@@ -1,4 +1,3 @@
-// DOSYA YOLU: components/footer.tsx
 "use client";
 
 import Link from "next/link";
@@ -114,10 +113,8 @@ export default function Footer() {
   return (
     <footer className="mt-20 bg-(--footer-zemin) text-white border-t border-white/10">
       <div className="mx-auto max-w-6xl px-8 py-12">
-        {/* Üst Alan: Marka / İletişim Özeti ve Menü Sütunları Yan Yana */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b border-white/10">
-          
-          {/* Sol Sütun: Marka ve İletişim Bilgileri (2 kolon genişlik kaplar) */}
+
           <div className="md:col-span-2 space-y-4">
             <Link href="/" className="text-2xl font-black tracking-tight text-white hover:opacity-90 inline-block">
               Kodix
@@ -128,8 +125,8 @@ export default function Footer() {
             <div className="text-xs text-slate-400 space-y-1.5 pt-2">
               <p className="flex items-center gap-2">📍 {m.konum}</p>
               <p>
-                <a 
-                  href="mailto:kilicmeleknur4@gmail.com" 
+                <a
+                  href="mailto:kilicmeleknur4@gmail.com"
                   className="flex items-center gap-2 hover:text-white transition-colors underline decoration-slate-600 hover:decoration-white"
                 >
                   ✉️ kilicmeleknur4@gmail.com
@@ -138,7 +135,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Sağ Sütunlar: Dinamik Menü Grupları (3 kolon genişlik kaplar) */}
           <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-6">
             {gruplar.map((g) => (
               <div key={g.baslik} className="space-y-3">
@@ -146,8 +142,8 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm text-slate-300">
                   {g.linkler.map((l) => (
                     <li key={l.ad}>
-                      <Link 
-                        href={l.href} 
+                      <Link
+                        href={l.href}
                         className="transition-colors hover:text-white hover:underline"
                       >
                         {l.ad}
@@ -161,7 +157,6 @@ export default function Footer() {
 
         </div>
 
-        {/* En Alt Kısım: Telif ve Küçük İbareler */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>{m.haklar}</p>
           <div className="flex gap-6">

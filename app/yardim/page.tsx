@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/yardim/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -45,7 +44,6 @@ export default function YardimPage() {
           ))}
         </div>
 
-        {/* Destek Ekibine Yaz Kutusu */}
         <div className="p-8 bg-indigo-950/40 border border-indigo-500/20 rounded-2xl text-center space-y-4 shadow-xl">
           <p className="text-slate-300 font-medium">{t("Hala aradığın cevabı bulamadın mı?")}</p>
           <div>
@@ -55,10 +53,9 @@ export default function YardimPage() {
           </div>
         </div>
 
-        {/* Alt Boşluk ve Düzenli Ana Sayfa Butonu */}
         <div className="pt-8 pb-12 flex justify-center">
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-md"
           >
             {t("← Ana Sayfaya Dön")}

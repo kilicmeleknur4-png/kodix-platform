@@ -1,4 +1,3 @@
-// app/egitmenler/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -74,7 +73,6 @@ function bas(ad: string) {
 
 const sayi = (n: number) => n.toLocaleString("tr-TR");
 
-/* Tüm kurslar aynı yapıda: 12 adım */
 const ADIM_SAYISI = 12;
 
 const toplamOgrenci = egitmenler.reduce((oge, e) => oge + e.ogrenci, 0);
@@ -98,7 +96,6 @@ export default function EgitmenlerSayfasi() {
       <span className={styles.isik} aria-hidden="true" />
 
       <div className={styles.icerik}>
-        {/* ===== Üst kısım ===== */}
         <section className={styles.hero}>
           <h1 className={styles.baslik}>{t("Eğitmenlerimiz")}</h1>
           <p className={styles.kisa}>
@@ -106,7 +103,6 @@ export default function EgitmenlerSayfasi() {
           </p>
         </section>
 
-        {/* ===== Özet sayılar ===== */}
         <section className={styles.ozet}>
           <div className={styles.ozetKart}>
             <span className={styles.ozetSayi}>{t(egitmenler.length)}</span>
@@ -126,7 +122,6 @@ export default function EgitmenlerSayfasi() {
           </div>
         </section>
 
-        {/* ===== Filtre + sıralama ===== */}
         <div className={styles.kontrol}>
           <div className={styles.filtreler} role="tablist" aria-label={t("Uzmanlık alanları")}>
             {alanlar.map((a) => (
@@ -157,7 +152,6 @@ export default function EgitmenlerSayfasi() {
 
         <p className={styles.sonuc}>{t(liste.length)} {t("eğitmen listeleniyor")}</p>
 
-        {/* ===== Eğitmen kartları ===== */}
         <div className={styles.grid}>
           {liste.map((e) => (
             <article

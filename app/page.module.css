@@ -1,8 +1,3 @@
-/* =========================================================
-   Kodix ana sayfa
-   Kod fontu yalnızca küçük vurgularda (etiket, fiyat) kullanılır.
-   ========================================================= */
-
 .sayfa {
   --zemin: var(--tm-0b1020-f5f7fb);
   --yuzey: var(--tm-0f172a-ffffff);
@@ -24,8 +19,6 @@
   color: var(--metin);
   background: var(--zemin);
 }
-
-/* ===== Arka plan (sabit, hareketsiz) ===== */
 .izgara {
   position: absolute;
   inset: 0;
@@ -56,8 +49,6 @@
   max-width: 1150px;
   margin: 0 auto;
 }
-
-/* ===== Ortak ===== */
 .bolum { margin-top: 96px; }
 
 .bolumBaslik {
@@ -78,8 +69,6 @@
   outline: 2px solid var(--mavi);
   outline-offset: 3px;
 }
-
-/* ===== Hero ===== */
 .hero {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -179,8 +168,6 @@
 .avatarlar span:first-child { margin-left: 0; }
 
 .sahne { position: relative; }
-
-/* ===== Özellik şeridi ===== */
 .ozellikler {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -200,8 +187,6 @@
 }
 .ozellik:first-child { border-left: none; }
 .ozellik svg { flex-shrink: 0; color: var(--vurgu); }
-
-/* ===== Teknoloji şeridi ===== */
 .serit {
   overflow: hidden;
   margin: 48px 0 0;
@@ -222,8 +207,6 @@
   border: 1px solid var(--cizgi);
   border-radius: 999px;
 }
-
-/* ===== Alanlar ===== */
 .alanGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -253,8 +236,6 @@
 }
 .alanAd { font-weight: 600; color: var(--beyaz); }
 .alanSayi { font-size: 0.8rem; color: var(--soluk); }
-
-/* ===== Popüler kurslar ===== */
 .kursGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -302,8 +283,6 @@
   font-weight: 600;
   color: var(--beyaz);
 }
-
-/* ===== Eğitmenler ===== */
 .egitmenGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -323,8 +302,6 @@
   border-color: var(--cizgiGuclu);
   transform: translateY(-3px);
 }
-
-/* Bölüm başlığı + "tümünü gör" bağlantısı */
 .bolumBas {
   display: flex;
   align-items: baseline;
@@ -382,8 +359,6 @@
   color: var(--beyaz);
 }
 .istatistik span { font-size: 0.78rem; color: var(--soluk); }
-
-/* ===== SSS ===== */
 .sss {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
@@ -423,8 +398,6 @@
   color: var(--soluk);
   animation: belir 0.25s ease;
 }
-
-/* ===== Son çağrı ===== */
 .cta {
   display: flex;
   align-items: center;
@@ -436,11 +409,6 @@
   background: var(--yuzey);
   border: 1px solid var(--cizgi);
   border-radius: 20px;
-}
-.ctaEtiket {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--vurgu);
 }
 .ctaMetin h2 {
   margin: 0.75rem 0 0.5rem;
@@ -463,15 +431,11 @@
 }
 .ok { transition: transform 0.2s ease; }
 .ctaButon:hover .ok { transform: translateX(4px); }
-
-/* ===== Animasyonlar ===== */
 @keyframes akis { to { transform: translateX(-50%); } }
 @keyframes belir {
   from { opacity: 0; transform: translateY(-4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
-/* ===== Mobil ===== */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 40px; }
   .sss { grid-template-columns: 1fr; gap: 24px; }
@@ -490,8 +454,6 @@
     transition: none !important;
   }
 }
-/* Açık temada pastel zemin üzerindeki renkli baş harfler AA kontrastını (4.5:1) karşılamıyordu.
-   Aynı rengin koyulaştırılmış tonu kullanılır. */
 :global(html[data-tema="acik"]) .avatar {
   color: color-mix(in srgb, var(--renk) 50%, #000);
 }

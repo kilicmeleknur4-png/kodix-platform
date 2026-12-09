@@ -1,4 +1,3 @@
-// DOSYA YOLU: app/iletisim/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
@@ -16,7 +15,6 @@ export default function IletisimPage() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 items-start">
-          {/* İletişim Bilgileri */}
           <div className="p-8 bg-[#1e1e2f] rounded-2xl border border-white/10 space-y-6 md:col-span-1">
             <h3 className="text-xl font-bold">{t("İletişim Bilgileri")}</h3>
             <div className="space-y-4 text-sm text-slate-300">
@@ -35,7 +33,6 @@ export default function IletisimPage() {
             </div>
           </div>
 
-          {/* Form */}
           <div className="p-8 bg-[#1e1e2f] rounded-2xl border border-white/10 md:col-span-2 space-y-6 shadow-xl">
             <h3 className="text-xl font-bold">{t("Mesaj Gönderin")}</h3>
             <form onSubmit={(e) => { e.preventDefault(); alert("Mesajınız başarıyla simüle edildi!"); }} className="space-y-4">
@@ -64,10 +61,9 @@ export default function IletisimPage() {
           </div>
         </div>
 
-        {/* Ana Sayfa Butonu */}
         <div className="pt-8 pb-12 flex justify-center">
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all shadow-md"
           >
             {t("← Ana Sayfaya Dön")}

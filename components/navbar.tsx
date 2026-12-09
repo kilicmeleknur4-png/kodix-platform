@@ -1,5 +1,3 @@
-// DOSYA YOLU: components/navbar.tsx
-// components/Navbar.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +12,6 @@ import {
   Kullanici,
 } from "../app/auth";
 
-// Türkçe karakterleri esnek aramak için yardımcı fonksiyon
 function metniTemizle(metin: string) {
   return metin
     .toLowerCase()
@@ -26,7 +23,6 @@ function metniTemizle(metin: string) {
     .replace(/ç/g, "c");
 }
 
-// Tüm Kurslar
 const tumKurslarListesi = [
   { slug: "sifirdan-react", baslik: "Sıfırdan React", kategori: "Web Geliştirme", egitmen: "Ahmet Yılmaz" },
   { slug: "nextjs-full-stack", baslik: "Next.js ile Full-Stack Geliştirme", kategori: "Web Geliştirme", egitmen: "Zeynep Kaya" },
@@ -50,7 +46,6 @@ const tumKurslarListesi = [
   { slug: "wordpress-web-sitesi", baslik: "Sıfırdan WordPress ve E-Ticaret", kategori: "Web Geliştirme", egitmen: "Melis Erdem" },
 ];
 
-// Tüm Eğitmenler
 const tumEgitmenlerListesi = [
   { baslik: "Ahmet Yılmaz", unvan: "Frontend Geliştirici" },
   { baslik: "Zeynep Kaya", unvan: "Yazılım Mimarı" },
@@ -80,7 +75,6 @@ const tumEgitmenlerListesi = [
   };
 });
 
-// Arama çubuğu için havuz
 const tumIcerikler = [
   ...tumKurslarListesi.map((k) => ({ baslik: k.baslik, tip: "Kurs", link: `/kurslar/${k.slug}` })),
   ...tumEgitmenlerListesi.map((e) => ({ baslik: e.baslik, tip: "Eğitmen", link: e.link })),
@@ -92,7 +86,6 @@ const tumIcerikler = [
   { baslik: "Oyun", tip: "Kategori", link: "/kurslar" },
 ];
 
-/* ===================== Metinler (TR / EN) ===================== */
 const METIN = {
   tr: {
     anaSayfa: "Ana Sayfa",
@@ -195,7 +188,6 @@ const METIN = {
   },
 };
 
-// Kategori adlarının İngilizce karşılıkları (kurs adları olduğu gibi kalır)
 const KATEGORI_EN: Record<string, string> = {
   "Web Geliştirme": "Web Development",
   "Programlama": "Programming",
@@ -235,7 +227,6 @@ type MenuLinki = {
   href: string;
 };
 
-// Her menü satırı hesabım sayfasındaki kendi sekmesine gider
 const menuler: MenuLinki[][] = [
   [
     { anahtar: "profil", href: "/hesabim?sekme=profil" },
@@ -250,7 +241,6 @@ const menuler: MenuLinki[][] = [
   ],
 ];
 
-// Görünecek adı belirler: kayıtlı ad varsa o, yoksa e-postanın @ öncesi, yoksa "Kullanıcı".
 function gorunenAdiBul(kullanici: Kullanici, yedek = "Kullanıcı"): string {
   const ad = kullanici.ad?.trim();
   if (ad && ad !== "Kullanıcı") return ad;
@@ -275,7 +265,6 @@ function sepetAnahtari() {
   return `kurslar:sepet:${email || "misafir"}`;
 }
 
-/* ===================== Logo ===================== */
 function Logo() {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -310,7 +299,6 @@ function Logo() {
   );
 }
 
-/* ===================== Profil Menüsü ===================== */
 function ProfilMenu({ kullanici }: { kullanici: Kullanici }) {
   const [acik, setAcik] = useState(false);
   const kapRef = useRef<HTMLDivElement>(null);
@@ -320,7 +308,6 @@ function ProfilMenu({ kullanici }: { kullanici: Kullanici }) {
   const gorunenAd = gorunenAdiBul(kullanici, m.kullanici);
 
   useEffect(() => {
-    // "click" kullanıyoruz: link tıklaması tamamlandıktan sonra çalışır
     function disTik(e: MouseEvent) {
       if (kapRef.current && !kapRef.current.contains(e.target as Node)) {
         setAcik(false);
@@ -386,7 +373,6 @@ function ProfilMenu({ kullanici }: { kullanici: Kullanici }) {
                   className="pm-link"
                   role="menuitem"
                   onClick={(e) => {
-                    // Ctrl/Cmd ile yeni sekmede açmaya izin ver
                     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
                     e.preventDefault();
                     git(l.href);
@@ -414,7 +400,6 @@ function ProfilMenu({ kullanici }: { kullanici: Kullanici }) {
   );
 }
 
-/* ========================= Navbar ========================= */
 export default function Navbar() {
   const [kullanici, setKullanici] = useState<Kullanici | null>(null);
   const [aramaMetni, setAramaMetni] = useState("");
@@ -453,7 +438,6 @@ export default function Navbar() {
     }
 
     guncelle();
-    // Önbellekteki kullanıcı bilgisini sunucuyla doğrula (rol/ad sunucudan gelir).
     void oturumuDogrula();
 
     window.addEventListener("auth-degisti", guncelle);
@@ -725,7 +709,6 @@ export default function Navbar() {
         .pm-link:hover { background: rgba(99, 102, 241, 0.1); color: white; }
         .pm-cikis:hover { color: #fca5a5 !important; background: rgba(248, 113, 113, 0.08) !important; }
 
-        /* ===== Açık tema ===== */
         html[data-tema="acik"] .nb-header {
           background: rgba(255, 255, 255, 0.92);
           backdrop-filter: blur(12px);

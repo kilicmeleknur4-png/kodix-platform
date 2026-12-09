@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-/* =========================================================
-   TEMA
-   Varsayılan KOYU. <html data-tema="acik"> olunca AÇIK tema.
-   data-tema'yı app/tercihler.ts ayarlar (navbar'daki buton).
-   ========================================================= */
-
 :root {
   color-scheme: dark;
 
@@ -16,9 +10,7 @@
   --soluk: #94a3b8;
   --cizgi: #1e293b;
   --vurgu: #38bdf8;
-  --vurguUstu: #04111d; /* vurgu renkli düğme üzerindeki yazı */
-
-  /* Eski adlar (geriye uyumluluk) */
+  --vurguUstu: #04111d;
   --background: var(--zemin);
   --foreground: var(--yazi);
   --surface: #111827;
@@ -44,7 +36,7 @@ html[data-tema="acik"] {
   --baslik: #0f172a;
   --soluk: #475569;
   --cizgi: #e2e8f0;
-  --vurgu: #0369a1; /* #0284c7 beyaz zeminde 4.1:1 idi; AA için 4.5:1 gerekir → 5.9:1 */
+  --vurgu: #0369a1;
   --vurguUstu: #ffffff;
 
   --surface: #ffffff;
@@ -118,18 +110,11 @@ a {
 ::selection {
   background: rgba(52, 211, 153, 0.25);
 }
-
-/* Yatay taşmayı engelle (telefonda sağda boşluk kalmasın) */
 html,
 body {
   overflow-x: hidden;
   max-width: 100%;
 }
-
-/* =========================================================
-   Tailwind kullanan sayfalar (admin, footer, blog, yardım...)
-   Açık temada koyu tonları açığa, açık yazıları koyuya çevirir.
-   ========================================================= */
 html[data-tema="acik"] {
   --color-slate-950: #f5f7fb;
   --color-slate-900: #ffffff;
@@ -160,8 +145,6 @@ html[data-tema="acik"] {
   --color-purple-400: #7c3aed;
   --color-blue-400: #2563eb;
 }
-
-/* Beyaz yazı: renkli butonların üstündeyse beyaz kalsın, değilse koyulaşsın */
 html[data-tema="acik"] .text-white:not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-purple"]):not([class*="bg-amber"]):not([class*="bg-green"]):not([class*="bg-lime"]):not([class*="bg-pink"]):not([class*="bg-gradient"]):not([class*="from-"]) {
   color: #0f172a;
 }
@@ -173,25 +156,17 @@ html[data-tema="acik"] .text-white[class*="bg-indigo-6"],
 html[data-tema="acik"] .text-white[class*="bg-indigo-5"] {
   color: #ffffff;
 }
-/* Üzerine gelince beyaza dönen yazılar açık zeminde kaybolmasın */
 html[data-tema="acik"] [class*="hover:text-white"]:hover {
   color: #0f172a;
 }
 html[data-tema="acik"] [class*="hover:decoration-white"]:hover {
   text-decoration-color: #0f172a;
 }
-
-/* Footer zemini */
 :root { --footer-zemin: #1e1e2f; }
 html[data-tema="acik"] { --footer-zemin: #ffffff; }
-
-/* İnce beyaz çerçeveler açık zeminde görünmez olur */
 html[data-tema="acik"] [class*="border-white"] {
   border-color: rgba(15, 23, 42, 0.1);
 }
-
-/* ---- Otomatik tema değişkenleri ----
-   Koyu temada orijinal renkler, açık temada karşılıkları. */
 :root {
   --tm-050810-ffffff: #050810;
   --tm-070b14-f5f7fb: #070b14;
@@ -349,20 +324,10 @@ html[data-tema="acik"] {
   --tm-rgba7112006-rgba25525525509: rgba(255, 255, 255, 0.9);
   --tm-white-0f172a: #0f172a;
 }
-/* =========================================================
-   ERİŞİLEBİLİRLİK (WCAG 2.2 AA — UX Hafta 3, 6, 9)
-   ========================================================= */
-
-/* 2.4.7 Odak görünürlüğü: Klavyeyle (Tab) gezen kullanıcı nerede olduğunu görmeli.
-   Bazı bileşenlerde "outline: none" vardı; bu kural klavye odağında halkayı geri getirir.
-   :focus-visible yalnızca klavyede devreye girer, fareyle tıklayınca halka çıkmaz. */
 :focus-visible {
   outline: 3px solid var(--vurgu) !important;
   outline-offset: 2px !important;
 }
-
-/* 2.4.1 Blokları atlama: Klavye kullanıcısı her sayfada menüyü tek tek geçmek zorunda kalmasın.
-   Bağlantı normalde görünmez, Tab'a basınca sol üstte belirir. */
 .icerige-atla {
   position: absolute;
   left: 12px;
@@ -378,8 +343,6 @@ html[data-tema="acik"] {
 .icerige-atla:focus {
   top: 12px;
 }
-
-/* Ekranda görünmeyen ama ekran okuyucunun okuduğu metin */
 .sr-only-metin {
   position: absolute;
   width: 1px;
@@ -391,10 +354,6 @@ html[data-tema="acik"] {
   white-space: nowrap;
   border: 0;
 }
-
-/* Hareket azaltma: İşletim sisteminde "hareketi azalt" açık olan kullanıcılar için
-   (baş dönmesi, vestibüler bozukluk) animasyon ve geçişler neredeyse kapatılır.
-   (UX Hafta 6 — prefers-reduced-motion ayarına saygı gösterilmelidir.) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -405,8 +364,6 @@ html[data-tema="acik"] {
     scroll-behavior: auto !important;
   }
 }
-
-/* 2.5.8 Hedef boyutu: Düğme ve form öğeleri en az 24x24 CSS piksel olsun. */
 button,
 [role="button"],
 input[type="checkbox"],
@@ -415,15 +372,10 @@ select {
   min-height: 24px;
   min-width: 24px;
 }
-
-/* "İçeriğe atla" ile odaklanan içerik kapsayıcısının etrafında halka çıkmasın */
 #icerik:focus,
 #icerik:focus-visible {
   outline: none !important;
 }
-
-/* Açık temada koyu renkli sabit kartlar (bg-[#1e1e2f]) içindeki yazı koyulaşıyor ve
-   okunmuyordu (kontrast 1.1:1). Açık temada bu kartların zemini de açık yapılır. */
 html[data-tema="acik"] .bg-\[\#1e1e2f\],
 html[data-tema="acik"] .bg-indigo-950\/40 {
   background: var(--panel) !important;

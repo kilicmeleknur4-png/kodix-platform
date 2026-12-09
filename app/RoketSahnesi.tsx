@@ -1,16 +1,12 @@
-// app/RoketSahnesi.tsx
 "use client";
 import { useCeviri } from "@/app/ceviri";
 import { useEffect, useState, type CSSProperties } from "react";
 import styles from "./RoketSahnesi.module.css";
 
-/* Sahne oranı (CSS'teki aspect-ratio ile aynı olmalı) */
 const W = 480;
 const H = 420;
-/* Roketin fırlatıldığı nokta (% olarak) */
 const BASE = { x: 50, y: 86 };
 
-/* Roketin sırayla vuracağı hedefler (x, y: % olarak) */
 const hedefler = [
   { ad: "HTML", x: 22, y: 12 },
   { ad: "JavaScript", x: 16, y: 38 },
@@ -42,7 +38,6 @@ export default function RoketSahnesi() {
   const sayi = idx + (faz === "patlama" ? 1 : 0);
   const bitti = sayi === hedefler.length;
 
-  /* Roketin burnunu hedefe çeviren açı */
   const dx = ((h.x - BASE.x) / 100) * W;
   const dy = ((h.y - BASE.y) / 100) * H;
   const aci = (Math.atan2(dx, -dy) * 180) / Math.PI;
@@ -54,7 +49,6 @@ export default function RoketSahnesi() {
       className={`${styles.sahne} ${faz === "patlama" ? styles.sarsil : ""}`}
       aria-hidden="true"
     >
-      {/* Nişan çizgisi */}
       <svg
         className={`${styles.nisan} ${faz === "hedefle" ? styles.nisanAcik : ""}`}
         viewBox="0 0 100 100"
@@ -63,7 +57,6 @@ export default function RoketSahnesi() {
         <line x1={BASE.x} y1={BASE.y} x2={h.x} y2={h.y} />
       </svg>
 
-      {/* Hedefler */}
       {hedefler.map((oge, i) => {
         const vuruldu = i < idx || (i === idx && faz === "patlama");
         const nisanda = i === idx && faz !== "patlama";
@@ -86,7 +79,6 @@ export default function RoketSahnesi() {
         );
       })}
 
-      {/* Patlama */}
       {faz === "patlama" && (
         <div
           key={idx}
@@ -106,7 +98,6 @@ export default function RoketSahnesi() {
         </div>
       )}
 
-      {/* Roket */}
       <div
         className={`${styles.roket} ${faz === "ucus" ? styles.ucus : ""} ${
           faz === "patlama" ? styles.gizli : ""
@@ -134,10 +125,8 @@ export default function RoketSahnesi() {
         </svg>
       </div>
 
-      {/* Rampa */}
       <div className={styles.rampa}></div>
 
-      {/* Durum satırı */}
       <div className={styles.durum}>
         {bitti ? (
           <span className={styles.durumTamam}>{t("$ derleme başarılı ✓")}</span>

@@ -1,15 +1,11 @@
-// DOSYA YOLU: app/api/chat/route.ts
 import { NextResponse } from 'next/server';
 import { csrfKontrol, hizSiniri } from '@/app/lib/guvenlik';
 import { GoogleGenAI } from '@google/genai';
 
-// Model adları .env.local dosyasından okunur.
 const MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
 const YEDEK_MODEL = process.env.GEMINI_YEDEK_MODEL?.trim() || '';
 const MODELLER = YEDEK_MODEL && YEDEK_MODEL !== MODEL ? [MODEL, YEDEK_MODEL] : [MODEL];
 
-// Teknik hata ayrıntısını sohbet kutusunda görmek için .env.local'e ASISTAN_HATA_DETAY=1 yaz.
-// Yazmazsan (sunum için önerilen) ziyaretçi hiçbir zaman teknik hata görmez.
 const HATA_DETAY = process.env.ASISTAN_HATA_DETAY === '1';
 
 const SYSTEM_PROMPT =
@@ -17,10 +13,6 @@ const SYSTEM_PROMPT =
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/* ---------------------------------------------------------
-   Yedek cevaplar: Gemini'ye ulaşılamazsa bunlar kullanılır.
-   İstediğin kadar soru-cevap ekleyebilirsin.
-   --------------------------------------------------------- */
 const yedekCevaplar: { kelimeler: string[]; cevap: string }[] = [
   {
     kelimeler: ['kodix nedir', 'kodix ne', 'kimsiniz', 'hakkında', 'nedir'],
@@ -70,11 +62,7 @@ function yedekCevapBul(mesaj: string) {
   return bulunan ? bulunan.cevap : genelYedekCevap;
 }
 
-/* --------------------------------------------------------- */
-
 export async function POST(req: Request) {
-  // GÜVENLİK: Sadece kendi sitemizden gelen isteklere cevap ver ve her IP'yi
-  // dakikada 15 mesajla sınırla (Gemini kotasının kötüye kullanılmasını önler).
   const csrf = csrfKontrol(req);
   if (csrf) return csrf;
   const sinir = hizSiniri(req, 'chat', 15, 60 * 1000);
@@ -92,7 +80,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply: 'Lütfen bir mesaj yaz.' }, { status: 400 });
   }
 
-  // Hata olursa ziyaretçiye ne gösterileceği
   const hataCevabi = (teknik: string) =>
     NextResponse.json({
       reply: HATA_DETAY ? `[Geliştirici] ${teknik}` : yedekCevapBul(message),
@@ -107,8 +94,6 @@ export async function POST(req: Request) {
   const ai = new GoogleGenAI({ apiKey });
   let sonHata = '';
 
-  // Her model için: geçici hatalarda 3 kez dener (1 sn, 2 sn bekleyerek).
-  // Ana model yanıt vermezse, tanımlıysa yedek modele geçer.
   for (const model of MODELLER) {
     for (let deneme = 1; deneme <= 3; deneme++) {
       try {
@@ -129,18 +114,16 @@ export async function POST(req: Request) {
         console.error(`Gemini hatası (deneme ${deneme}, model: ${model}):`, status, detay);
         sonHata = `Gemini hatası (model: ${model}, kod: ${status ?? '-'}): ${detay}`;
 
-        // 503/500/429 veya kodsuz bağlantı hataları geçici sayılır
         const gecici = status === 503 || status === 500 || status === 429 || status === undefined;
 
         if (gecici && deneme < 3) {
           await sleep(1000 * 2 ** (deneme - 1));
           continue;
         }
-        break; // bu modelle olmadı → varsa yedek modele geç
+        break;
       }
     }
   }
 
-  // Hiçbir model yanıt vermedi → yedek cevap
   return hataCevabi(sonHata);
 }

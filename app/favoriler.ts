@@ -1,4 +1,3 @@
-// app/favoriler.ts
 import { aktifKullanici } from "./auth";
 
 export type Favori = {
@@ -28,7 +27,6 @@ export function favorileriOku(): Favori[] {
 
     return data
       .map((item): Favori | null => {
-        // Eski sürümde sadece slug (metin) saklanıyordu
         if (typeof item === "string") {
           return { slug: item, baslik: item, kategori: "", egitmen: "", fiyat: "", eklenme: 0 };
         }
@@ -60,7 +58,6 @@ function kaydet(liste: Favori[]): boolean {
   }
 }
 
-// Ekliyse çıkarır, ekli değilse ekler. Güncel listeyi döndürür.
 export function favoriDegistir(kurs: Omit<Favori, "eklenme">): Favori[] {
   const mevcut = favorileriOku();
 

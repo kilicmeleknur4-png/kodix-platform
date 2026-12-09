@@ -1,23 +1,9 @@
-// DOSYA YOLU: app/lib/kursDogrula.ts
-// app/lib/kursDogrula.ts
-// Admin panelinden gelen kurs verisini SUNUCUDA doğrular (Hafta 6: Form Güvenliği).
-// Tarayıcıdaki kontroller (required, maxlength) DevTools ile kolayca kaldırılabilir;
-// asıl güvenlik sınırı burasıdır.
-//  - Yalnızca izin verilen alanlar alınır (izin listesi / allowlist).
-//    Böylece istekle gönderilen beklenmedik alanlar dosyaya yazılamaz
-//    (mass assignment / toplu atama koruması).
-//  - Her alanın tipi ve uzunluğu kontrol edilir.
-//  - Görsel adresi yalnızca https:// veya site içi yol (/...) olabilir;
-//    "javascript:" gibi tehlikeli şemalar reddedilir.
-
-// Sitede kullanılan tüm kategoriler (izin listesi).
 export const KATEGORILER = [
   "Web Geliştirme", "Programlama", "Yapay Zeka", "Mobil Geliştirme", "Veri Bilimi",
   "Tasarım", "DevOps", "Veritabanı", "Siber Güvenlik", "Oyun", "Kariyer", "Yazılım", "Genel",
 ];
 export const SEVIYELER = ["Başlangıç", "Orta", "İleri"];
 
-/** Slug yalnızca küçük harf, rakam ve tire içerebilir. */
 export const SLUG_KALIBI = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type KursVerisi = {

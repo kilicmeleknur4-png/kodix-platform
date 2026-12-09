@@ -1,13 +1,10 @@
-// app/sifre-yenile/page.tsx
 "use client";
 
 import { useCeviri } from "@/app/ceviri";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import styles from "../giris/giris.module.css"; // Giriş sayfasının CSS modülünü ortak kullanabilirsin
-
-const terimler = ["update()", "{ new_password }", "POST /api/reset", "crypto.hash", "200 OK"];
+import styles from "../giris/giris.module.css";
 
 export default function SifreYenileSayfasi() {
   const t = useCeviri();
@@ -40,7 +37,6 @@ export default function SifreYenileSayfasi() {
       return;
     }
 
-    // Şifre güncelleme işlemi başarılı simülasyonu
     setBasarili(true);
     setTimeout(() => {
       router.push("/giris");
@@ -52,7 +48,6 @@ export default function SifreYenileSayfasi() {
       <div className={styles.izgara}></div>
       <span className={`${styles.isik} ${styles.isik1}`}></span>
       <span className={`${styles.isik} ${styles.isik2}`}></span>
-
 
       <div className={styles.kart}>
         <div className={styles.ic}>
