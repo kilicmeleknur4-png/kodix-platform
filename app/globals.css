@@ -1,26 +1,347 @@
 @import "tailwindcss";
 
+/* =========================================================
+   TEMA
+   Varsayılan KOYU. <html data-tema="acik"> olunca AÇIK tema.
+   data-tema'yı app/tercihler.ts ayarlar (navbar'daki buton).
+   ========================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --zemin: #0b1020;
+  --panel: #0f172a;
+  --yazi: #e2e8f0;
+  --baslik: #f1f5f9;
+  --soluk: #94a3b8;
+  --cizgi: #1e293b;
+  --vurgu: #38bdf8;
+
+  /* Eski adlar (geriye uyumluluk) */
+  --background: var(--zemin);
+  --foreground: var(--yazi);
+  --surface: #111827;
+  --surface-header: #1e293b;
+  --surface-soft: #172033;
+  --input-bg: #0f172a;
+  --border: #334155;
+  --muted: var(--soluk);
+  --primary: #34d399;
+  --primary-dark: #10b981;
+  --primary-soft: rgba(52, 211, 153, 0.12);
+  --grid-line: rgba(148, 163, 184, 0.08);
+  --chart-track: #263244;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[data-tema="acik"] {
+  color-scheme: light;
+
+  --zemin: #f5f7fb;
+  --panel: #ffffff;
+  --yazi: #1e293b;
+  --baslik: #0f172a;
+  --soluk: #475569;
+  --cizgi: #e2e8f0;
+  --vurgu: #0284c7;
+
+  --surface: #ffffff;
+  --surface-header: #f1f5f9;
+  --surface-soft: #f1f5f9;
+  --input-bg: #ffffff;
+  --border: #cbd5e1;
+  --primary: #10b981;
+  --primary-dark: #059669;
+  --primary-soft: rgba(16, 185, 129, 0.12);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --chart-track: #e2e8f0;
+  --shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--zemin);
+  color: var(--yazi);
+  scrollbar-color: var(--border) transparent;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+
+  background: var(--zemin);
+  color: var(--yazi);
+
+  font-family:
+    var(--font-geist-sans, "Inter"),
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  font-size: 1.05rem;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.25);
+}
+
+/* Yatay taşmayı engelle (telefonda sağda boşluk kalmasın) */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* =========================================================
+   Tailwind kullanan sayfalar (admin, footer, blog, yardım...)
+   Açık temada koyu tonları açığa, açık yazıları koyuya çevirir.
+   ========================================================= */
+html[data-tema="acik"] {
+  --color-slate-950: #f5f7fb;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #eef2f7;
+  --color-slate-700: #e2e8f0;
+  --color-slate-600: #94a3b8;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+
+  --color-gray-950: #f5f7fb;
+  --color-gray-900: #ffffff;
+  --color-gray-800: #eef2f7;
+  --color-gray-700: #e2e8f0;
+  --color-gray-400: #475569;
+  --color-gray-300: #334155;
+  --color-gray-200: #1e293b;
+
+  --color-indigo-400: #4f46e5;
+  --color-indigo-300: #4338ca;
+  --color-emerald-400: #047857;
+  --color-emerald-300: #047857;
+  --color-red-400: #dc2626;
+  --color-red-300: #b91c1c;
+  --color-amber-300: #b45309;
+  --color-amber-200: #92400e;
+  --color-purple-400: #7c3aed;
+  --color-blue-400: #2563eb;
+}
+
+/* Beyaz yazı: renkli butonların üstündeyse beyaz kalsın, değilse koyulaşsın */
+html[data-tema="acik"] .text-white:not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-red"]):not([class*="bg-blue"]):not([class*="bg-purple"]):not([class*="bg-amber"]):not([class*="bg-green"]):not([class*="bg-lime"]):not([class*="bg-pink"]):not([class*="bg-gradient"]):not([class*="from-"]) {
+  color: #0f172a;
+}
+html[data-tema="acik"] [class*="bg-indigo-6"] .text-white,
+html[data-tema="acik"] [class*="bg-indigo-5"] .text-white,
+html[data-tema="acik"] [class*="bg-emerald-5"] .text-white,
+html[data-tema="acik"] [class*="bg-red-5"] .text-white {
+  color: #ffffff;
+}
+/* Üzerine gelince beyaza dönen yazılar açık zeminde kaybolmasın */
+html[data-tema="acik"] [class*="hover:text-white"]:hover {
+  color: #0f172a;
+}
+html[data-tema="acik"] [class*="hover:decoration-white"]:hover {
+  text-decoration-color: #0f172a;
+}
+
+/* Footer zemini */
+:root { --footer-zemin: #1e1e2f; }
+html[data-tema="acik"] { --footer-zemin: #ffffff; }
+
+/* İnce beyaz çerçeveler açık zeminde görünmez olur */
+html[data-tema="acik"] [class*="border-white"] {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* ---- Otomatik tema değişkenleri ----
+   Koyu temada orijinal renkler, açık temada karşılıkları. */
+:root {
+  --tm-050810-ffffff: #050810;
+  --tm-070b14-f5f7fb: #070b14;
+  --tm-0b1020-f5f7fb: #0b1020;
+  --tm-0e1422-ffffff: #0e1422;
+  --tm-0f172a-ffffff: #0f172a;
+  --tm-111827-ffffff: #111827;
+  --tm-12121c-e2e8f0: #12121c;
+  --tm-12121c-ffffff: #12121c;
+  --tm-121a2b-ffffff: #121a2b;
+  --tm-131c31-ffffff: #131c31;
+  --tm-1e293b-e2e8f0: #1e293b;
+  --tm-1e293b-f1f5f9: #1e293b;
+  --tm-1f2937-e2e8f0: #1f2937;
+  --tm-334155-cbd5e1: #334155;
+  --tm-334155-e2e8f0: #334155;
+  --tm-34d399-059669: #34d399;
+  --tm-38bdf8-0284c7: #38bdf8;
+  --tm-3b82f6-1d4ed8: #3b82f6;
+  --tm-475569-cbd5e1: #475569;
+  --tm-5f6b7f-64748b: #5f6b7f;
+  --tm-60a5fa-2563eb: #60a5fa;
+  --tm-6ee7b7-047857: #6ee7b7;
+  --tm-7dd3fc-0369a1: #7dd3fc;
+  --tm-8b95a7-475569: #8b95a7;
+  --tm-93c5fd-1d4ed8: #93c5fd;
+  --tm-94a3b8-475569: #94a3b8;
+  --tm-9a9aae-475569: #9a9aae;
+  --tm-a5b4fc-4f46e5: #a5b4fc;
+  --tm-a78bfa-7c3aed: #a78bfa;
+  --tm-b3bccb-334155: #b3bccb;
+  --tm-cbd5e1-1e293b: #cbd5e1;
+  --tm-e2e8f0-0f172a: #e2e8f0;
+  --tm-e5e9f0-0f172a: #e5e9f0;
+  --tm-ef4444-dc2626: #ef4444;
+  --tm-f1f5f9-0f172a: #f1f5f9;
+  --tm-f43f5e-e11d48: #f43f5e;
+  --tm-f472b6-db2777: #f472b6;
+  --tm-f59e0b-b45309: #f59e0b;
+  --tm-f87171-dc2626: #f87171;
+  --tm-f8fafc-0f172a: #f8fafc;
+  --tm-fbbf24-d97706: #fbbf24;
+  --tm-fca5a5-b91c1c: #fca5a5;
+  --tm-fecaca-1e293b: #fecaca;
+  --tm-fecdd3-1e293b: #fecdd3;
+  --tm-fff-0f172a: #fff;
+  --tm-ffffff-0f172a: #ffffff;
+  --tm-rgba000025-rgba1523420087: rgba(0, 0, 0, 0.25);
+  --tm-rgba000035-rgba1523420122: rgba(0, 0, 0, 0.35);
+  --tm-rgba000055-rgba152342018: rgba(0, 0, 0, 0.55);
+  --tm-rgba00006-rgba152342018: rgba(0, 0, 0, 0.6);
+  --tm-rgba00007-rgba152342018: rgba(0,0,0,0.7);
+  --tm-rgba111632025-rgba241245249075: rgba(11, 16, 32, 0.25);
+  --tm-rgba11163207-rgba25525525509: rgba(11, 16, 32, 0.7);
+  --tm-rgba15234207-rgba25525525509: rgba(15, 23, 42, 0.7);
+  --tm-rgba15234208-rgba25525525509: rgba(15, 23, 42, 0.8);
+  --tm-rgba22623224003-rgba304159015: rgba(226, 232, 240, 0.3);
+  --tm-rgba22623224004-rgba304159015: rgba(226, 232, 240, 0.4);
+  --tm-rgba22623224005-rgba304159015: rgba(226, 232, 240, 0.5);
+  --tm-rgba2396868025-rgba2203838025: rgba(239, 68, 68, 0.25);
+  --tm-rgba2396868035-rgba2203838035: rgba(239, 68, 68, 0.35);
+  --tm-rgba239686804-rgba220383804: rgba(239, 68, 68, 0.4);
+  --tm-rgba248113113022-rgba2203838022: rgba(248, 113, 113, 0.22);
+  --tm-rgba24811311304-rgba220383804: rgba(248, 113, 113, 0.4);
+  --tm-rgba255255255003-rgba152342003: rgba(255,255,255,0.03);
+  --tm-rgba255255255008-rgba1523420128: rgba(255,255,255,0.08);
+  --tm-rgba25525525501-rgba15234201: rgba(255,255,255,0.1);
+  --tm-rgba255255255015-rgba152342014: rgba(255, 255, 255, 0.15);
+  --tm-rgba25525525502-rgba152342014: rgba(255,255,255,0.2);
+  --tm-rgba255255255022-rgba152342014: rgba(255, 255, 255, 0.22);
+  --tm-rgba30415906-rgba25525525509: rgba(30, 41, 59, 0.6);
+  --tm-rgba52211153025-rgba5150105025: rgba(52, 211, 153, 0.25);
+  --tm-rgba5221115304-rgba515010504: rgba(52, 211, 153, 0.4);
+  --tm-rgba5618924803-rgba213219903: rgba(56, 189, 248, 0.3);
+  --tm-rgba7112005-rgba25525525509: rgba(7, 11, 20, 0.5);
+  --tm-rgba7112006-rgba25525525509: rgba(7, 11, 20, 0.6);
+  --tm-white-0f172a: white;
+}
+
+html[data-tema="acik"] {
+  --tm-050810-ffffff: #ffffff;
+  --tm-070b14-f5f7fb: #f5f7fb;
+  --tm-0b1020-f5f7fb: #f5f7fb;
+  --tm-0e1422-ffffff: #ffffff;
+  --tm-0f172a-ffffff: #ffffff;
+  --tm-111827-ffffff: #ffffff;
+  --tm-12121c-e2e8f0: #e2e8f0;
+  --tm-12121c-ffffff: #ffffff;
+  --tm-121a2b-ffffff: #ffffff;
+  --tm-131c31-ffffff: #ffffff;
+  --tm-1e293b-e2e8f0: #e2e8f0;
+  --tm-1e293b-f1f5f9: #f1f5f9;
+  --tm-1f2937-e2e8f0: #e2e8f0;
+  --tm-334155-cbd5e1: #cbd5e1;
+  --tm-334155-e2e8f0: #e2e8f0;
+  --tm-34d399-059669: #059669;
+  --tm-38bdf8-0284c7: #0284c7;
+  --tm-3b82f6-1d4ed8: #1d4ed8;
+  --tm-475569-cbd5e1: #cbd5e1;
+  --tm-5f6b7f-64748b: #64748b;
+  --tm-60a5fa-2563eb: #2563eb;
+  --tm-6ee7b7-047857: #047857;
+  --tm-7dd3fc-0369a1: #0369a1;
+  --tm-8b95a7-475569: #475569;
+  --tm-93c5fd-1d4ed8: #1d4ed8;
+  --tm-94a3b8-475569: #475569;
+  --tm-9a9aae-475569: #475569;
+  --tm-a5b4fc-4f46e5: #4f46e5;
+  --tm-a78bfa-7c3aed: #7c3aed;
+  --tm-b3bccb-334155: #334155;
+  --tm-cbd5e1-1e293b: #1e293b;
+  --tm-e2e8f0-0f172a: #0f172a;
+  --tm-e5e9f0-0f172a: #0f172a;
+  --tm-ef4444-dc2626: #dc2626;
+  --tm-f1f5f9-0f172a: #0f172a;
+  --tm-f43f5e-e11d48: #e11d48;
+  --tm-f472b6-db2777: #db2777;
+  --tm-f59e0b-b45309: #b45309;
+  --tm-f87171-dc2626: #dc2626;
+  --tm-f8fafc-0f172a: #0f172a;
+  --tm-fbbf24-d97706: #d97706;
+  --tm-fca5a5-b91c1c: #b91c1c;
+  --tm-fecaca-1e293b: #1e293b;
+  --tm-fecdd3-1e293b: #1e293b;
+  --tm-fff-0f172a: #0f172a;
+  --tm-ffffff-0f172a: #0f172a;
+  --tm-rgba000025-rgba1523420087: rgba(15, 23, 42, 0.087);
+  --tm-rgba000035-rgba1523420122: rgba(15, 23, 42, 0.122);
+  --tm-rgba000055-rgba152342018: rgba(15, 23, 42, 0.18);
+  --tm-rgba00006-rgba152342018: rgba(15, 23, 42, 0.18);
+  --tm-rgba00007-rgba152342018: rgba(15, 23, 42, 0.18);
+  --tm-rgba111632025-rgba241245249075: rgba(241, 245, 249, 0.75);
+  --tm-rgba11163207-rgba25525525509: rgba(255, 255, 255, 0.9);
+  --tm-rgba15234207-rgba25525525509: rgba(255, 255, 255, 0.9);
+  --tm-rgba15234208-rgba25525525509: rgba(255, 255, 255, 0.9);
+  --tm-rgba22623224003-rgba304159015: rgba(30, 41, 59, 0.15);
+  --tm-rgba22623224004-rgba304159015: rgba(30, 41, 59, 0.15);
+  --tm-rgba22623224005-rgba304159015: rgba(30, 41, 59, 0.15);
+  --tm-rgba2396868025-rgba2203838025: rgba(220, 38, 38, 0.25);
+  --tm-rgba2396868035-rgba2203838035: rgba(220, 38, 38, 0.35);
+  --tm-rgba239686804-rgba220383804: rgba(220, 38, 38, 0.4);
+  --tm-rgba248113113022-rgba2203838022: rgba(220, 38, 38, 0.22);
+  --tm-rgba24811311304-rgba220383804: rgba(220, 38, 38, 0.4);
+  --tm-rgba255255255003-rgba152342003: rgba(15, 23, 42, 0.03);
+  --tm-rgba255255255008-rgba1523420128: rgba(15, 23, 42, 0.128);
+  --tm-rgba25525525501-rgba15234201: rgba(15, 23, 42, 0.1);
+  --tm-rgba255255255015-rgba152342014: rgba(15, 23, 42, 0.14);
+  --tm-rgba25525525502-rgba152342014: rgba(15, 23, 42, 0.14);
+  --tm-rgba255255255022-rgba152342014: rgba(15, 23, 42, 0.14);
+  --tm-rgba30415906-rgba25525525509: rgba(255, 255, 255, 0.9);
+  --tm-rgba52211153025-rgba5150105025: rgba(5, 150, 105, 0.25);
+  --tm-rgba5221115304-rgba515010504: rgba(5, 150, 105, 0.4);
+  --tm-rgba5618924803-rgba213219903: rgba(2, 132, 199, 0.3);
+  --tm-rgba7112005-rgba25525525509: rgba(255, 255, 255, 0.9);
+  --tm-rgba7112006-rgba25525525509: rgba(255, 255, 255, 0.9);
+  --tm-white-0f172a: #0f172a;
 }

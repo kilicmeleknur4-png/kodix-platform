@@ -1,0 +1,225 @@
+/* ===== Sayfa ===== */
+.sayfa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 64px 24px;
+  color: var(--tm-e2e8f0-0f172a);
+  background: var(--tm-0f172a-ffffff);
+}
+
+/* Süs efektleri kaldırıldı (sınıflar TSX'te kullanıldığı için tanım duruyor) */
+.izgara,
+.isik,
+.isik1,
+.isik2 {
+  display: none;
+}
+
+/* ===== Kart ===== */
+.kart {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  background: var(--tm-111827-ffffff);
+  border: 1px solid var(--tm-1f2937-e2e8f0);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px var(--tm-rgba000025-rgba1523420087);
+}
+.pencereBas {
+  display: flex;
+  align-items: center;
+  padding: 14px 28px;
+  background: transparent;
+  border-bottom: 1px solid var(--tm-1f2937-e2e8f0);
+}
+.pencereBas i {
+  display: none;
+}
+.pencereBas span {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.ic {
+  padding: 28px 28px 30px;
+}
+
+.baslik {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--tm-f1f5f9-0f172a);
+}
+.yazan {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--tm-94a3b8-475569);
+}
+.alt {
+  margin: 12px 0 24px;
+  font-size: 0.92rem;
+  color: var(--tm-94a3b8-475569);
+}
+
+/* ===== Form ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.etiket {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tm-cbd5e1-1e293b);
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--tm-e2e8f0-0f172a);
+  background: var(--tm-0f172a-ffffff);
+  border: 1px solid var(--tm-334155-cbd5e1);
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder {
+  color: #64748b;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--tm-3b82f6-1d4ed8);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--tm-e2e8f0-0f172a);
+  -webkit-box-shadow: 0 0 0 1000px #0f172a inset;
+  caret-color: var(--tm-e2e8f0-0f172a);
+}
+
+.sifreSatir {
+  position: relative;
+}
+.sifreSatir .input {
+  padding-right: 76px;
+}
+.gosterBtn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--tm-94a3b8-475569);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.gosterBtn:hover {
+  color: var(--tm-e2e8f0-0f172a);
+}
+.gosterBtn:focus-visible {
+  outline: 2px solid var(--tm-3b82f6-1d4ed8);
+  border-radius: 4px;
+}
+
+.secenekler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+.hatirla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tm-94a3b8-475569);
+  cursor: pointer;
+}
+.hatirla input {
+  accent-color: var(--tm-3b82f6-1d4ed8);
+}
+
+.link {
+  color: var(--tm-60a5fa-2563eb);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.link:focus-visible {
+  outline: 2px solid var(--tm-3b82f6-1d4ed8);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hata {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--tm-fecaca-1e293b);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--tm-rgba2396868035-rgba2203838035);
+  border-radius: 6px;
+}
+.hata span {
+  color: var(--tm-f87171-dc2626);
+  font-weight: 700;
+}
+
+.buton {
+  padding: 12px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.buton:hover {
+  background: #1d4ed8;
+}
+.buton:focus-visible {
+  outline: 2px solid var(--tm-93c5fd-1d4ed8);
+  outline-offset: 3px;
+}
+
+.altYazi {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--tm-94a3b8-475569);
+}
+
+@media (max-width: 480px) {
+  .sayfa {
+    padding: 40px 16px;
+  }
+  .ic {
+    padding: 22px 20px 26px;
+  }
+  .pencereBas {
+    padding: 12px 20px;
+  }
+}

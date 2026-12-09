@@ -1,0 +1,222 @@
+/* app/RoketSahnesi.module.css */
+.sahne {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  aspect-ratio: 480 / 420;
+  container-type: inline-size;
+  font-family: Consolas, "Courier New", monospace;
+}
+
+/* Hafif yıldız tozu */
+.sahne::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 8% 22%, var(--tm-rgba22623224005-rgba304159015) 0 1px, transparent 2px),
+    radial-gradient(circle at 36% 8%, var(--tm-rgba22623224004-rgba304159015) 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 14%, var(--tm-rgba22623224005-rgba304159015) 0 1px, transparent 2px),
+    radial-gradient(circle at 64% 48%, var(--tm-rgba22623224003-rgba304159015) 0 1px, transparent 2px),
+    radial-gradient(circle at 6% 72%, var(--tm-rgba22623224004-rgba304159015) 0 1px, transparent 2px),
+    radial-gradient(circle at 95% 80%, var(--tm-rgba22623224004-rgba304159015) 0 1px, transparent 2px);
+}
+
+.sarsil { animation: sars 0.3s ease-out; }
+
+/* ===== Nişan çizgisi ===== */
+.nisan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.nisan line {
+  stroke: var(--tm-f43f5e-e11d48);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 7;
+  vector-effect: non-scaling-stroke;
+  animation: cizgiAkis 0.6s linear infinite;
+}
+.nisanAcik { opacity: 0.55; }
+
+/* ===== Hedef etiketleri ===== */
+.hedef {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.chip {
+  position: relative;
+  display: block;
+  padding: 7px 16px;
+  font-size: clamp(0.62rem, 3.2cqw, 0.9rem);
+  color: var(--tm-38bdf8-0284c7);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid var(--tm-rgba5618924803-rgba213219903);
+  border-radius: 999px;
+  white-space: nowrap;
+  animation: yuz 5s ease-in-out infinite;
+  transition: color 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.nisanda {
+  color: var(--tm-fecdd3-1e293b);
+  background: rgba(244, 63, 94, 0.14);
+  border-color: var(--tm-f43f5e-e11d48);
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.35);
+}
+.nisanda::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(244, 63, 94, 0.7);
+  border-radius: 999px;
+  animation: kilit 0.7s ease-out infinite;
+}
+.vuruldu {
+  color: #0b1020;
+  font-weight: 700;
+  background: #34d399;
+  border-color: var(--tm-34d399-059669);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+}
+
+/* ===== Roket ===== */
+.roket {
+  position: absolute;
+  width: clamp(20px, 6.5cqw, 32px);
+  transform-origin: 50% 30%;
+  opacity: 1;
+  --f: 0.45;
+  transition: opacity 0.3s, transform 0.4s ease-out;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+}
+.ucus {
+  --f: 1.3;
+  transition:
+    left 0.85s cubic-bezier(0.5, 0, 0.85, 0.55),
+    top 0.85s cubic-bezier(0.5, 0, 0.85, 0.55),
+    opacity 0.3s;
+}
+.gizli { opacity: 0; transition: none; }
+.roketSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.alev {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: titre 0.12s ease-in-out infinite alternate;
+}
+
+/* Fırlatma rampası */
+.rampa {
+  position: absolute;
+  left: 50%;
+  top: 94%;
+  width: 22%;
+  height: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  opacity: 0.6;
+}
+
+/* ===== Patlama ===== */
+.patlama {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.parlama {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.9), rgba(251, 146, 60, 0.4) 40%, transparent 70%);
+  animation: parla 0.5s ease-out forwards;
+}
+.halka {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid var(--tm-f59e0b-b45309);
+  border-radius: 50%;
+  animation: halka 0.7s ease-out forwards;
+}
+.parca {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fb923c;
+  animation: sac 0.7s ease-out forwards;
+}
+.parca:nth-child(3n) { background: #fde68a; }
+.parca:nth-child(3n + 1) { background: #34d399; }
+.yukselen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, 0);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--tm-34d399-059669);
+  white-space: nowrap;
+  animation: yuksel 0.9s ease-out forwards;
+}
+
+/* ===== Durum satırı ===== */
+.durum {
+  position: absolute;
+  left: 2%;
+  bottom: 1%;
+  font-size: clamp(0.62rem, 2.8cqw, 0.82rem);
+  color: #64748b;
+}
+.sayac { color: var(--tm-38bdf8-0284c7); }
+.durumTamam { color: var(--tm-34d399-059669); font-weight: 700; }
+
+/* ===== Animasyonlar ===== */
+@keyframes yuz {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes kilit {
+  from { transform: scale(0.85); opacity: 1; }
+  to   { transform: scale(1.25); opacity: 0; }
+}
+@keyframes cizgiAkis { to { stroke-dashoffset: -11; } }
+@keyframes titre {
+  from { transform: scaleY(calc(var(--f) * 0.85)); }
+  to   { transform: scaleY(calc(var(--f) * 1.15)); }
+}
+@keyframes parla {
+  from { transform: scale(0.3); opacity: 1; }
+  to   { transform: scale(1.6); opacity: 0; }
+}
+@keyframes halka {
+  from { transform: scale(0.2); opacity: 1; }
+  to   { transform: scale(5); opacity: 0; }
+}
+@keyframes sac {
+  from { transform: rotate(var(--a)) translateX(0) scale(1); opacity: 1; }
+  to   { transform: rotate(var(--a)) translateX(52px) scale(0); opacity: 0; }
+}
+@keyframes yuksel {
+  from { transform: translate(-50%, 8px); opacity: 1; }
+  to   { transform: translate(-50%, -34px); opacity: 0; }
+}
+@keyframes sars {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-3px, 2px); }
+  50%      { transform: translate(3px, -2px); }
+  75%      { transform: translate(-2px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sahne, .sahne * { animation: none !important; }
+}

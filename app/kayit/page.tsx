@@ -1,140 +1,228 @@
+// app/kayit/page.tsx
 "use client";
 
+import { useCeviri } from "@/app/ceviri";
+import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { kayitOl, Rol } from "../auth";
+import styles from "./kayit.module.css";
 
-export default function KayitSayfasi() {
-  const [isim, setIsim] = useState("");
-  const [email, setEmail] = useState("");
+export default function KayitOlSayfasi() {
+  const t = useCeviri();
+  const router = useRouter();
+
+  const [ad, setAd] = useState("");
+  const [eposta, setEposta] = useState("");
   const [sifre, setSifre] = useState("");
+  const [hesapTuru, setHesapTuru] = useState("kursiyer");
 
-  function handleSubmit(e: React.FormEvent) {
+  const [hata, setHata] = useState("");
+  const [basarili, setBasarili] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Kayıt denemesi:", isim, email, sifre);
-  }
+
+    setHata("");
+    setBasarili(false);
+
+    // Temel kontroller
+    if (!ad.trim() || !eposta.trim() || !sifre.trim()) {
+      setHata("Lütfen tüm alanları doldurun.");
+      return;
+    }
+
+    if (sifre.length < 6) {
+      setHata("Şifre en az 6 karakter olmalıdır.");
+      return;
+    }
+
+    // Formdaki hesap türünü auth sistemindeki role çevir
+    const rol: Rol =
+      hesapTuru === "egitmen"
+        ? "egitmen"
+        : "ogrenci";
+
+    // Kullanıcıyı TEK kayıt sistemi üzerinden oluştur
+    const sonuc = kayitOl(
+      ad,
+      eposta,
+      sifre,
+      rol
+    );
+
+    // Kayıt başarısızsa auth.ts'den gelen hata gösterilir
+    if (sonuc) {
+      setHata(sonuc);
+      return;
+    }
+
+    // Kayıt başarılı
+    setBasarili(true);
+
+    // Giriş sayfasına gönder
+    setTimeout(() => {
+      router.push("/giris");
+    }, 800);
+  };
 
   return (
-    <main
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        minHeight: "calc(100vh - 72px)",
-      }}
-    >
-      {/* Sol taraf — tanıtım */}
-      <div
-        style={{
-          background: "linear-gradient(160deg, #1e1e2f 0%, #4f46e5 100%)",
-          color: "white",
-          padding: "80px 56px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-        }}
-      >
-        <p style={{ fontSize: "0.95rem", opacity: 0.8, marginBottom: "12px" }}>
-          🎓 Eğitmen Başvurusu
-        </p>
-        <h1 style={{ fontSize: "2.2rem", lineHeight: 1.25, marginBottom: "20px" }}>
-          Bildiğini paylaş,<br />gelir elde et.
-        </h1>
-        <p style={{ fontSize: "1rem", opacity: 0.85, lineHeight: 1.7, marginBottom: "36px", maxWidth: "380px" }}>
-          Binlerce öğrenciye ulaş, kendi kursunu oluştur, kendi hızında
-          büyüt. Eğitmenlerimizin %70&apos;i ilk ayında ilk kazancını elde ediyor.
-        </p>
+    <main className={styles.sayfa}>
+      {/* Arka plan */}
+      <div className={styles.izgara}></div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {[
-            "Kendi fiyatını sen belirle",
-            "Video, PDF, quiz — istediğin formatta içerik",
-            "Ödemeler her ay otomatik hesabına yatar",
-          ].map((madde) => (
-            <div key={madde} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <span
-                style={{
-                  width: "22px",
-                  height: "22px",
-                  borderRadius: "50%",
-                  backgroundColor: "rgba(255,255,255,0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "0.8rem",
-                  flexShrink: 0,
-                }}
+      <span
+        className={`${styles.isik} ${styles.isik1}`}
+      ></span>
+
+      <span
+        className={`${styles.isik} ${styles.isik2}`}
+      ></span>
+
+     
+
+      <div className={styles.icerik}>
+        {/* Başlık */}
+        <section className={styles.hero}>
+          <h1 className={styles.baslik}>
+            {t("Kayıt Ol")}
+          </h1>
+
+          <p className={styles.kisa}>
+            {t("Kodix ekosistemine katıl, öğrenme yolculuğuna hemen bugün başla.")}
+          </p>
+        </section>
+
+        {/* Form */}
+        <section className={styles.kartContainer}>
+          <div className={styles.terminalKutu}>
+           
+
+            <form
+              onSubmit={handleSubmit}
+              className={styles.form}
+            >
+              {/* Ad Soyad */}
+              <div className={styles.inputGrup}>
+                <label className={styles.label}>
+                  <span className={styles.kodIsaret}>
+                    {t("Ad Soyad")}
+                  </span>
+                </label>
+
+                <input
+                  type="text"
+                  placeholder={t("Ahmet Yılmaz")}
+                  value={ad}
+                  onChange={(e) =>
+                    setAd(e.target.value)
+                  }
+                  required
+                  className={styles.input}
+                />
+              </div>
+
+              {/* E-posta */}
+              <div className={styles.inputGrup}>
+                <label className={styles.label}>
+                  <span className={styles.kodIsaret}>
+                    {t("E-posta")}
+                  </span>
+                </label>
+
+                <input
+                  type="email"
+                  placeholder={t("ornek@mail.com")}
+                  value={eposta}
+                  onChange={(e) =>
+                    setEposta(e.target.value)
+                  }
+                  required
+                  className={styles.input}
+                />
+              </div>
+
+              {/* Şifre */}
+              <div className={styles.inputGrup}>
+                <label className={styles.label}>
+                  <span className={styles.kodIsaret}>
+                    {t("Şifre")}
+                  </span>
+                </label>
+
+                <input
+                  type="password"
+                  placeholder={t("En az 6 karakter")}
+                  value={sifre}
+                  onChange={(e) =>
+                    setSifre(e.target.value)
+                  }
+                  required
+                  minLength={6}
+                  className={styles.input}
+                />
+              </div>
+
+              {/* Hesap türü */}
+              <div className={styles.inputGrup}>
+                <label className={styles.label}>
+                  <span className={styles.kodIsaret}>
+                    {t("Hesap Türü")}
+                  </span>
+                </label>
+
+                <select
+                  value={hesapTuru}
+                  onChange={(e) =>
+                    setHesapTuru(e.target.value)
+                  }
+                  className={styles.select}
+                >
+                  <option value="kursiyer">
+                    {t("Kursiyer")}
+                  </option>
+                </select>
+              </div>
+
+              {/* Hata */}
+              {hata && (
+                <div className={styles.formMesaj}>
+                  {t(hata)}
+                </div>
+              )}
+
+              {/* Başarılı */}
+              {basarili && (
+                <div className={styles.formMesaj}>
+                  {t("Hesabınız oluşturuldu. Giriş sayfasına yönlendiriliyorsunuz...")}
+                </div>
+              )}
+
+              {/* Buton */}
+              <button
+                type="submit"
+                className={styles.buton}
               >
-                ✓
-              </span>
-              <span style={{ fontSize: "0.95rem" }}>{madde}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+                <span>{t("Hesabı Oluştur")}</span>
+              </button>
 
-      {/* Sağ taraf — form */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 24px" }}>
-        <form
-          onSubmit={handleSubmit}
-          style={{ width: "100%", maxWidth: "360px", display: "flex", flexDirection: "column", gap: "16px" }}
-        >
-          <h2 style={{ fontSize: "1.4rem", marginBottom: "4px" }}>Hesabını oluştur</h2>
-          <p style={{ color: "#777", fontSize: "0.9rem", marginBottom: "12px" }}>
-            2 dakikada başvurunu tamamla.
-          </p>
+              {/* Giriş */}
+              <div className={styles.altLink}>
+                <span>
+                  {t("Zaten hesabın var mı?")}
+                </span>{" "}
 
-          <input
-            type="text"
-            placeholder="Ad Soyad"
-            value={isim}
-            onChange={(e) => setIsim(e.target.value)}
-            style={inputStyle}
-          />
-          <input
-            type="email"
-            placeholder="E-posta"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            style={inputStyle}
-          />
-          <input
-            type="password"
-            placeholder="Şifre"
-            value={sifre}
-            onChange={(e) => setSifre(e.target.value)}
-            style={inputStyle}
-          />
-
-          <button
-            type="submit"
-            style={{
-              padding: "13px",
-              backgroundColor: "#4f46e5",
-              color: "white",
-              border: "none",
-              borderRadius: "8px",
-              fontSize: "1rem",
-              fontWeight: 600,
-              cursor: "pointer",
-              marginTop: "8px",
-            }}
-          >
-            Başvuruyu Gönder
-          </button>
-
-          <p style={{ fontSize: "0.85rem", color: "#999", textAlign: "center", marginTop: "8px" }}>
-            Zaten hesabın var mı?{" "}
-            <a href="/giris" style={{ color: "#4f46e5", textDecoration: "none" }}>
-              Giriş yap
-            </a>
-          </p>
-        </form>
+                <Link
+                  href="/giris"
+                  className={styles.link}
+                >
+                  {t("Giriş yap →")}
+                </Link>
+              </div>
+            </form>
+          </div>
+        </section>
       </div>
     </main>
   );
 }
-
-const inputStyle: React.CSSProperties = {
-  padding: "12px 14px",
-  border: "1px solid #ddd",
-  borderRadius: "8px",
-  fontSize: "0.95rem",
-};

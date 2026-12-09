@@ -1,10 +1,11 @@
+/* DOSYA YOLU: app/hakkimizda/hakkimizda.module.css */
 .sayfa {
   position: relative;
   overflow: hidden;
   min-height: 100vh;
   padding: 90px 24px 100px;
-  color: #e2e8f0;
-  background: #0b1020;
+  color: var(--tm-e2e8f0-0f172a);
+  background: var(--tm-0b1020-f5f7fb);
 }
 
 /* ===== Arka plan ===== */
@@ -30,25 +31,6 @@
 .isik1 { width: 380px; height: 380px; background: #38bdf8; top: -100px; right: 5%; }
 .isik2 { width: 320px; height: 320px; background: #a78bfa; bottom: 5%; left: -80px; animation-delay: -5s; }
 
-.terimler {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.terimler span {
-  position: absolute;
-  font-family: Consolas, "Courier New", monospace;
-  color: rgba(148, 163, 184, 0.3);
-  user-select: none;
-  animation: uc 7s ease-in-out infinite;
-}
-.terimler span:nth-child(1) { left: 6%;  top: 12%; font-size: 2rem; }
-.terimler span:nth-child(2) { left: 88%; top: 18%; font-size: 2.2rem; animation-delay: -2s; }
-.terimler span:nth-child(3) { left: 80%; top: 45%; font-size: 1rem; animation-delay: -1s; }
-.terimler span:nth-child(4) { left: 4%;  top: 42%; font-size: 1rem; animation-delay: -3s; }
-.terimler span:nth-child(5) { left: 90%; top: 72%; font-size: 1.6rem; animation-delay: -4s; }
-.terimler span:nth-child(6) { left: 8%;  top: 72%; font-size: 1rem; animation-delay: -2.5s; }
-.terimler span:nth-child(7) { left: 48%; top: 90%; font-size: 1.2rem; animation-delay: -1.5s; }
 
 .icerik {
   position: relative;
@@ -69,7 +51,7 @@
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   font-weight: 800;
   line-height: 1.1;
-  background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399, #38bdf8);
+  background: linear-gradient(90deg, var(--tm-38bdf8-0284c7), var(--tm-a78bfa-7c3aed), var(--tm-34d399-059669), var(--tm-38bdf8-0284c7));
   background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -85,14 +67,14 @@
   white-space: nowrap;
   font-family: Consolas, "Courier New", monospace;
   font-size: 1.2rem;
-  color: #34d399;
-  border-right: 2px solid #34d399;
+  color: var(--tm-34d399-059669);
+  border-right: 2px solid var(--tm-34d399-059669);
   animation: yaz 2.5s steps(15) 0.6s backwards, imlec 0.8s step-end infinite;
 }
 
 .kisa {
   margin-top: 18px;
-  color: #94a3b8;
+  color: var(--tm-94a3b8-475569);
   line-height: 1.8;
 }
 
@@ -107,8 +89,8 @@
   height: 230px;
   padding: 12px 16px;
   overflow: hidden;
-  background: #0f172a;
-  border: 6px solid #334155;
+  background: var(--tm-0f172a-ffffff);
+  border: 6px solid var(--tm-334155-cbd5e1);
   border-radius: 14px 14px 0 0;
   box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
 }
@@ -145,7 +127,7 @@
   width: 8px;
   height: 14px;
   margin-top: 8px;
-  background: #e2e8f0;
+  background: var(--tm-e2e8f0-0f172a);
   animation: imlec 0.9s step-end infinite;
 }
 .taban {
@@ -153,52 +135,73 @@
   max-width: calc(80vw + 44px);
   height: 14px;
   margin-left: -22px;
-  background: linear-gradient(#94a3b8, #475569);
+  background: linear-gradient(#94a3b8, var(--tm-475569-cbd5e1));
   border-radius: 0 0 20px 20px;
 }
 
-/* ===== Terminal ===== */
+/* ===== Kimiz? / Nasıl ilerliyoruz? (YENİ STİL) ===== */
 .terminal {
   max-width: 780px;
   margin: 90px auto 60px;
-  overflow: hidden;
-  background: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 14px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-}
-.terminalBas {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  background: #1e293b;
-}
-.terminalBas i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #ef4444;
-}
-.terminalBas i:nth-child(2) { background: #f59e0b; }
-.terminalBas i:nth-child(3) { background: #22c55e; }
-.terminalBas span {
-  margin-left: 8px;
-  font-family: Consolas, monospace;
-  font-size: 0.85rem;
-  color: #64748b;
+  padding: 40px 44px;
+  background: var(--tm-rgba15234207-rgba25525525509);
+  border: 1px solid var(--tm-1e293b-e2e8f0);
+  border-radius: 16px;
 }
 .terminalIc {
-  padding: 24px;
-  font-family: Consolas, "Courier New", monospace;
-  line-height: 1.9;
+  font-family: inherit; /* kod fontu yerine sitenin normal fontu */
 }
-.komut { color: #34d399; }
-.metin { color: #cbd5e1; margin: 6px 0 18px; }
+.komut {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--tm-f1f5f9-0f172a);
+}
+.metin {
+  margin: 10px 0 32px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--tm-94a3b8-475569);
+}
+.metin:last-child { margin-bottom: 0; }
 .s1 { animation: belir 0.6s ease 1.2s backwards; }
 .s2 { animation: belir 0.6s ease 1.8s backwards; }
 .s3 { animation: belir 0.6s ease 2.6s backwards; }
 .s4 { animation: belir 0.6s ease 3.2s backwards; }
+
+/* ===== Misyon / Vizyon ===== */
+.mvAlani {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 48px 0;
+}
+.mvKart {
+  padding: 32px;
+  background: rgba(30, 30, 47, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+.mvEtiket {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #818cf8;
+}
+.mvBaslik {
+  margin: 14px 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.mvMetin {
+  margin: 0;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
 
 /* ===== Teknoloji şeridi ===== */
 .serit {
@@ -216,9 +219,9 @@
 .chip {
   padding: 8px 20px;
   font-family: Consolas, monospace;
-  color: #38bdf8;
+  color: var(--tm-38bdf8-0284c7);
   background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--tm-rgba5618924803-rgba213219903);
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -233,14 +236,14 @@
 .sayiKart {
   padding: 26px 16px;
   text-align: center;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid #1e293b;
+  background: var(--tm-rgba15234207-rgba25525525509);
+  border: 1px solid var(--tm-1e293b-e2e8f0);
   border-radius: 16px;
   transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .sayiKart:hover {
   transform: translateY(-6px);
-  border-color: #38bdf8;
+  border-color: var(--tm-38bdf8-0284c7);
   box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
 }
 .sayi {
@@ -248,9 +251,9 @@
   font-family: Consolas, monospace;
   font-size: 2.4rem;
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--tm-38bdf8-0284c7);
 }
-.sayiEtiket { color: #94a3b8; font-size: 0.9rem; }
+.sayiEtiket { color: var(--tm-94a3b8-475569); font-size: 0.9rem; }
 
 /* ===== Adımlar ===== */
 .baslikKucuk {
@@ -267,8 +270,8 @@
   position: relative;
   overflow: hidden;
   padding: 28px 22px;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid #1e293b;
+  background: var(--tm-rgba15234207-rgba25525525509);
+  border: 1px solid var(--tm-1e293b-e2e8f0);
   border-radius: 16px;
   transition: transform 0.3s, border-color 0.3s;
 }
@@ -283,7 +286,7 @@
   background-size: 300% auto;
   animation: renkAkis 5s linear infinite;
 }
-.adim:hover { transform: translateY(-6px); border-color: #a78bfa; }
+.adim:hover { transform: translateY(-6px); border-color: var(--tm-a78bfa-7c3aed); }
 .adimIkon {
   display: inline-block;
   font-size: 2.4rem;
@@ -291,7 +294,7 @@
   animation: yuz 4s ease-in-out infinite;
 }
 .adim h3 { margin-bottom: 6px; }
-.adim p { color: #94a3b8; line-height: 1.6; font-size: 0.95rem; }
+.adim p { color: var(--tm-94a3b8-475569); line-height: 1.6; font-size: 0.95rem; }
 
 /* ===== Buton ===== */
 .butonAlani { text-align: center; margin-top: 70px; }
@@ -359,6 +362,26 @@
   .hero { grid-template-columns: 1fr; text-align: center; }
   .yazan { margin-left: auto; margin-right: auto; }
 }
+@media (max-width: 560px) {
+  .terminal { padding: 26px 22px; }
+}
+@media (max-width: 768px) {
+  .mvAlani { grid-template-columns: 1fr; }
+}
+
+/* ===== Açık tema ===== */
+:global(html[data-tema="acik"]) .mvKart {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+:global(html[data-tema="acik"]) .mvEtiket { color: #4f46e5; }
+:global(html[data-tema="acik"]) .mvBaslik { color: #0f172a; }
+:global(html[data-tema="acik"]) .mvMetin { color: #475569; }
+:global(html[data-tema="acik"]) .baslikKucuk,
+:global(html[data-tema="acik"]) .adim h3 { color: #0f172a; }
+:global(html[data-tema="acik"]) .isik { opacity: 0.15; }
+:global(html[data-tema="acik"]) .ekran { box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12); }
 
 @media (prefers-reduced-motion: reduce) {
   .sayfa, .sayfa * { animation: none !important; }

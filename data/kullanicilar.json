@@ -1,0 +1,31 @@
+[
+  {
+    "email": "test@test.com",
+    "ad": "Test Kullanıcı",
+    "rol": "ogrenci",
+    "ilkGiris": "2026-11-03T19:03:55.062Z",
+    "sonGiris": "2026-11-03T19:03:55.062Z",
+    "girisSayisi": 1,
+    "kayitMi": false
+  },
+  {
+    "email": "kilicmeleknur4@gmail.com",
+    "ad": "Meleknur Kılıç",
+    "rol": "ogrenci",
+    "ilkGiris": "2026-11-03T19:06:26.170Z",
+    "sonGiris": "2026-12-09T08:08:22.447Z",
+    "girisSayisi": 10,
+    "kayitMi": false,
+    "sonCikis": "2026-12-09T07:06:16.676Z"
+  },
+  {
+    "email": "azzize55@gmail.com",
+    "ad": "Azize Gül Demirci",
+    "rol": "ogrenci",
+    "ilkGiris": "2026-11-17T08:27:29.995Z",
+    "sonGiris": "2026-11-17T08:27:41.350Z",
+    "girisSayisi": 1,
+    "kayitMi": true,
+    "sonCikis": "2026-11-17T08:28:11.946Z"
+  }
+]
