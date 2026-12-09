@@ -5,7 +5,7 @@ import { useCeviri } from "@/app/ceviri";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { kayitOl, Rol } from "../auth";
+import { kayitOl } from "../auth";
 import styles from "./kayit.module.css";
 
 export default function KayitOlSayfasi() {
@@ -20,7 +20,7 @@ export default function KayitOlSayfasi() {
   const [hata, setHata] = useState("");
   const [basarili, setBasarili] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     setHata("");
@@ -32,24 +32,14 @@ export default function KayitOlSayfasi() {
       return;
     }
 
+    // Tarayıcıdaki kontrol yalnızca kolaylık içindir; asıl kontrol sunucuda yapılır.
     if (sifre.length < 8 || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(sifre) || !/\d/.test(sifre)) {
       setHata("Şifre en az 8 karakter olmalı, en az bir harf ve bir rakam içermelidir.");
       return;
     }
 
-    // Formdaki hesap türünü auth sistemindeki role çevir
-    const rol: Rol =
-      hesapTuru === "egitmen"
-        ? "egitmen"
-        : "ogrenci";
-
-    // Kullanıcıyı TEK kayıt sistemi üzerinden oluştur
-    const sonuc = kayitOl(
-      ad,
-      eposta,
-      sifre,
-      rol
-    );
+    // Rol gönderilmez: yeni hesapların rolünü sunucu belirler (öğrenci).
+    const sonuc = await kayitOl(ad, eposta, sifre);
 
     // Kayıt başarısızsa auth.ts'den gelen hata gösterilir
     if (sonuc) {

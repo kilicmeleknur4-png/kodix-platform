@@ -1,4 +1,5 @@
 // DOSYA YOLU: app/api/admin/kullanicilar/route.ts
+// (Klasör adı eskiden "kullaniciler" yazılmıştı; panel "kullanicilar" adresini çağırdığı için 404 alıyordu.)
 // app/api/admin/kullanicilar/route.ts
 // Admin paneli "Kullanıcı Analitiği" tablosu buradan okur.
 import { NextResponse } from "next/server";

@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 *.zip
+
+# Sunucuda tutulan kullanıcı verileri (şifre özetleri, profil fotoğrafları) depoya girmez
+/data/hesaplar.json
+/data/avatarlar/
+/data/admin-sifre.json

@@ -140,7 +140,7 @@
 }
 .filtreAktif,
 .filtreAktif:hover {
-  color: #04111d;
+  color: var(--vurguUstu, #04111d);
   background: var(--vurgu);
   border-color: var(--vurgu);
 }
@@ -294,7 +294,7 @@
   padding: 0 18px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #04111d;
+  color: var(--vurguUstu, #04111d);
   text-decoration: none;
   white-space: nowrap;
   background: var(--vurgu);
@@ -323,8 +323,8 @@
     transition: none !important;
   }
 }
-
-/* Renkli baş harfler her iki temada da AA kontrastını (4.5:1) karşılasın */
+/* Açık temada pastel zemin üzerindeki renkli baş harfler AA kontrastını (4.5:1) karşılamıyordu.
+   Aynı rengin koyulaştırılmış tonu kullanılır. */
 :global(html[data-tema="koyu"]) .avatar {
   color: color-mix(in srgb, var(--renk) 85%, #fff);
 }

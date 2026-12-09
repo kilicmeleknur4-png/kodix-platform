@@ -10,6 +10,7 @@ import TercihButonlari from "../app/TercihButonlari";
 import {
   cikisYap as oturumuKapat,
   aktifKullanici,
+  oturumuDogrula,
   Kullanici,
 } from "../app/auth";
 
@@ -343,9 +344,9 @@ function ProfilMenu({ kullanici }: { kullanici: Kullanici }) {
   setAcik(false);
   window.location.href = href;
 }
-  function cikisYap() {
+  async function cikisYap() {
     setAcik(false);
-    oturumuKapat();
+    await oturumuKapat();
     router.push("/giris");
   }
 
@@ -452,6 +453,8 @@ export default function Navbar() {
     }
 
     guncelle();
+    // Önbellekteki kullanıcı bilgisini sunucuyla doğrula (rol/ad sunucudan gelir).
+    void oturumuDogrula();
 
     window.addEventListener("auth-degisti", guncelle);
     window.addEventListener("sepet-degisti", sepetiGuncelle);

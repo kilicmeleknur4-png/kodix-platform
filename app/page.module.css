@@ -130,7 +130,7 @@
 
 .buton,
 .ctaButon {
-  color: #04111d;
+  color: var(--vurguUstu, #04111d);
   background: var(--vurgu);
 }
 .buton:hover,
@@ -490,9 +490,8 @@
     transition: none !important;
   }
 }
-
-
-/* Açık temada pastel zemin üzerindeki renkli baş harfler AA kontrastını (4.5:1) karşılamıyordu */
+/* Açık temada pastel zemin üzerindeki renkli baş harfler AA kontrastını (4.5:1) karşılamıyordu.
+   Aynı rengin koyulaştırılmış tonu kullanılır. */
 :global(html[data-tema="acik"]) .avatar {
   color: color-mix(in srgb, var(--renk) 50%, #000);
 }

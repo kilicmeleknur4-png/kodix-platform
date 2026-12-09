@@ -19,6 +19,7 @@ import {
   adSoyadGuncelle,
   type Kullanici,
 } from "../auth";
+import { fotoOnKontrol, fotoSil, fotoYukle, IZINLI_FOTO_TURLERI } from "@/app/lib/profilFoto";
 import { useTercihler, type Dil } from "../tercihler";
 import {
   favorileriOku,
@@ -456,20 +457,6 @@ function profilVerisiOku(): Record<string, unknown> {
 function avatarOku(): string {
   const url = profilVerisiOku().avatarUrl;
   return typeof url === "string" ? url : "";
-}
-
-function avatarKaydet(url: string): boolean {
-  try {
-    const veri = profilVerisiOku();
-    localStorage.setItem(
-      profilAnahtari(),
-      JSON.stringify({ ...veri, avatarUrl: url })
-    );
-    window.dispatchEvent(new Event("profil-guncellendi"));
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 // Resmi ortadan kare kırpar, 256x256 JPEG'e küçültür (localStorage'a sığsın diye)
@@ -944,13 +931,10 @@ function ProfilSekmesi({
 
     if (!dosya) return;
 
-    if (!dosya.type.startsWith("image/")) {
-      setFotoMesaj({ ok: false, text: m.fotoResimSec });
-      return;
-    }
-
-    if (dosya.size > 10 * 1024 * 1024) {
-      setFotoMesaj({ ok: false, text: m.fotoBoyut });
+    // Tarayıcıdaki ön kontrol yalnızca kolaylık içindir; asıl denetim sunucuda (Hafta 9).
+    const onHata = fotoOnKontrol(dosya);
+    if (onHata) {
+      setFotoMesaj({ ok: false, text: dosya.size > 10 * 1024 * 1024 ? m.fotoBoyut : m.fotoResimSec });
       return;
     }
 
@@ -958,8 +942,9 @@ function ProfilSekmesi({
 
     try {
       const kucuk = await resmiKucult(dosya);
-      if (!avatarKaydet(kucuk)) {
-        setFotoMesaj({ ok: false, text: m.fotoKaydedilemedi });
+      const sonuc = await fotoYukle(kucuk);
+      if (!sonuc.ok) {
+        setFotoMesaj({ ok: false, text: sonuc.hata });
         return;
       }
       setFotoMesaj({ ok: true, text: m.fotoGuncellendi });
@@ -968,22 +953,21 @@ function ProfilSekmesi({
     }
   }
 
-  function fotoKaldir() {
-    if (avatarKaydet("")) {
-      setFotoMesaj({ ok: true, text: m.fotoKaldirildi });
-    } else {
-      setFotoMesaj({ ok: false, text: m.fotoKaldirilamadi });
-    }
+  async function fotoKaldir() {
+    const sonuc = await fotoSil();
+    setFotoMesaj(
+      sonuc.ok ? { ok: true, text: m.fotoKaldirildi } : { ok: false, text: m.fotoKaldirilamadi }
+    );
   }
 
   useEffect(() => {
     setYeniAd(ad);
   }, [ad]);
 
-  function kaydet(e: React.FormEvent<HTMLFormElement>) {
+  async function kaydet(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const sonuc = adSoyadGuncelle(yeniAd);
+    const sonuc = await adSoyadGuncelle(yeniAd);
 
     if (sonuc) {
       setMesaj(sonuc);
@@ -1014,7 +998,7 @@ function ProfilSekmesi({
       <input
         ref={dosyaRef}
         type="file"
-        accept="image/png, image/jpeg, image/webp"
+        accept={IZINLI_FOTO_TURLERI}
         hidden
         onChange={fotoSecildi}
       />

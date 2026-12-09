@@ -18,7 +18,7 @@ export default function GirisSayfasi() {
   const [beniHatirla, setBeniHatirla] = useState(false);
   const [hata, setHata] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     setHata("");
@@ -39,7 +39,7 @@ export default function GirisSayfasi() {
     }
 
     try {
-      const sonuc = girisYap(email, sifre);
+      const sonuc = await girisYap(email, sifre);
 
       if (sonuc) {
         setHata(sonuc);
@@ -49,9 +49,7 @@ export default function GirisSayfasi() {
       localStorage.setItem("beniHatirla", beniHatirla ? "true" : "false");
 
       router.push("/hesabim?sekme=profil");
-    } catch (error) {
-      console.error("Giriş hatası:", error);
-
+    } catch {
       setHata("Giriş sırasında bir hata oluştu. Lütfen tekrar deneyin.");
     }
   }

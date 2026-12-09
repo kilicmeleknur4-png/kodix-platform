@@ -5,6 +5,7 @@ import { useCeviri } from "@/app/ceviri";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 
 import { aktifKullanici } from "../app/auth";
+import { fotoOnKontrol, fotoYukle, IZINLI_FOTO_TURLERI } from "@/app/lib/profilFoto";
 
 const PROFILE_PREFIX = "profil:v2:";
 
@@ -29,23 +30,6 @@ function readProfile(): Record<string, unknown> {
 /** Kayıtlı profil fotoğrafını döndürür (yoksa boş metin). */
 export function getAvatarUrl(): string {
   return String(readProfile().avatarUrl ?? "");
-}
-
-/** Profil fotoğrafını kaydeder ve tüm sayfalara haber verir. */
-export function setAvatarUrl(url: string) {
-  const profile = readProfile();
-  const user = aktifKullanici();
-
-  localStorage.setItem(
-    getProfileKey(),
-    JSON.stringify({
-      ...profile,
-      email: profile.email || user?.email || "",
-      avatarUrl: url,
-    })
-  );
-
-  window.dispatchEvent(new Event("profil-guncellendi"));
 }
 
 /** "Meleknur Kılıç" -> "MK" */
@@ -147,18 +131,17 @@ export default function ProfilAvatar({
     event.target.value = "";
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      alert("Lütfen bir resim dosyası seç.");
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      alert("Resim en fazla 10 MB olabilir.");
+    // Tarayıcıdaki ön kontrol yalnızca kolaylık içindir; asıl denetim sunucuda (Hafta 9).
+    const onHata = fotoOnKontrol(file);
+    if (onHata) {
+      alert(onHata);
       return;
     }
 
     setBusy(true);
     try {
-      setAvatarUrl(await resizeImage(file));
+      const sonuc = await fotoYukle(await resizeImage(file));
+      if (!sonuc.ok) alert(sonuc.hata);
     } catch {
       alert("Fotoğraf yüklenemedi.");
     } finally {
@@ -213,7 +196,7 @@ export default function ProfilAvatar({
       <input
         ref={fileRef}
         type="file"
-        accept="image/*"
+        accept={IZINLI_FOTO_TURLERI}
         hidden
         onChange={onFile}
       />

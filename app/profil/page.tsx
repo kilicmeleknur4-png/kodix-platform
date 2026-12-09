@@ -12,6 +12,7 @@ import {
 
 import styles from "./profil.module.css";
 import { aktifKullanici, cikisYap } from "../auth";
+import { fotoOnKontrol, fotoSil, fotoYukle, IZINLI_FOTO_TURLERI } from "@/app/lib/profilFoto";
 
 const PROFILE_PREFIX = "profil:v2:";
 const LEGACY_KEY = "profil:v2";
@@ -736,9 +737,9 @@ export default function ProfilPage() {
     window.setTimeout(() => setMessage(null), 3000);
   }
 
-  function logout() {
+  async function logout() {
     try {
-      cikisYap();
+      await cikisYap();
     } catch {
       localStorage.removeItem("aktifKullanici");
       localStorage.removeItem("girisYapti");
@@ -749,34 +750,22 @@ export default function ProfilPage() {
     window.location.href = "/";
   }
 
-  function savePhoto(url: string) {
-    const nextProfile: Profile = {
-      ...profile,
-      avatarUrl: url,
-    };
+  // Fotoğraf artık SUNUCUYA yüklenir (app/api/profil/foto). Burada yalnızca
+  // sunucunun döndürdüğü adres sayfa durumuna yazılır.
+  function applyPhoto(url: string, text: string) {
+    setProfile((current) => ({ ...current, avatarUrl: url }));
+    setDraft((current) => ({ ...current, avatarUrl: url }));
+    setPhotoMessage({ ok: true, text });
+    window.setTimeout(() => setPhotoMessage(null), 3000);
+  }
 
-    try {
-      localStorage.setItem(getProfileKey(), JSON.stringify(nextProfile));
-    } catch {
-      setPhotoMessage({ ok: false, text: "Fotoğraf kaydedilemedi." });
+  async function removePhoto() {
+    const sonuc = await fotoSil();
+    if (!sonuc.ok) {
+      setPhotoMessage({ ok: false, text: sonuc.hata });
       return;
     }
-
-    setProfile(nextProfile);
-
-    setDraft((current) => ({
-      ...current,
-      avatarUrl: url,
-    }));
-
-    window.dispatchEvent(new Event("profil-guncellendi"));
-
-    setPhotoMessage({
-      ok: true,
-      text: url ? "Fotoğraf kaydedildi." : "Fotoğraf kaldırıldı.",
-    });
-
-    window.setTimeout(() => setPhotoMessage(null), 3000);
+    applyPhoto("", "Fotoğraf kaldırıldı.");
   }
 
   async function handlePhotoChange(
@@ -788,21 +777,22 @@ export default function ProfilPage() {
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setPhotoMessage({ ok: false, text: "Lütfen bir resim dosyası seç." });
-      return;
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      setPhotoMessage({ ok: false, text: "Resim en fazla 10 MB olabilir." });
+    // Tarayıcıdaki ön kontrol yalnızca kolaylık içindir; asıl denetim sunucuda (Hafta 9).
+    const onHata = fotoOnKontrol(file);
+    if (onHata) {
+      setPhotoMessage({ ok: false, text: onHata });
       return;
     }
 
     setPhotoMessage({ ok: true, text: "Yükleniyor..." });
 
     try {
-      const image = await resizeImage(file);
-      savePhoto(image);
+      const sonuc = await fotoYukle(await resizeImage(file));
+      if (!sonuc.ok) {
+        setPhotoMessage({ ok: false, text: sonuc.hata });
+        return;
+      }
+      applyPhoto(sonuc.url, "Fotoğraf kaydedildi.");
     } catch {
       setPhotoMessage({ ok: false, text: "Fotoğraf yüklenemedi." });
     }
@@ -858,7 +848,7 @@ export default function ProfilPage() {
                 <input
                   ref={fileRef}
                   type="file"
-                  accept="image/*"
+                  accept={IZINLI_FOTO_TURLERI}
                   hidden
                   onChange={handlePhotoChange}
                 />
@@ -930,7 +920,7 @@ export default function ProfilPage() {
                 {profile.avatarUrl && (
                   <button
                     type="button"
-                    onClick={() => savePhoto("")}
+                    onClick={removePhoto}
                     className={styles.textButton}
                   >
                     {t(text.remove)}
@@ -1272,7 +1262,7 @@ export default function ProfilPage() {
                         {draft.avatarUrl && (
                           <button
                             type="button"
-                            onClick={() => savePhoto("")}
+                            onClick={removePhoto}
                             className={styles.textButton}
                           >
                             {t(text.remove)}
