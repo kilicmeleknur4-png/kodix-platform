@@ -70,6 +70,26 @@ Yeni fotoğraf yüklenince eskisi silinir.
 | `layout.tsx` içindeki tek `dangerouslySetInnerHTML`, kullanıcı verisi içermeyen sabit tema betiğidir | `app/tercihBetigi.ts` |
 | **Bağımlılık denetimi (`npm audit`):** Next.js 16.3.6'da kritik açıklar vardı (uzaktan kod çalıştırma dahil) → 16.4.6'ya yükseltildi. Kullanılmayan ve açıklı `mongoose` paketi kaldırıldı. Diğer dolaylı paketler `npm audit fix` ile güncellendi. Sonuç: **0 açık** | `package.json`, `package-lock.json` |
 
+## 5b. XSS (siteler arası betik çalıştırma) koruması (Hafta 5)
+
+XSS'in asıl çözümü **çıktı kodlamasıdır**; CSP ve HttpOnly hatayı düzeltmez, zararı sınırlar.
+
+| Katman | Uygulama | Dosya |
+| --- | --- | --- |
+| **Çıktı kodlaması** (asıl çözüm) | Yorumlar, profil bilgileri, sohbet mesajları ve adlar React'in `{...}` yapısıyla basılır ve metin olarak kodlanır. Kullanıcı verisiyle `innerHTML`, `eval` veya `dangerouslySetInnerHTML` kullanılmaz | Tüm sayfalar |
+| Girdi doğrulama | Ad soyad alanında `<` ve `>` sunucuda reddedilir | `app/lib/kullaniciHesap.ts` |
+| Öznitelik bağlamı | Bağlantılarda yalnızca `http:`/`https:`; `javascript:` reddedilir | `app/profil/page.tsx`, `app/lib/kursDogrula.ts` |
+| Depolanmış XSS (dosya) | SVG ve HTML yüklenemez; `nosniff` ile dosya HTML olarak çalışmaz | `app/api/profil/foto/route.ts` |
+| CSP | Dış kaynaklardan script yüklenemez | `next.config.ts` |
+| HttpOnly | Oturum çerezi `document.cookie` ile okunamaz | `app/lib/kullaniciHesap.ts` |
+
+| Deneme | Sonuç |
+| --- | --- |
+| Ad soyad olarak `<script>alert(1)</script>` ile kayıt | 400 — "Ad soyad < veya > içeremez." ✓ |
+| Eğitmen yorumuna `<img src=x onerror=…>` | Düz metin olarak göründü, çalışmadı ✓ |
+| Sayfaya dış siteden script ekleme | CSP engelledi ✓ |
+| Denemeler sırasında uyarı penceresi | Açılmadı ✓ |
+
 ## 6. Güvenlik başlıkları
 
 `next.config.ts` her yanıta şunları ekler:
