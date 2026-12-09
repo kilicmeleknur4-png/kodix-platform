@@ -1021,18 +1021,18 @@ function ProfilSekmesi({
 
       <div className={styles.formGrid}>
         <div className={styles.formGrup}>
-          <label>{m.adSoyad}</label>
-          <input type="text" value={ad} readOnly />
+          <label htmlFor="hesap-ad">{m.adSoyad}</label>
+          <input id="hesap-ad" type="text" value={ad} readOnly />
         </div>
 
         <div className={styles.formGrup}>
-          <label>{m.eposta}</label>
-          <input type="email" value={email} readOnly />
+          <label htmlFor="hesap-eposta">{m.eposta}</label>
+          <input id="hesap-eposta" type="email" value={email} readOnly />
         </div>
 
         <div className={styles.formGrup}>
-          <label>{m.unvan}</label>
-          <input type="text" value={m.kursiyer} readOnly />
+          <label htmlFor="hesap-unvan">{m.unvan}</label>
+          <input id="hesap-unvan" type="text" value={m.kursiyer} readOnly />
         </div>
       </div>
 

@@ -1784,6 +1784,7 @@ export default function KursDetaySayfasi() {
                                   : ""
                               } ${!erisimAcik ? "kilitli" : ""}`}
                               key={adim.id}
+                              aria-disabled={!erisimAcik || undefined}
                               onClick={() => adimSec(adim)}
                             >
                               <span
@@ -2500,7 +2501,7 @@ export default function KursDetaySayfasi() {
           background: var(--mavi-soft);
           box-shadow: inset 3px 0 0 var(--mavi);
         }
-        .ders.kilitli { opacity: 0.55; cursor: not-allowed; }
+        .ders.kilitli { opacity: 0.7; cursor: not-allowed; }
         .adimIkon {
           display: grid;
           place-items: center;

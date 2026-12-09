@@ -85,7 +85,7 @@
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .butonAna {
-  color: #04111d;
+  color: var(--vurguUstu, #04111d);
   background: var(--vurgu);
   border: none;
 }

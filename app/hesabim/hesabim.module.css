@@ -6,7 +6,7 @@
   --yazi: #e2e8f0;
   --baslik: #f1f5f9;
   --soluk: #94a3b8;
-  --sonuk: #64748b;
+  --sonuk: #94a3b8;
   --cizgi: #1e293b;
   --panel: rgba(15, 23, 42, 0.82);
   --ic: rgba(11, 16, 32, 0.5);
@@ -782,11 +782,11 @@ img.profilAvatar {
 :global(html[data-tema="acik"]) .sayfa {
   --mavi: #0284c7;
   --mor: #7c3aed;
-  --yesil: #059669;
+  --yesil: #047857; /* beyaz yazıyla 5.5:1 (AA) */
   --yazi: #1e293b;
   --baslik: #0f172a;
   --soluk: #475569;
-  --sonuk: #64748b;
+  --sonuk: #475569;
   --cizgi: #e2e8f0;
   --panel: rgba(255, 255, 255, 0.92);
   --ic: #f8fafc;
@@ -812,7 +812,7 @@ img.profilAvatar {
 :global(html[data-tema="acik"]) .formGrup input { color: var(--yazi); background: #ffffff; }
 :global(html[data-tema="acik"]) .bosDurum { background: #f8fafc; border-color: #cbd5e1; }
 :global(html[data-tema="acik"]) .buton { color: #ffffff; box-shadow: none; }
-:global(html[data-tema="acik"]) .buton:hover { background: #047857; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2); }
+:global(html[data-tema="acik"]) .buton:hover { background: #065f46; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.2); }
 :global(html[data-tema="acik"]) .bekliyor { color: #b45309; }
 :global(html[data-tema="acik"]) .iptal { color: #b91c1c; }
 :global(html[data-tema="acik"]) .cikarBtn { color: #db2777; }

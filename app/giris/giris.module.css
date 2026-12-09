@@ -159,7 +159,9 @@
 
 .link {
   color: var(--tm-60a5fa-2563eb);
-  text-decoration: none;
+  /* WCAG 1.4.1: Bağlantı yalnızca renkle ayırt edilmesin → altı çizili */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .link:hover {
   text-decoration: underline;

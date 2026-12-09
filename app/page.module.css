@@ -490,3 +490,9 @@
     transition: none !important;
   }
 }
+
+
+/* Açık temada pastel zemin üzerindeki renkli baş harfler AA kontrastını (4.5:1) karşılamıyordu */
+:global(html[data-tema="acik"]) .avatar {
+  color: color-mix(in srgb, var(--renk) 50%, #000);
+}

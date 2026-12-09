@@ -323,3 +323,11 @@
     transition: none !important;
   }
 }
+
+/* Renkli baş harfler her iki temada da AA kontrastını (4.5:1) karşılasın */
+:global(html[data-tema="koyu"]) .avatar {
+  color: color-mix(in srgb, var(--renk) 85%, #fff);
+}
+:global(html[data-tema="acik"]) .avatar {
+  color: color-mix(in srgb, var(--renk) 50%, #000);
+}

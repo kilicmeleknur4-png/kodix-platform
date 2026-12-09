@@ -162,7 +162,7 @@ export default function Footer() {
         </div>
 
         {/* En Alt Kısım: Telif ve Küçük İbareler */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>{m.haklar}</p>
           <div className="flex gap-6">
             <Link href="/gizlilik" className="hover:text-slate-300 transition-colors">{m.gizlilik}</Link>

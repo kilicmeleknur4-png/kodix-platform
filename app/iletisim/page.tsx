@@ -57,7 +57,7 @@ export default function IletisimPage() {
                 <label className="block text-sm font-medium text-slate-300 mb-2">{t("Mesajınız")}</label>
                 <textarea rows={5} required className="w-full px-4 py-3 bg-slate-900 border border-white/10 rounded-xl text-white focus:outline-none focus:border-indigo-500" placeholder={t("Mesajınızı detaylıca yazın...")}></textarea>
               </div>
-              <button type="submit" className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 transition-colors font-bold rounded-xl shadow-lg shadow-indigo-600/30">
+              <button type="submit" className="w-full py-4 bg-indigo-600 text-white hover:bg-indigo-700 transition-colors font-bold rounded-xl shadow-lg shadow-indigo-600/30">
                 {t("Mesajı Gönder")}
               </button>
             </form>

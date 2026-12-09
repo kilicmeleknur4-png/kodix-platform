@@ -32,8 +32,8 @@ export default function KayitOlSayfasi() {
       return;
     }
 
-    if (sifre.length < 6) {
-      setHata("Şifre en az 6 karakter olmalıdır.");
+    if (sifre.length < 8 || !/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(sifre) || !/\d/.test(sifre)) {
+      setHata("Şifre en az 8 karakter olmalı, en az bir harf ve bir rakam içermelidir.");
       return;
     }
 
@@ -104,14 +104,16 @@ export default function KayitOlSayfasi() {
             >
               {/* Ad Soyad */}
               <div className={styles.inputGrup}>
-                <label className={styles.label}>
+                <label className={styles.label} htmlFor="kayit-ad">
                   <span className={styles.kodIsaret}>
                     {t("Ad Soyad")}
                   </span>
                 </label>
 
                 <input
+                  id="kayit-ad"
                   type="text"
+                  autoComplete="name"
                   placeholder={t("Ahmet Yılmaz")}
                   value={ad}
                   onChange={(e) =>
@@ -124,14 +126,16 @@ export default function KayitOlSayfasi() {
 
               {/* E-posta */}
               <div className={styles.inputGrup}>
-                <label className={styles.label}>
+                <label className={styles.label} htmlFor="kayit-eposta">
                   <span className={styles.kodIsaret}>
                     {t("E-posta")}
                   </span>
                 </label>
 
                 <input
+                  id="kayit-eposta"
                   type="email"
+                  autoComplete="email"
                   placeholder={t("ornek@mail.com")}
                   value={eposta}
                   onChange={(e) =>
@@ -144,34 +148,42 @@ export default function KayitOlSayfasi() {
 
               {/* Şifre */}
               <div className={styles.inputGrup}>
-                <label className={styles.label}>
+                <label className={styles.label} htmlFor="kayit-sifre">
                   <span className={styles.kodIsaret}>
                     {t("Şifre")}
                   </span>
                 </label>
 
                 <input
+                  id="kayit-sifre"
                   type="password"
-                  placeholder={t("En az 6 karakter")}
+                  autoComplete="new-password"
+                  aria-describedby="kayit-sifre-kural"
+                  placeholder={t("En az 8 karakter")}
                   value={sifre}
                   onChange={(e) =>
                     setSifre(e.target.value)
                   }
                   required
-                  minLength={6}
+                  minLength={8}
                   className={styles.input}
                 />
+                <small id="kayit-sifre-kural" className={styles.kural}>
+                  {t("En az 8 karakter; en az bir harf ve bir rakam.")}
+                </small>
               </div>
 
               {/* Hesap türü */}
               <div className={styles.inputGrup}>
-                <label className={styles.label}>
+                <label className={styles.label} htmlFor="kayit-tur">
                   <span className={styles.kodIsaret}>
                     {t("Hesap Türü")}
                   </span>
                 </label>
 
                 <select
+                  id="kayit-tur"
+                  aria-label={t("Hesap Türü")}
                   value={hesapTuru}
                   onChange={(e) =>
                     setHesapTuru(e.target.value)
@@ -186,14 +198,14 @@ export default function KayitOlSayfasi() {
 
               {/* Hata */}
               {hata && (
-                <div className={styles.formMesaj}>
+                <div className={styles.formMesaj} role="alert">
                   {t(hata)}
                 </div>
               )}
 
               {/* Başarılı */}
               {basarili && (
-                <div className={styles.formMesaj}>
+                <div className={styles.formMesaj} role="status">
                   {t("Hesabınız oluşturuldu. Giriş sayfasına yönlendiriliyorsunuz...")}
                 </div>
               )}

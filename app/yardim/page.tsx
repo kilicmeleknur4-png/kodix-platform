@@ -49,7 +49,7 @@ export default function YardimPage() {
         <div className="p-8 bg-indigo-950/40 border border-indigo-500/20 rounded-2xl text-center space-y-4 shadow-xl">
           <p className="text-slate-300 font-medium">{t("Hala aradığın cevabı bulamadın mı?")}</p>
           <div>
-            <Link href="/iletisim" className="inline-block px-6 py-3 bg-indigo-600 hover:bg-indigo-700 transition-colors font-semibold text-sm rounded-xl shadow-lg shadow-indigo-600/30">
+            <Link href="/iletisim" className="inline-block px-6 py-3 bg-indigo-600 text-white hover:bg-indigo-700 transition-colors font-semibold text-sm rounded-xl shadow-lg shadow-indigo-600/30">
               {t("Destek Ekibine Yaz")}
             </Link>
           </div>

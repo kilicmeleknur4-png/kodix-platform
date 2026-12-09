@@ -105,7 +105,7 @@ function Yildizlar({ puan, boyut = 16 }: { puan: number; boyut?: number }) {
   const t = useCeviri();
   const dolu = Math.round(puan);
   return (
-    <span className={styles.yildizlar} aria-label={t(`5 üzerinden ${puan} puan`)}>
+    <span className={styles.yildizlar} role="img" aria-label={t(`5 üzerinden ${puan} puan`)}>
       {[1, 2, 3, 4, 5].map((i) => (
         <svg
           key={i}

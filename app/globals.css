@@ -16,6 +16,7 @@
   --soluk: #94a3b8;
   --cizgi: #1e293b;
   --vurgu: #38bdf8;
+  --vurguUstu: #04111d; /* vurgu renkli düğme üzerindeki yazı */
 
   /* Eski adlar (geriye uyumluluk) */
   --background: var(--zemin);
@@ -43,7 +44,8 @@ html[data-tema="acik"] {
   --baslik: #0f172a;
   --soluk: #475569;
   --cizgi: #e2e8f0;
-  --vurgu: #0284c7;
+  --vurgu: #0369a1; /* #0284c7 beyaz zeminde 4.1:1 idi; AA için 4.5:1 gerekir → 5.9:1 */
+  --vurguUstu: #ffffff;
 
   --surface: #ffffff;
   --surface-header: #f1f5f9;
@@ -166,7 +168,9 @@ html[data-tema="acik"] .text-white:not([class*="bg-indigo"]):not([class*="bg-eme
 html[data-tema="acik"] [class*="bg-indigo-6"] .text-white,
 html[data-tema="acik"] [class*="bg-indigo-5"] .text-white,
 html[data-tema="acik"] [class*="bg-emerald-5"] .text-white,
-html[data-tema="acik"] [class*="bg-red-5"] .text-white {
+html[data-tema="acik"] [class*="bg-red-5"] .text-white,
+html[data-tema="acik"] .text-white[class*="bg-indigo-6"],
+html[data-tema="acik"] .text-white[class*="bg-indigo-5"] {
   color: #ffffff;
 }
 /* Üzerine gelince beyaza dönen yazılar açık zeminde kaybolmasın */
@@ -208,7 +212,7 @@ html[data-tema="acik"] [class*="border-white"] {
   --tm-38bdf8-0284c7: #38bdf8;
   --tm-3b82f6-1d4ed8: #3b82f6;
   --tm-475569-cbd5e1: #475569;
-  --tm-5f6b7f-64748b: #5f6b7f;
+  --tm-5f6b7f-64748b: #8b95a7;
   --tm-60a5fa-2563eb: #60a5fa;
   --tm-6ee7b7-047857: #6ee7b7;
   --tm-7dd3fc-0369a1: #7dd3fc;
@@ -283,14 +287,14 @@ html[data-tema="acik"] {
   --tm-1f2937-e2e8f0: #e2e8f0;
   --tm-334155-cbd5e1: #cbd5e1;
   --tm-334155-e2e8f0: #e2e8f0;
-  --tm-34d399-059669: #059669;
-  --tm-38bdf8-0284c7: #0284c7;
+  --tm-34d399-059669: #047857;
+  --tm-38bdf8-0284c7: #0369a1;
   --tm-3b82f6-1d4ed8: #1d4ed8;
   --tm-475569-cbd5e1: #cbd5e1;
-  --tm-5f6b7f-64748b: #64748b;
+  --tm-5f6b7f-64748b: #475569;
   --tm-60a5fa-2563eb: #2563eb;
   --tm-6ee7b7-047857: #047857;
-  --tm-7dd3fc-0369a1: #0369a1;
+  --tm-7dd3fc-0369a1: #075985;
   --tm-8b95a7-475569: #475569;
   --tm-93c5fd-1d4ed8: #1d4ed8;
   --tm-94a3b8-475569: #475569;
@@ -344,4 +348,84 @@ html[data-tema="acik"] {
   --tm-rgba7112005-rgba25525525509: rgba(255, 255, 255, 0.9);
   --tm-rgba7112006-rgba25525525509: rgba(255, 255, 255, 0.9);
   --tm-white-0f172a: #0f172a;
+}
+/* =========================================================
+   ERİŞİLEBİLİRLİK (WCAG 2.2 AA — UX Hafta 3, 6, 9)
+   ========================================================= */
+
+/* 2.4.7 Odak görünürlüğü: Klavyeyle (Tab) gezen kullanıcı nerede olduğunu görmeli.
+   Bazı bileşenlerde "outline: none" vardı; bu kural klavye odağında halkayı geri getirir.
+   :focus-visible yalnızca klavyede devreye girer, fareyle tıklayınca halka çıkmaz. */
+:focus-visible {
+  outline: 3px solid var(--vurgu) !important;
+  outline-offset: 2px !important;
+}
+
+/* 2.4.1 Blokları atlama: Klavye kullanıcısı her sayfada menüyü tek tek geçmek zorunda kalmasın.
+   Bağlantı normalde görünmez, Tab'a basınca sol üstte belirir. */
+.icerige-atla {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 10000;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--baslik);
+  color: var(--zemin);
+  font-weight: 700;
+  text-decoration: none;
+}
+.icerige-atla:focus {
+  top: 12px;
+}
+
+/* Ekranda görünmeyen ama ekran okuyucunun okuduğu metin */
+.sr-only-metin {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Hareket azaltma: İşletim sisteminde "hareketi azalt" açık olan kullanıcılar için
+   (baş dönmesi, vestibüler bozukluk) animasyon ve geçişler neredeyse kapatılır.
+   (UX Hafta 6 — prefers-reduced-motion ayarına saygı gösterilmelidir.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 2.5.8 Hedef boyutu: Düğme ve form öğeleri en az 24x24 CSS piksel olsun. */
+button,
+[role="button"],
+input[type="checkbox"],
+input[type="radio"],
+select {
+  min-height: 24px;
+  min-width: 24px;
+}
+
+/* "İçeriğe atla" ile odaklanan içerik kapsayıcısının etrafında halka çıkmasın */
+#icerik:focus,
+#icerik:focus-visible {
+  outline: none !important;
+}
+
+/* Açık temada koyu renkli sabit kartlar (bg-[#1e1e2f]) içindeki yazı koyulaşıyor ve
+   okunmuyordu (kontrast 1.1:1). Açık temada bu kartların zemini de açık yapılır. */
+html[data-tema="acik"] .bg-\[\#1e1e2f\],
+html[data-tema="acik"] .bg-indigo-950\/40 {
+  background: var(--panel) !important;
+  border-color: var(--border) !important;
 }

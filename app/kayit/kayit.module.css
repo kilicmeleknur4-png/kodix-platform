@@ -199,3 +199,10 @@
     padding: 12px 20px;
   }
 }
+/* Şifre kuralı ipucu (form alanının altında, ekran okuyucu aria-describedby ile okur) */
+.kural {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--soluk);
+}

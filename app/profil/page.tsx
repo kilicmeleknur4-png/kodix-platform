@@ -208,12 +208,20 @@ function cleanUrl(value: string): string | null {
   }
 }
 
-function safeLink(value: string) {
-  if (!/^https?:\/\//i.test(value)) {
-    return null;
-  }
+// Kullanıcının yazdığı adresi bağlantıya (href) koymadan önce denetler (Hafta 12).
+// React, JSX içindeki METNİ kendiliğinden kodlar ama href'e konan değeri denetlemez:
+// <a href="javascript:alert(1)"> tıklanınca kod çalıştırır. Kara liste aşılabildiği için
+// BEYAZ LİSTE kullanılır ve adres URL nesnesiyle ayrıştırılır.
+const IZINLI_SEMALAR = ["http:", "https:"];
 
-  return value;
+function guvenliAdres(adres: unknown): string | null {
+  if (typeof adres !== "string" || !adres.trim()) return null;
+  try {
+    const u = new URL(adres.trim());
+    return IZINLI_SEMALAR.includes(u.protocol) ? u.href : null;
+  } catch {
+    return null; // ayrıştırılamayan adres
+  }
 }
 
 function getBadges(courses: Kurs[]): Badge[] {
@@ -817,9 +825,9 @@ export default function ProfilPage() {
   }
 
   const links = [
-    { label: "LinkedIn", url: safeLink(profile.linkedin) },
-    { label: "GitHub", url: safeLink(profile.github) },
-    { label: text.website, url: safeLink(profile.website) },
+    { label: "LinkedIn", url: guvenliAdres(profile.linkedin) },
+    { label: "GitHub", url: guvenliAdres(profile.github) },
+    { label: text.website, url: guvenliAdres(profile.website) },
   ].filter(
     (item): item is { label: string; url: string } => Boolean(item.url)
   );
