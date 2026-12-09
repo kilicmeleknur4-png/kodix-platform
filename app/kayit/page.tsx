@@ -104,7 +104,7 @@ export default function KayitOlSayfasi() {
                   id="kayit-ad"
                   type="text"
                   autoComplete="name"
-                  placeholder={t("Ahmet Yılmaz")}
+                  placeholder={t("Ad Soyad")}
                   value={ad}
                   onChange={(e) =>
                     setAd(e.target.value)

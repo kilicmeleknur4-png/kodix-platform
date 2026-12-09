@@ -106,9 +106,11 @@
   color: var(--tm-cbd5e1-1e293b);
 }
 
-/* Etiketlerdeki kod işareti kaldırıldı */
+/* Etiket metni GÖRÜNÜR olmalı (WCAG 3.3.2 Etiket ve yönerge).
+   Eskiden "display: none" ile gizlenmişti; ekranda yalnızca placeholder kalıyordu.
+   Placeholder yazmaya başlayınca kaybolur ve ekran okuyucular display:none metni okumaz. */
 .kodIsaret {
-  display: none;
+  display: inline;
 }
 
 .input,
