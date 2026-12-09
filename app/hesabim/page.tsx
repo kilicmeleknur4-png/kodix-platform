@@ -14,6 +14,7 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "./hesabim.module.css";
 import SertifikaModal, { sertifikaAdiBul } from "@/app/SertifikaModal";
+import { sertifikalariGetir, type SunucuSertifikasi } from "@/app/lib/sertifikaIstemci";
 import {
   aktifKullanici,
   adSoyadGuncelle,
@@ -689,83 +690,19 @@ function ilerlemeBul(
   return Math.min(100, Math.max(0, enYuksek));
 }
 
-function sertifikalariHazirla(
-  alinan: SatinAlinanKurs[],
-  profilKurslari: ProfilKurs[]
-): Sertifika[] {
-  const harita = new Map<string, Sertifika>();
-
-  // 1. Doğrudan üretilmiş sertifikaları localStorage'dan tara
-  if (typeof window !== "undefined") {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith("kurslar:sertifika:")) {
-        try {
-          const veri = JSON.parse(localStorage.getItem(key) || "{}");
-          const slug = key.split(":").pop() || "";
-          if (veri && veri.tarih && veri.no) {
-            const bulunanKurs =
-              alinan.find((k) => String(k.id) === slug) ||
-              profilKurslari.find((k) => String(k.id) === slug);
-
-            const title =
-              veri.baslik ||
-              bulunanKurs?.title ||
-              slug.replace(/-/g, " ").toUpperCase();
-
-            harita.set(slug, {
-              id: slug,
-              title,
-              category: "WEB DEVELOPMENT",
-              instructor: veri.egitmen || bulunanKurs?.instructor || "Eğitmen",
-              unvan: veri.unvan,
-              tarih: veri.tarih,
-              no: veri.no,
-            });
-          }
-        } catch {
-          // Hata yoksayılır
-        }
-      }
-    }
-  }
-
-  // 2. Tamamlanan kursları yedek olarak ekle
-  for (const kurs of alinan) {
-    const prog = Number(kurs.progress) || 0;
-    if (prog < 100) continue;
-    const slug = String(kurs.id);
-    if (harita.has(slug)) continue;
-
-    harita.set(slug, {
-      id: slug,
-      title: kurs.title,
-      category: kurs.category || "WEB DEVELOPMENT",
-      instructor: kurs.instructor || "Eğitmen",
-      tarih: kurs.purchasedAt || new Date().toISOString(),
-      no: `SRT-${slug.toUpperCase()}`,
-    });
-  }
-
-  for (const kurs of profilKurslari) {
-    const prog = Number(kurs.progress) || 0;
-    if (prog < 100) continue;
-    const slug = String(kurs.id ?? "kurs");
-    if (harita.has(slug)) continue;
-
-    harita.set(slug, {
-      id: slug,
-      title: kurs.title || "Kurs",
-      category: "WEB DEVELOPMENT",
-      instructor: kurs.instructor || "Eğitmen",
-      tarih: kurs.updatedAt
-        ? new Date(kurs.updatedAt).toISOString()
-        : new Date().toISOString(),
-      no: `SRT-${slug.toUpperCase()}`,
-    });
-  }
-
-  return Array.from(harita.values());
+// GÜVENLİK (Hafta 11): Sertifikalar eskiden localStorage'daki kayıtlardan ve
+// ilerleme yüzdesinden üretiliyordu; tarayıcıda elle eklenen bir kayıt sertifika
+// gibi görünüyordu. Artık yalnızca SUNUCUNUN verdiği sertifikalar listelenir.
+function sertifikaDonustur(s: SunucuSertifikasi): Sertifika {
+  return {
+    id: s.slug,
+    title: s.kurs,
+    category: s.kategori || "TAMAMLAMA SERTİFİKASI",
+    instructor: s.egitmen,
+    unvan: s.unvan,
+    tarih: s.tarih,
+    no: s.no,
+  };
 }
 
 /* ===================== Ortak bileşenler ===================== */
@@ -1776,7 +1713,7 @@ function HesabimIcerik() {
 
       setKullanici(aktifKullanici() ?? null);
       setAlinanKurslar(birlesik);
-      setSertifikalar(sertifikalariHazirla(birlesik, profilKurslari));
+      sertifikalariGetir().then((liste) => setSertifikalar(liste.map(sertifikaDonustur)));
       setOdemeler(listeOku<Odeme>(ODEME_KEY));
     }
 

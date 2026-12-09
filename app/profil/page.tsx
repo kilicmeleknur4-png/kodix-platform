@@ -12,6 +12,7 @@ import {
 
 import styles from "./profil.module.css";
 import { aktifKullanici, cikisYap } from "../auth";
+import { sertifikalariGetir } from "@/app/lib/sertifikaIstemci";
 import { fotoOnKontrol, fotoSil, fotoYukle, IZINLI_FOTO_TURLERI } from "@/app/lib/profilFoto";
 
 const PROFILE_PREFIX = "profil:v2:";
@@ -237,68 +238,7 @@ function getBadges(courses: Kurs[]): Badge[] {
 }
 // İlerleme iki yerde tutulabiliyor (satinAlinanKurslar ve profil:kurslar).
 // Aynı kurs için ikisinden yüksek olanı alınır; hiç kayıt yoksa 0 kabul edilir.
-function ilerlemeBul(
-  kurs: { id: number | string; title: string; progress?: number },
-  profilKurslari: { id?: number | string; title?: string; progress?: number }[]
-): number {
-  const id = String(kurs.id);
-  const baslik = String(kurs.title ?? "").trim().toLowerCase();
 
-  let enYuksek = Number(kurs.progress) || 0;
-
-  for (const p of profilKurslari) {
-    const ayniKurs =
-      (p.id != null && String(p.id) === id) ||
-      (!!baslik && String(p.title ?? "").trim().toLowerCase() === baslik);
-    if (ayniKurs) enYuksek = Math.max(enYuksek, Number(p.progress) || 0);
-  }
-
-  return Math.min(100, Math.max(0, enYuksek));
-}
-
-function sertifikalariHazirla(
-  alinan: SatinAlinanKurs[],
-  profilKurslari: Kurs[]
-): Sertifika[] {
-  const harita = new Map<string, Sertifika>();
-
-  for (const kurs of alinan) {
-    // Sadece gerçekten %100 tamamlanan kurslar sertifika alır
-    const prog = ilerlemeBul(kurs, profilKurslari);
-    if (prog < 100) continue;
-    
-    const anahtar = String(kurs.title).trim().toLowerCase();
-    harita.set(anahtar, {
-      id: String(kurs.id),
-      title: kurs.title,
-      category: kurs.category || "WEB DEVELOPMENT",
-      instructor: kurs.instructor || "Eğitmen",
-      tarih: kurs.purchasedAt || new Date().toISOString(),
-      no: `SRT-${String(kurs.id).toUpperCase()}`,
-    });
-  }
-
-  for (const kurs of profilKurslari) {
-    const prog = Number(kurs.progress) || 0;
-    if (prog < 100) continue;
-
-    const baslik = String(kurs.title ?? "Kurs");
-    const anahtar = baslik.trim().toLowerCase();
-    if (harita.has(anahtar)) continue;
-    
-    const id = String(kurs.id ?? anahtar);
-    harita.set(anahtar, {
-      id,
-      title: baslik,
-      category: "WEB DEVELOPMENT",
-      instructor: "Eğitmen",
-      tarih: kurs.updatedAt ? new Date(kurs.updatedAt).toISOString() : new Date().toISOString(),
-      no: `SRT-${id.toUpperCase()}`,
-    });
-  }
-
-  return Array.from(harita.values());
-}
 
 function tarihFormatla(tarih: string) {
   if (!tarih) return "-";
@@ -601,13 +541,35 @@ export default function ProfilPage() {
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
   const [draft, setDraft] = useState<Profile>(EMPTY_PROFILE);
   const [courses, setCourses] = useState<Kurs[]>([]);
-  const [alinanKurslar, setAlinanKurslar] = useState<SatinAlinanKurs[]>([]);
+  const [, setAlinanKurslar] = useState<SatinAlinanKurs[]>([]);
   const [ready, setReady] = useState(false);
   const [tab, setTab] = useState<Tab>("overview");
   const [message, setMessage] = useState<Message>(null);
   const [photoMessage, setPhotoMessage] = useState<Message>(null);
   const [interestText, setInterestText] = useState("");
   const [secilenSertifika, setSecilenSertifika] = useState<Sertifika | null>(null);
+  // Sertifikalar yalnızca SUNUCUDAN okunur (localStorage'daki ilerlemeden üretilmez).
+  const [sertifikalar, setSertifikalar] = useState<Sertifika[]>([]);
+
+  useEffect(() => {
+    let iptal = false;
+    sertifikalariGetir().then((liste) => {
+      if (iptal) return;
+      setSertifikalar(
+        liste.map((s) => ({
+          id: s.slug,
+          title: s.kurs,
+          category: s.kategori || "TAMAMLAMA SERTİFİKASI",
+          instructor: s.egitmen,
+          tarih: s.tarih,
+          no: s.no,
+        }))
+      );
+    });
+    return () => {
+      iptal = true;
+    };
+  }, []);
   const [avatarHover, setAvatarHover] = useState(false);
 
   const fileRef = useRef<HTMLInputElement>(null);
@@ -665,7 +627,6 @@ export default function ProfilPage() {
   ).length;
 
   const badges = getBadges(courses);
-  const sertifikalar = sertifikalariHazirla(alinanKurslar, courses);
 
   function setField<K extends keyof Profile>(key: K, value: Profile[K]) {
     setDraft((current) => ({

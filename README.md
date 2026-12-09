@@ -42,6 +42,7 @@ Ayrıntılar için [GUVENLIK.md](GUVENLIK.md) dosyasına bakın. Özetle:
 
 - **Sunucu tarafı kimlik doğrulama:** Şifreler scrypt + tuz ile özetlenir; oturum HttpOnly, SameSite=Lax, imzalı bir çerezde tutulur; rol sunucu tarafından verilir
 - **Erişim denetimi:** Her API uç noktası kendi yetki kontrolünü yapar (401/403); kullanıcı yalnızca kendi kaydını değiştirebilir (IDOR/BOLA koruması)
+- **Sunucu tarafında sertifika:** Görev cevapları ve ilerleme sunucuda doğrulanır; sertifika yalnızca bütün adımlar tamamlanınca verilir ve numarası `/api/sertifika/dogrula` ile doğrulanabilir
 - **Güvenli dosya yükleme:** Profil fotoğrafı için boyut, MIME beyaz listesi, sihirli bayt denetimi, sunucunun ürettiği rastgele ad ve web kökü dışında depolama
 - **API güvenliği:** Yanıtlarda en az veri, mass assignment koruması, hız sınırı, CSRF/köken denetimi, iç ayrıntı sızdırmayan hata iletileri
 - **Güvenlik başlıkları:** Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy
@@ -50,7 +51,7 @@ Ayrıntılar için [GUVENLIK.md](GUVENLIK.md) dosyasına bakın. Özetle:
 
 | Alan | Teknoloji |
 | --- | --- |
-| Framework | Next.js 16 (App Router) |
+| Framework | Next.js 16.4 (App Router) |
 | Arayüz | React 19, CSS Modules, Tailwind CSS 4 |
 | Dil | TypeScript |
 | Yapay zekâ | Google Gemini (`@google/genai`) |

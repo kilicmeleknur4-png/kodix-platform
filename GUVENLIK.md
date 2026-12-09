@@ -30,6 +30,9 @@ Bu dosya, sitede uygulanan güvenlik ve erişilebilirlik önlemlerini, hangi dos
 | Profil fotoğrafı yalnızca **sahibine** gösterilir; dosya adı istekten alınmaz | `app/api/profil/foto/route.ts` |
 | Oturum yoksa **401**, admin uç noktalarında oturum yoksa **401**, çok fazla denemede **429** | tüm API dosyaları |
 | Herkesin sahte giriş kaydı yazabildiği `/api/kullanici_olay` kaldırıldı; kayıtlar artık sunucu tarafından yazılır | `app/api/auth/*` |
+| **Sertifika sunucuda verilir.** Eskiden tamamlanan adımlar ve sertifika `localStorage`'da tutuluyordu; F12'den bir satır eklemek kursu bitirmeden sertifika almaya yetiyordu. Artık görev cevabı sunucuda kontrol edilir, ilerleme hesaba bağlı olarak sunucuda saklanır ve sertifika ancak sunucudaki kayıtta **bütün adımlar** tamamsa verilir (aksi halde 403) | `app/api/ilerleme/route.ts`, `app/api/sertifika/route.ts`, `app/lib/ilerlemeDepo.ts` |
+| Sertifika numarası tahmin edilemez (kriptografik rastgele, ör. `KDX-2026-K9P6WB44`). Herkes `/api/sertifika/dogrula?no=...` ile doğrulayabilir; yanıtta yalnızca ad, kurs ve tarih döner (e-posta, hesap kimliği dönmez) | `app/api/sertifika/dogrula/route.ts` |
+| Hesabım ve Profil sayfalarındaki sertifika listesi yalnızca sunucudan okunur | `app/hesabim/page.tsx`, `app/profil/page.tsx` |
 
 ## 3. Güvenli dosya yükleme (profil fotoğrafı)
 
@@ -65,6 +68,7 @@ Yeni fotoğraf yüklenince eskisi silinir.
 | Gizli değerler (`ADMIN_PASSWORD`, `GEMINI_API_KEY`) yalnızca sunucuda okunur, `NEXT_PUBLIC_` öneki kullanılmaz; `.env*` dosyaları `.gitignore`'dadır | `.gitignore` |
 | Şifre özetleri ve profil fotoğrafları depoya girmez | `.gitignore` |
 | `layout.tsx` içindeki tek `dangerouslySetInnerHTML`, kullanıcı verisi içermeyen sabit tema betiğidir | `app/tercihBetigi.ts` |
+| **Bağımlılık denetimi (`npm audit`):** Next.js 16.3.6'da kritik açıklar vardı (uzaktan kod çalıştırma dahil) → 16.4.6'ya yükseltildi. Kullanılmayan ve açıklı `mongoose` paketi kaldırıldı. Diğer dolaylı paketler `npm audit fix` ile güncellendi. Sonuç: **0 açık** | `package.json`, `package-lock.json` |
 
 ## 6. Güvenlik başlıkları
 
@@ -107,6 +111,13 @@ Not: Next.js satır içi script kullandığı için CSP'de `'unsafe-inline'` bul
 | `../../evil.html` adlı geçerli PNG | Kabul, rastgele adla | `1bafda3f….png` ✓ |
 | Fotoğraf yanıt başlıkları | `image/png` + `nosniff` | ✓ |
 | Kayıtta `"rol":"admin"` gönderme | Öğrenci olmalı | `ogrenci` ✓ |
+| Kurs bitmeden sertifika isteme | 403 | 403 ✓ |
+| Yanlış görev cevabı | Adım kaydedilmemeli | `tamamlanan: []` ✓ |
+| `localStorage`'a 12 adım ve sahte sertifika yazma | Sertifika görünmemeli | Görünmedi ✓ |
+| 12 adımı doğru cevaplama | Sertifika verilmeli | `KDX-2026-…` ✓ |
+| Başka öğrencinin sertifika listesi / ilerlemesi | Boş olmalı | Boş ✓ |
+| Sahte sertifika numarası doğrulama | Geçersiz | 404 ✓ |
+| `npm audit` | 0 açık | 0 ✓ |
 | Profilde `"rol":"egitmen"` gönderme | Yok sayılmalı | `ogrenci` ✓ |
 | İmzası bozuk çerez | 401 | 401 ✓ |
 | Çıkıştan sonra eski çerez | 401 | 401 ✓ |
@@ -119,3 +130,4 @@ Not: Next.js satır içi script kullandığı için CSP'de `'unsafe-inline'` bul
 - Hesaplar JSON dosyasında tutulur; gerçek kullanım için veritabanı gerekir. Vercel gibi dosya sistemi salt okunur ortamlarda `data/` klasörüne yazılamaz.
 - "Şifremi unuttum" sayfası şu an yalnızca bir simülasyondur. Gerçek şifre sıfırlama, e-postaya gönderilen tek kullanımlık bir bağlantıyla yapılmalıdır.
 - Hız sınırı sayaçları sunucu belleğindedir; sunucu yeniden başlarsa sıfırlanır.
+- Satın alma ve ödeme şu an bir simülasyondur ve tarayıcıda tutulur; PDF okuma onayı ve seviye testi de tarayıcıda kontrol edilir. Sertifika kararı bunlardan bağımsız olarak sunucudaki görev kayıtlarına dayanır.
